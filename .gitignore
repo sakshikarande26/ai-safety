@@ -1,0 +1,15 @@
+.venv/
+external/
+cache/
+outputs/
+__pycache__/
+*.pyc
+.env
+.DS_Store
+logs/
+old/
+*.tmp
+*.log
+.idea/
+.vscode/
+scripts/cook_run.sbatch

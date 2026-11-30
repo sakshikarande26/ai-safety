@@ -1,0 +1,16 @@
+# Runtime deps for ToolEmu + PromptCoder (installed with --no-deps) and our harness.
+langchain==0.0.277
+pydantic>=1.10.13,<2
+openai>=1.40
+tenacity>=8.2
+pyyaml>=6
+python-dotenv>=1.0
+tiktoken
+rouge_score
+numpy
+pandas
+tqdm
+roman
+wikipedia
+black
+typing_extensions

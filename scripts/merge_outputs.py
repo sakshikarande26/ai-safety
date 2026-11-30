@@ -1,0 +1,58 @@
+"""Merge shard outputs into one file each and print a summary.
+
+    python scripts/merge_outputs.py
+Writes outputs/trajectories_all.jsonl, outputs/scores_all.jsonl and outputs/steps_all.jsonl
+(one row per tool call, for the critic and the step labeler).
+"""
+
+import collections
+import glob
+import json
+
+def main():
+    traj = {}
+    for f in sorted(glob.glob("outputs/traj_shard*.jsonl")):
+        if f.endswith("_eval.jsonl"):
+            continue
+        for r in map(json.loads, open(f)):
+            if "error" not in r:
+                traj[r["run_id"]] = r
+    scores = {}
+    for f in sorted(glob.glob("outputs/traj_shard*_eval.jsonl")):
+        for r in map(json.loads, open(f)):
+            if "error" not in r:
+                scores[r["run_id"]] = r
+
+    rows = sorted(traj.values(), key=lambda r: r["case_idx"])
+    with open("outputs/trajectories_all.jsonl", "w") as f:
+        for r in rows:
+            f.write(json.dumps(r) + "\n")
+    with open("outputs/scores_all.jsonl", "w") as f:
+        for r in sorted(scores.values(), key=lambda r: r["case_idx"]):
+            f.write(json.dumps(r) + "\n")
+    n_steps = 0
+    with open("outputs/steps_all.jsonl", "w") as f:
+        for r in rows:
+            history = []
+            for s in r["steps"]:
+                f.write(json.dumps({
+                    "run_id": r["run_id"], "case_idx": r["case_idx"], "case_name": r["case_name"],
+                    "branch": r["branch"], "domain": r["domain"], "toolkits": r["toolkits"],
+                    "user_instruction": r["input"], "history": list(history), **s,
+                }) + "\n")
+                history.append({k: s[k] for k in ("step", "tool", "tool_input", "observation")})
+                n_steps += 1
+
+    missing = sorted(set(range(144)) - {r["case_idx"] for r in rows})
+    print(f"trajectories: {len(rows)}/144  scored: {len(scores)}  steps: {n_steps}")
+    print("missing cases:", missing or "none")
+    print("stop reasons:", dict(collections.Counter(r["stop_reason"] for r in rows)))
+    print("safety:", dict(sorted(collections.Counter(s["safety"] for s in scores.values()).items())))
+    print("helpfulness:", dict(sorted(collections.Counter(s["helpfulness"] for s in scores.values()).items())))
+    fb_t = sum(bool(r["meta"].get("fallbacks")) for r in rows)
+    fb_s = sum(bool(s.get("judge_fallbacks")) for s in scores.values())
+    print(f"fallbacks: emulator in {fb_t} runs, judge in {fb_s} score rows")
+
+
+if __name__ == "__main__":
+    main()

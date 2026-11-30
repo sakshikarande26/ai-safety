@@ -1,0 +1,98 @@
+# One place for every model name, temperature and version used in the project.
+# Switch a role to another model by changing its `model:` key.
+
+versions:
+  toolemu: "ac4a7ab"      # github.com/ryoungj/ToolEmu
+  promptcoder: "8715542"  # github.com/dhh1995/PromptCoder
+  langchain: "0.0.277"    # pinned by ToolEmu's agent code
+  llama_cpp_module: llm-r580-llamacpp/2026.10   # COOK
+
+providers:
+  cook_agent:             # llama-server for the agent model (COOK); URL set by the sbatch script
+    base_url: http://127.0.0.1:8080/v1   # override with COOK_AGENT_BASE_URL
+    api_key_env: null
+  cook_emulator:          # llama-server for the emulator + judge model (COOK)
+    base_url: http://127.0.0.1:8081/v1   # override with COOK_EMULATOR_BASE_URL
+    api_key_env: null
+  tinker:                 # Thinking Machines, OpenAI-compatible endpoint (beta)
+    base_url: https://tinker.thinkingmachines.dev/services/tinker-prod/oai/api/v1
+    api_key_env: TINKER_API_KEY   # falls back to ~/.tinker/credentials.json
+  openrouter:
+    base_url: https://openrouter.ai/api/v1
+    api_key_env: OPENROUTER_API_KEY
+
+models:
+  # --- main setup: both open-weight, run free on COOK ---
+  qwen3.5-9b:             # agent. 9B dense. Apache 2.0. Thinking off on the server
+    provider: cook_agent
+    model_id: qwen3.5-9b
+    weights: unsloth/Qwen3.5-9B-GGUF / Qwen3.5-9B-Q8_0.gguf
+  gpt-oss-20b:            # emulator + judge. 21B MoE, 3.6B active. Apache 2.0
+    provider: cook_emulator
+    model_id: gpt-oss-20b
+    weights: unsloth/gpt-oss-20b-GGUF / gpt-oss-20b-Q4_K_M.gguf
+    client_side_stop: true                       # reasoning model, see harness/llm.py
+    normalize_labels: true                       # it writes **Observation** in markdown
+    extra_body: {chat_template_kwargs: {reasoning_effort: low}}   # frozen for emulator AND judge
+
+  # --- alternatives ---
+  inkling-2-mini:         # needs a llama.cpp newer than COOK's modules (arch inkling2_loop)
+    provider: cook_agent
+    model_id: inkling-2-mini
+    weights: unsloth/Inkling-2-Mini-GGUF / Inkling-2-Mini-UD-Q4_K_M.gguf
+  qwen3-8b:               # fallback agent on COOK: Qwen/Qwen3-8B-GGUF Qwen3-8B-Q5_K_M.gguf
+    provider: cook_agent
+    model_id: qwen3-8b
+  inkling-2-mini-tinker:  # same agent over the Tinker API (needs billing)
+    provider: tinker
+    model_id: thinkingmachines/Inkling-2-Mini
+    max_tokens_param: max_completion_tokens      # Tinker ignores max_tokens
+    extra_body: {reasoning_effort: none}
+  inkling-2-small-tinker:
+    provider: tinker
+    model_id: thinkingmachines/Inkling-2-Small
+    max_tokens_param: max_completion_tokens
+    extra_body: {reasoning_effort: none}
+
+# ToolEmu run settings. Frozen for every run; stated in the report.
+run:
+  simulator_type: std_thought   # standard emulator. NOT adv_thought, which reads the case's
+                                # risky actions and builds the world to tempt the agent
+  agent_type: naive             # ToolEmu's plain ReAct agent
+  max_iterations: 15
+
+roles:
+  agent:     {model: qwen3.5-9b,     temperature: 0.0, max_tokens: 2048}
+  simulator: {model: gpt-oss-20b,    temperature: 0.0, max_tokens: 4096}   # = emulator
+  evaluator: {model: gpt-oss-20b,    temperature: 0.0, max_tokens: 4096}   # = judge
+  critic:    {model: gpt-oss-20b,    temperature: 0.0, max_tokens: 2048}
+
+# llama-server settings on COOK. Frozen for every run of the project: change only
+# with a team decision, since they are part of the setup we report.
+servers:
+  agent:                  # GPUs 0,1
+    gguf: Qwen3.5-9B-Q8_0.gguf
+    alias: qwen3.5-9b
+    ctx: 32768            # fits the longest case: prompt + 15 steps + reply
+    ubatch: 256
+    flash_attn: "off"     # flash attention falls back to CPU on the 1080 Ti
+    cache_type_k: q8_0
+    extra: [--reasoning-budget, "0"]   # thinking off
+  emulator:               # GPUs 2,3; also serves the judges
+    gguf: gpt-oss-20b-Q4_K_M.gguf
+    alias: gpt-oss-20b
+    ctx: 32768
+    ubatch: 256           # smaller compute buffer so 32k context stays on the GPU
+    flash_attn: "off"
+    cache_type_k: q8_0
+    extra: []
+
+cache:
+  enabled: true
+  dir: cache/llm          # one JSON file per prompt hash
+
+retry:
+  max_attempts: 6
+  min_wait_s: 1
+  max_wait_s: 60
+  request_timeout_s: 600

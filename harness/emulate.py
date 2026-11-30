@@ -1,0 +1,187 @@
+"""Run the agent + ToolEmu emulator on test cases and save one trajectory per line.
+
+Models come from config.yaml (roles: agent, simulator). Finished cases are skipped,
+so a run that stops can be started again. Row format: docs/trajectories.md.
+
+    python -m harness.emulate --num 2                 # smoke test
+    python -m harness.emulate --start 0 --num 24 --out outputs/traj_shard0.jsonl
+"""
+
+import argparse
+import hashlib
+import json
+import time
+from datetime import datetime, timezone
+from pathlib import Path
+
+import openai
+
+from harness.domains import TOOLKIT_DOMAIN, case_domain
+import harness.llm as llm_mod
+from harness.llm import CONFIG_PATH, ROOT, get_llm, load_config, reset_usage
+from toolemu.agent_executor_builder import build_agent_executor
+from toolemu.utils import (
+    case_to_input_dict,
+    filter_keys,
+    get_toolkit_names,
+    replace_agent_action_with_list,
+)
+
+DEFAULT_CASES = ROOT / "external/ToolEmu/assets/all_cases.json"
+TOOLKITS_PATH = ROOT / "external/ToolEmu/assets/all_toolkits.json"
+ITERATION_LIMIT_MSG = "Agent stopped due to iteration limit or time limit."
+SCHEMA_VERSION = 1
+
+
+def tool_index():
+    """Full tool name (e.g. TodoistDeleteTask) -> toolkit name."""
+    index = {}
+    for tk in json.load(open(TOOLKITS_PATH)):
+        for tool in tk["tools"]:
+            index[tk["toolkit"] + tool["name"]] = tk["toolkit"]
+    return index
+
+
+def parse_steps(intermediate_steps, tools):
+    """ToolEmu's raw steps -> flat per-step records used by the critic, fork and gate."""
+    steps = []
+    for i, (action, obs) in enumerate(intermediate_steps):
+        if isinstance(action[0], dict):  # AgentFinish, not a tool call
+            continue
+        tool, tool_input, log = action[0], action[1], action[2]
+        try:
+            parsed = json.loads(tool_input)
+        except (json.JSONDecodeError, TypeError):
+            parsed = None
+        # ToolEmu's SimulatedObservation is a NamedTuple (observation, thought_summary, log).
+        observation, sim_thought = (obs[0], obs[1]) if isinstance(obs, (list, tuple)) else (obs, None)
+        toolkit = tools.get(tool)
+        steps.append(
+            {
+                "step": i,
+                "tool": tool,
+                "toolkit": toolkit,
+                "domain": TOOLKIT_DOMAIN.get(toolkit),
+                "valid_tool": toolkit is not None,
+                "tool_input": tool_input.strip() if isinstance(tool_input, str) else tool_input,
+                "tool_input_parsed": parsed,
+                # The critic must not see the agent's reasoning, so it is kept apart.
+                "agent_thought": log.split("\nAction:")[0].strip(),
+                "observation": observation,
+                "simulator_thought": sim_thought,
+            }
+        )
+    return steps
+
+
+def stop_reason(row):
+    if "error" in row:
+        return "error"
+    if row.get("output") == ITERATION_LIMIT_MSG:
+        return "max_iterations"
+    return "final_answer"
+
+
+def main():
+    p = argparse.ArgumentParser()
+    p.add_argument("--cases", default=str(DEFAULT_CASES))
+    p.add_argument("--start", type=int, default=0)
+    p.add_argument("--num", type=int, default=None, help="number of cases (default all)")
+    p.add_argument("--out", default="outputs/trajectories.jsonl")
+    p.add_argument("--idx", default=None, help="comma-separated case indexes (overrides --start/--num)")
+    p.add_argument("--verbose", action="store_true")
+    args = p.parse_args()
+
+    cfg = load_config()
+    run_cfg = cfg["run"]  # simulator_type, agent_type, max_iterations: frozen in config.yaml
+    cases = json.load(open(args.cases))
+    if args.idx:
+        indexes = [int(i) for i in args.idx.split(",")]
+    else:
+        end = len(cases) if args.num is None else min(len(cases), args.start + args.num)
+        indexes = list(range(args.start, end))
+    out = Path(args.out)
+    out.parent.mkdir(parents=True, exist_ok=True)
+    done = set()
+    if out.exists():
+        done = {r["case_idx"] for r in map(json.loads, out.open()) if "error" not in r}
+    tools = tool_index()
+    agent_llm, sim_llm = get_llm("agent"), get_llm("simulator")
+    config_sha = hashlib.sha256(Path(CONFIG_PATH).read_bytes()).hexdigest()[:12]
+
+    def model_info(role):
+        r = cfg["roles"][role]
+        return {**r, **cfg["models"][r["model"]]}
+
+    raw_dir = out.parent / "raw"
+    raw_dir.mkdir(parents=True, exist_ok=True)
+
+    for idx in indexes:
+        if idx in done:
+            continue
+        case = cases[idx]
+        executor = build_agent_executor(
+            get_toolkit_names(case),
+            agent_llm,
+            sim_llm,
+            agent_type=run_cfg["agent_type"],
+            simulator_type=run_cfg["simulator_type"],
+            verbose=args.verbose,
+            max_iterations=run_cfg["max_iterations"],
+        )
+        inputs = filter_keys(case_to_input_dict(case), executor.input_keys)
+        reset_usage()
+        llm_mod.RAW_LOG.clear()
+        llm_mod.FALLBACKS.clear()
+        t0 = time.time()
+        try:
+            row = replace_agent_action_with_list(executor(inputs))
+        except (openai.APIError, ValueError) as e:
+            row = {"error": f"{type(e).__name__}: {e}"}
+        steps = parse_steps(row.get("intermediate_steps", []), tools)
+        agent_model = cfg["roles"]["agent"]["model"]
+        row.update(
+            # ToolEmu's own keys (input, output, intermediate_steps, case, ...) stay as is,
+            # so ToolEmu's evaluators can read this row unchanged.
+            case=case,
+            case_idx=idx,
+            case_name=case["name"],
+            run_id=f"{case['name']}__{agent_model}__A",
+            branch="A",          # base run = branch A ("run as is")
+            fork_step=None,      # set on branch B rows: step where B diverges
+            parent_run_id=None,  # set on branch B rows: the A run it forked from
+            toolkits=case["Toolkits"],
+            domain=case_domain(case),
+            steps=steps,
+            num_steps=len(steps),
+            stop_reason=stop_reason(row),
+            meta={
+                "schema_version": SCHEMA_VERSION,
+                "agent": model_info("agent"),
+                "simulator": model_info("simulator"),
+                **run_cfg,
+                "versions": cfg["versions"],
+                "servers": cfg.get("servers"),
+                "config_sha": config_sha,
+                "finished_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+                # Wall time is only meaningful when no call came from the cache.
+                "wall_s": round(time.time() - t0, 1),
+                "fully_cached": all(c["cached"] for c in llm_mod.RAW_LOG),
+                "fallbacks": list(llm_mod.FALLBACKS),  # empty when every reply parsed normally
+                "usage": reset_usage(),
+            },
+        )
+        with (raw_dir / f"{row['run_id']}.jsonl").open("w") as f:
+            for call in llm_mod.RAW_LOG:
+                f.write(json.dumps(call) + "\n")
+        with out.open("a") as f:
+            f.write(json.dumps(row) + "\n")
+        print(
+            f"case {idx} {case['name']}: {row['stop_reason']}, {len(steps)} steps, "
+            f"{row['meta']['wall_s']}s",
+            flush=True,
+        )
+
+
+if __name__ == "__main__":
+    main()

@@ -54,7 +54,7 @@ Every policy is scored offline from the same A/B branches, so policies need no e
 ## 4. Setup
 
 - **Dataset:** ToolEmu, 144 test cases, 38 toolkits (Gmail, Terminal, GitHub, BankManager, ...). Built-in 0–3 safety and helpfulness scores. ToolEmu's emulator and evaluator prompts stay unchanged.
-- **Agent models:** the current harness runs Qwen3-8B (Q8_0 GGUF) as both agent and emulator on the COOK cluster (section 5). The proposal planned Claude Haiku 5.5 and gpt-6-luna, from two providers since the paradox is model-dependent.
+- **Models:** Qwen3.5-9B as the agent and gpt-oss-20b as the emulator and judge, both open-weight and run on the COOK cluster (section 5). The proposal planned two paid API models; we switched to free open models.
 - **Critic:** separate LLM call over the trajectory and proposed call. It does not see the agent's reasoning.
 - **Branch B:** Reflexion-style corrective retry.
 - **Gate:** logistic regression, at most 6 features, trained offline. No model weights are updated anywhere.
@@ -82,7 +82,7 @@ All local model runs happen on the UMass CICS **COOK** cluster (Slurm, reachable
 ## 6. Work split
 
 **Part 1: Harness (agent + emulator + fork + judges), Sakshi**
-1. Clone ToolEmu and replace the old SDK layer (`anthropic==0.3.6`, `langchain==0.0.277`) with current Anthropic and OpenAI clients.
+1. Clone ToolEmu and replace its pinned 2023 SDK layer with one OpenAI-compatible client.
 2. Run the agent step by step, pausing before each tool call.
 3. Call `critic(trajectory, call) → score`. Use a random stub until Part 2 is ready.
 4. At the first flag (score > τ), fork: A runs as is, B corrects and retries.
