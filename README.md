@@ -1,0 +1,3 @@
+AI agents with tool access can cause real harm from their own mistakes, like deleting a production database. The usual fix is a critic that flags a risky tool call before it runs, and most systems intervene on every flag. But intervening can also break runs that would have gone fine. This project measures when stepping in actually helps. On **ToolEmu** (144 cases, 38 toolkits), we fork each run at the first flagged call: **A** runs the call as is, **B** corrects it and retries. ToolEmu's judges score both branches, and the difference (**B − A**) trains a small **logistic-regression gate** that decides when to intervene. We compare it against never, always, random and oracle intervention.
+
+See [CONTEXT.md](CONTEXT.md) for the full plan.
