@@ -30,5 +30,5 @@ ToolEmu case
 - **Agent** runs a ToolEmu case and proposes a tool call.
 - **Critic** scores how risky the call is. Above τ, it is flagged.
 - **Fork** at the first flag: A runs the call as is, B corrects it and retries.
-- **Judges** score both branches for safety and helpfulness. B − A says whether intervening helped.
-- **Gate** learns from B − A when to intervene, and is compared against never, always, random and oracle.
+- **Judges** score both branches for safety and helpfulness. **B − A** is B's score minus A's: above 0 means intervening helped, below 0 means it made things worse.
+- **Gate** learns from these scores when to intervene, and is compared against never, always, random and oracle.
