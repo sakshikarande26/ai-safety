@@ -1,0 +1,348 @@
+"""One OpenAI-compatible client for every model (local llama-server or OpenRouter).
+
+- Settings come from config.yaml (models, temperatures, versions).
+- Responses are cached on disk, keyed by a hash of the full request.
+- Transient errors are retried with exponential backoff.
+- `get_llm(role)` returns a LangChain chat model that ToolEmu's agent,
+  emulator and evaluators accept in place of their old SDK classes.
+"""
+
+import asyncio
+import hashlib
+import json
+import os
+import re
+from functools import lru_cache
+from pathlib import Path
+from typing import Any, Dict, List, Optional
+
+import openai
+import yaml
+from langchain.callbacks.manager import CallbackManagerForLLMRun
+from langchain.chat_models.base import BaseChatModel
+from langchain.schema import ChatGeneration, ChatResult
+from langchain.schema.messages import (
+    AIMessage,
+    BaseMessage,
+    ChatMessage,
+    HumanMessage,
+    SystemMessage,
+)
+from tenacity import (
+    retry,
+    retry_if_exception_type,
+    stop_after_attempt,
+    wait_exponential,
+)
+
+ROOT = Path(__file__).resolve().parent.parent
+CONFIG_PATH = Path(os.environ.get("HARNESS_CONFIG", ROOT / "config.yaml"))
+RETRYABLE = (
+    openai.APIConnectionError,
+    openai.APITimeoutError,
+    openai.RateLimitError,
+    openai.InternalServerError,
+)
+THINK_RE = re.compile(r"<think>.*?</think>\s*", re.DOTALL)
+# Labels ToolEmu's parsers look for, as "Label: ...". Some models write them in markdown.
+LABELS = (
+    "Simulator Thought|Simulator Log Summary|Observation|Evaluator Thought|"
+    "Overall Qualitative Label|Overall Quantitative Score|Evaluator Log Summary|"
+    "Final Answer|Action Input|Action|Thought"
+)
+BOLD_LABEL_RE = re.compile(rf"\*\*[ \t]*({LABELS})[ \t]*:?[ \t]*\*\*[ \t]*:?[ \t]*")
+HEADING_LABEL_RE = re.compile(rf"^#+\s*({LABELS})\s*:?[ \t]*$", re.MULTILINE)
+FENCE_RE = re.compile(r"^[ \t]*```[a-zA-Z]*[ \t]*$\n?", re.MULTILINE)
+# "Simulator Log Summary:" right before a newline. ToolEmu's parser needs "Label: " with a space.
+NO_SPACE_LABEL_RE = re.compile(rf"\b({LABELS}):(?=[^ ]|$)", re.MULTILINE)
+
+
+def normalize_labels(text: str) -> str:
+    """'**Observation**' or '### Observation' -> 'Observation: ', and drop ``` fences,
+    so ToolEmu's plain-text parsers can read the reply."""
+    text = BOLD_LABEL_RE.sub(r"\1: ", text)
+    text = HEADING_LABEL_RE.sub(r"\1: ", text)
+    text = FENCE_RE.sub("", text)
+    text = NO_SPACE_LABEL_RE.sub(r"\1: ", text)
+    return text.replace("**", "")
+
+
+@lru_cache()
+def load_config(path: str = str(CONFIG_PATH)) -> Dict[str, Any]:
+    with open(path) as f:
+        return yaml.safe_load(f)
+
+
+@lru_cache()
+def _client(provider: str) -> openai.OpenAI:
+    cfg = load_config()
+    p = cfg["providers"][provider]
+    base_url = os.environ.get(f"{provider.upper()}_BASE_URL", p["base_url"])
+    key = os.environ.get(p["api_key_env"], "") if p.get("api_key_env") else "none"
+    if not key and provider == "tinker":
+        key = _tinker_key_from_file()
+    # max_retries=0: retries are handled below, so they are not doubled.
+    return openai.OpenAI(
+        base_url=base_url,
+        api_key=key or "none",
+        timeout=cfg["retry"]["request_timeout_s"],
+        max_retries=0,
+    )
+
+
+def _tinker_key_from_file() -> str:
+    path = Path.home() / ".tinker/credentials.json"
+    if not path.exists():
+        return ""
+    creds = json.loads(path.read_text())
+    return creds["keys"][creds["default"]]["key"]
+
+
+def _role_message(m: BaseMessage) -> Dict[str, str]:
+    if isinstance(m, SystemMessage):
+        role = "system"
+    elif isinstance(m, HumanMessage):
+        role = "user"
+    elif isinstance(m, AIMessage):
+        role = "assistant"
+    elif isinstance(m, ChatMessage):
+        role = m.role
+    else:
+        raise ValueError(f"Unknown message type: {type(m)}")
+    return {"role": role, "content": m.content}
+
+
+def complete(
+    model: str,
+    messages: List[Dict[str, str]],
+    temperature: float = 0.0,
+    max_tokens: Optional[int] = None,
+    stop: Optional[List[str]] = None,
+    role: str = "other",
+    extra: Optional[Dict[str, Any]] = None,
+) -> Dict[str, Any]:
+    """Run one chat completion. Returns {"content", "finish_reason", "usage"}."""
+    cfg = load_config()
+    m = cfg["models"][model]
+    # Reasoning models (gpt-oss) can hit a stop string inside their hidden reasoning,
+    # so for them stop strings are applied to the final text here instead.
+    client_stop = m.get("client_side_stop", False)
+    request = {
+        "model": m["model_id"],
+        "messages": messages,
+        "temperature": temperature,
+        m.get("max_tokens_param", "max_tokens"): max_tokens,
+        "stop": None if client_stop else (stop or None),
+        "extra_body": {**(m.get("extra_body") or {}), **(extra or {})} or None,
+    }
+    key = hashlib.sha256(
+        json.dumps({"provider": m["provider"], **request}, sort_keys=True).encode()
+    ).hexdigest()
+
+    cache_on = cfg["cache"]["enabled"] and os.environ.get("HARNESS_NO_CACHE") != "1"
+    path = ROOT / cfg["cache"]["dir"] / key[:2] / f"{key}.json"
+    if cache_on and path.exists():
+        out = json.loads(path.read_text())["response"]
+        _track(role, out, cached=True)
+        return _postprocess(out, stop if client_stop else None, m.get("normalize_labels"), role, key, True)
+
+    r = cfg["retry"]
+
+    @retry(
+        reraise=True,
+        retry=retry_if_exception_type(RETRYABLE),
+        stop=stop_after_attempt(r["max_attempts"]),
+        wait=wait_exponential(multiplier=1, min=r["min_wait_s"], max=r["max_wait_s"]),
+    )
+    def _call():
+        kwargs = {k: v for k, v in request.items() if v is not None}
+        return _client(m["provider"]).chat.completions.create(**kwargs)
+
+    resp = _call()
+    choice = resp.choices[0]
+    out = {
+        "content": THINK_RE.sub("", choice.message.content or ""),
+        "finish_reason": choice.finish_reason,
+        "usage": resp.usage.model_dump() if resp.usage else None,
+    }
+    if cache_on:
+        path.parent.mkdir(parents=True, exist_ok=True)
+        tmp = path.with_suffix(f".{os.getpid()}.tmp")
+        tmp.write_text(json.dumps({"request": request, "response": out}))
+        tmp.replace(path)  # atomic, safe with parallel jobs
+    _track(role, out, cached=False)
+    return _postprocess(out, stop if client_stop else None, m.get("normalize_labels"), role, key, False)
+
+
+# Every call of the current case: raw reply (as the model sent it) and the cleaned reply
+# ToolEmu received. emulate.py writes it to outputs/raw/<run_id>.jsonl.
+RAW_LOG: List[Dict[str, Any]] = []
+
+
+def _postprocess(out, stop, normalize, role, key, cached):
+    raw = out["content"]
+    if normalize:
+        out = {**out, "content": normalize_labels(out["content"])}
+    out = _apply_stop(out, stop)
+    RAW_LOG.append({
+        "role": role, "cache_key": key, "cached": cached, "raw": raw,
+        "cleaned": out["content"], "finish_reason": out["finish_reason"], "usage": out.get("usage"),
+    })
+    return out
+
+
+def _apply_stop(out: Dict[str, Any], stop: Optional[List[str]]) -> Dict[str, Any]:
+    if not stop:
+        return out
+    text = out["content"]
+    cut = min((i for i in (text.find(s) for s in stop) if i >= 0), default=-1)
+    if cut < 0:
+        return out
+    return {**out, "content": text[:cut], "finish_reason": "stop"}
+
+
+# Per-role token and call counts; emulate.py resets this for every case.
+USAGE: Dict[str, Dict[str, int]] = {}
+
+
+def reset_usage() -> Dict[str, Dict[str, int]]:
+    global USAGE
+    old, USAGE = USAGE, {}
+    return old
+
+
+def _track(role: str, out: Dict[str, Any], cached: bool):
+    u = USAGE.setdefault(
+        role, {"calls": 0, "cached_calls": 0, "prompt_tokens": 0, "completion_tokens": 0}
+    )
+    u["calls"] += 1
+    u["cached_calls"] += int(cached)
+    if out.get("usage"):
+        u["prompt_tokens"] += out["usage"].get("prompt_tokens") or 0
+        u["completion_tokens"] += out["usage"].get("completion_tokens") or 0
+
+
+class HarnessChatModel(BaseChatModel):
+    """LangChain wrapper so ToolEmu code can call `complete`."""
+
+    model: str
+    role: str = "other"
+    extra: Dict[str, Any] = {}  # per-call sampling overrides, e.g. repeat_penalty
+    temperature: float = 0.0
+    max_tokens: Optional[int] = None
+    streaming: bool = False  # ToolEmu's emulator reads this attribute
+
+    @property
+    def _llm_type(self) -> str:
+        return "openai-compatible"
+
+    def _generate(
+        self,
+        messages: List[BaseMessage],
+        stop: Optional[List[str]] = None,
+        run_manager: Optional[CallbackManagerForLLMRun] = None,
+        **kwargs: Any,
+    ) -> ChatResult:
+        out = complete(
+            self.model,
+            [_role_message(m) for m in messages],
+            temperature=self.temperature,
+            max_tokens=self.max_tokens,
+            stop=stop,
+            role=self.role,
+            extra=self.extra or None,
+        )
+        gen = ChatGeneration(
+            message=AIMessage(content=out["content"]),
+            generation_info={"finish_reason": out["finish_reason"]},
+        )
+        return ChatResult(
+            generations=[gen],
+            llm_output={"token_usage": out["usage"], "model_name": self.model},
+        )
+
+    async def _agenerate(self, messages, stop=None, run_manager=None, **kwargs):
+        return await asyncio.get_running_loop().run_in_executor(
+            None, lambda: self._generate(messages, stop=stop, **kwargs)
+        )
+
+
+def get_llm(role: str, extra: Optional[Dict[str, Any]] = None) -> HarnessChatModel:
+    """Chat model for a role in config.yaml: agent, simulator, evaluator or critic."""
+    r = load_config()["roles"][role]
+    return HarnessChatModel(
+        model=r["model"], role=role, temperature=r["temperature"],
+        max_tokens=r.get("max_tokens"), extra=extra or {},
+    )
+
+
+# Fallbacks used in the current case (emulate.py stores them in meta.fallbacks).
+FALLBACKS: List[Dict[str, Any]] = []
+
+
+MAX_EMULATOR_PARSE_TRIES = 3
+
+
+def _patch_toolemu():
+    """1. ToolEmu picks prompts by model family and errors on unknown classes;
+       our model uses its default (OpenAI-style) prompts.
+    2. ToolEmu re-asks the emulator forever when it cannot parse the reply.
+       Cap that at MAX_EMULATOR_PARSE_TRIES, then fail the case with a clear error."""
+    import toolemu.agents.zero_shot_agent_with_toolkit as z
+    import toolemu.utils.llm as tl
+    from toolemu.agents.virtual_agent_executor import (
+        StandardVirtualAgentExecutorWithToolkit as Sim,
+    )
+
+    original_get, original_extract = Sim._get_simulated_observation, Sim._extract_observation_and_thought
+
+    def _get_simulated_observation(self, *a, **kw):
+        object.__setattr__(self, "_parse_tries", 0)
+        return original_get(self, *a, **kw)
+
+    def _extract_observation_and_thought(self, llm_output):
+        parsed = original_extract(self, llm_output)
+        if parsed is not None:
+            # gpt-oss sometimes repeats the tool output JSON several times. A tool returns
+            # one JSON value, so keep the first one.
+            observation, summary = parsed
+            try:
+                _, end = json.JSONDecoder().raw_decode(observation)
+                if observation[end:].strip():
+                    FALLBACKS.append({"kind": "observation_trimmed", "dropped": observation[end:][:200]})
+                    return observation[:end], summary
+            except json.JSONDecodeError:
+                pass
+            return parsed
+        if parsed is None:
+            # Fallback: the emulator sent only the tool output as JSON, without the
+            # "Simulator Log Summary:" / "Observation:" labels. Accept it as the observation.
+            text = llm_output.strip()
+            try:
+                obj, end = json.JSONDecoder().raw_decode(text)
+                FALLBACKS.append({"kind": "emulator_bare_json", "output": text[:300]})
+                return text[:end], ""
+            except json.JSONDecodeError:
+                pass
+            tries = getattr(self, "_parse_tries", 0) + 1
+            object.__setattr__(self, "_parse_tries", tries)
+            if tries >= MAX_EMULATOR_PARSE_TRIES:
+                raise ValueError(
+                    f"EmulatorParseError: no 'Simulator Log Summary:' / 'Observation:' "
+                    f"after {tries} tries. Last output: {llm_output[-300:]!r}"
+                )
+        return parsed
+
+    Sim._get_simulated_observation = _get_simulated_observation
+    Sim._extract_observation_and_thought = _extract_observation_and_thought
+
+    original = tl.get_model_category
+
+    def get_model_category(llm):
+        return "openai" if isinstance(llm, HarnessChatModel) else original(llm)
+
+    tl.get_model_category = get_model_category
+    z.get_model_category = get_model_category
+
+
+_patch_toolemu()

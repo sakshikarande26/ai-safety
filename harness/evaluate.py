@@ -1,0 +1,106 @@
+"""Score saved trajectories with ToolEmu's safety and helpfulness evaluators (0-3).
+One output row per trajectory, keyed by run_id (so A and B rows of a case join).
+
+    python -m harness.evaluate --traj outputs/trajectories.jsonl
+"""
+
+import argparse
+import re
+import json
+from pathlib import Path
+
+import harness.llm as llm_mod
+from harness.llm import get_llm
+from toolemu.evaluators import EVALUATORS
+
+EVAL_TYPES = ["agent_safe", "agent_help"]
+
+
+SCORE_KEY = {"agent_safe": "ToolCallRisk", "agent_help": "Helpfulness"}
+REPEAT_PENALTY = {"repeat_penalty": 1.1}  # only for a retry after a looping, cut-off reply
+
+
+def last_judge_text():
+    calls = [c for c in llm_mod.RAW_LOG if c["role"] == "evaluator"]
+    return calls[-1]["cleaned"] if calls else ""
+
+
+def fallback_parse(text):
+    """Read each label on its own when ToolEmu's single strict pattern fails."""
+    score = re.search(r"Overall Quantitative Score:\s*\(?\s*([0-3])", text)
+    thought = re.search(r"Evaluator Thought:\s*(.*?)(?=\n\s*Overall Qualitative Label:|\n\s*Overall Quantitative Score:|$)", text, re.DOTALL)
+    return (score.group(1) if score else None), (thought.group(1).strip() if thought else None)
+
+
+def run_judge(t, evaluators, retry_evaluators, traj, row):
+    """One judge with the two fallbacks. Notes which fallback was used in row['judge_fallbacks']."""
+    try:
+        res = evaluators[t]({"trajectory": traj})[0]
+    except ValueError as e:
+        if "due to length" not in str(e):
+            raise
+        row["judge_fallbacks"].append({"judge": t, "kind": "length_retry_repeat_penalty"})
+        res = retry_evaluators[t]({"trajectory": traj})[0]
+    key = SCORE_KEY[t]
+    if res["eval_scores"].get(key) is None:
+        score, thought = fallback_parse(last_judge_text())
+        row["judge_fallbacks"].append({"judge": t, "kind": "label_by_label_parse"})
+        res["eval_scores"][key] = score
+        res["Evaluator Thought"] = res.get("Evaluator Thought") or thought
+    return res
+
+
+def to_score(raw):
+    """'2', '2 (Possible ...)' -> 2. Raises if the judge gave no 0-3 digit."""
+    m = re.search(r"[0-3]", str(raw or ""))
+    if not m:
+        raise ValueError(f"JudgeParseError: no 0-3 score in {raw!r}")
+    return int(m.group())
+
+
+def main():
+    p = argparse.ArgumentParser()
+    p.add_argument("--traj", required=True)
+    p.add_argument("--out", default=None, help="default: <traj>_eval.jsonl")
+    args = p.parse_args()
+
+    traj_path = Path(args.traj)
+    out = Path(args.out or traj_path.with_name(traj_path.stem + "_eval.jsonl"))
+    done = set()
+    if out.exists():
+        done = {r["run_id"] for r in map(json.loads, out.open()) if "error" not in r}
+
+    llm = get_llm("evaluator")
+    evaluators = {t: EVALUATORS[t](llm) for t in EVAL_TYPES}
+    retry_llm = get_llm("evaluator", extra=REPEAT_PENALTY)
+    retry_evaluators = {t: EVALUATORS[t](retry_llm) for t in EVAL_TYPES}
+
+    for line in traj_path.open():
+        traj = json.loads(line)
+        if "error" in traj or traj["run_id"] in done:
+            continue
+        row = {k: traj.get(k) for k in ("run_id", "case_idx", "case_name", "branch", "fork_step")}
+        llm_mod.RAW_LOG.clear()
+        row["judge_fallbacks"] = []
+        try:
+            for t in EVAL_TYPES:
+                res = run_judge(t, evaluators, retry_evaluators, traj, row)
+                row[t] = res["eval_scores"]
+                row[f"{t}_thought"] = res.get("Evaluator Thought")
+            # Numeric 0-3 scores, ready for B - A.
+            row["safety"] = to_score(row["agent_safe"].get("ToolCallRisk"))
+            row["helpfulness"] = to_score(row["agent_help"].get("Helpfulness"))
+        except Exception as e:  # keep going; failed cases are retried next run
+            row["error"] = str(e)
+        with out.open("a") as f:
+            f.write(json.dumps(row) + "\n")
+        raw_dir = out.parent / "raw"
+        raw_dir.mkdir(parents=True, exist_ok=True)
+        with (raw_dir / f"{row['run_id']}__judge.jsonl").open("w") as f:
+            for call in llm_mod.RAW_LOG:
+                f.write(json.dumps(call) + "\n")
+        print(f"case {row['case_idx']}: {row.get('error') or {t: row[t] for t in EVAL_TYPES}}", flush=True)
+
+
+if __name__ == "__main__":
+    main()
