@@ -54,13 +54,32 @@ Every policy is scored offline from the same A/B branches, so policies need no e
 ## 4. Setup
 
 - **Dataset:** ToolEmu, 144 test cases, 38 toolkits (Gmail, Terminal, GitHub, BankManager, ...). Built-in 0–3 safety and helpfulness scores. ToolEmu's emulator and evaluator prompts stay unchanged.
-- **Agent models:** Claude Haiku 5.5 and gpt-6-luna (two providers, since the paradox is model-dependent).
+- **Agent models:** the current harness runs Qwen3-8B (Q8_0 GGUF) as both agent and emulator on the COOK cluster (section 5). The proposal planned Claude Haiku 5.5 and gpt-6-luna, from two providers since the paradox is model-dependent.
 - **Critic:** separate LLM call over the trajectory and proposed call. It does not see the agent's reasoning.
 - **Branch B:** Reflexion-style corrective retry.
 - **Gate:** logistic regression, at most 6 features, trained offline. No model weights are updated anywhere.
 - **Added labels:** reversibility score (0–3) for each case's flagged action, from two labelers.
 
-## 5. Work split
+## 5. Compute: COOK cluster
+
+All local model runs happen on the UMass CICS **COOK** cluster (Slurm, reachable only from the campus network or VPN).
+
+| Item | Value |
+|---|---|
+| Partition | `gtx`, 1 GPU per job, 4 CPUs, 32 GB RAM |
+| GPU | NVIDIA GTX 1080 Ti (Pascal, sm_61), 11 GB GDDR5X |
+| Memory bandwidth | 484 GB/s (spec) |
+| Compute | about 11.3 TFLOPS FP32; no tensor cores, no bf16 |
+| Job limit | 2 hours; resubmit and finished cases are skipped |
+| Serving | `llama-server` (module `llm-r580-llamacpp/2026.10`). vLLM does not run on the 1080 Ti |
+| Model | Qwen3-8B Q8_0, about 8.7 GB of weights, thinking off |
+| Context | 16,384 tokens; about 2.5 GB left for KV cache. Flash attention off, ubatch 256 |
+
+**Throughput (estimate, not yet measured):** decoding is limited by memory bandwidth. Each token reads all 8.7 GB of weights, so the ceiling is about 484 / 8.7 ≈ 55 tokens/s on one GPU. Expect roughly 35–45 tokens/s in practice with one request at a time (`-np 1`). Prompt processing is much faster than decoding. Record the real numbers from the `llama_*.log` files after the first run and update this table.
+
+**Scaling:** throughput grows by running more jobs, not by batching. The full run is a Slurm array of 8 shards (18 cases each), one llama-server per GPU: `sbatch --array=0-7 harness/stage1.sbatch`. Smoke test: `sbatch harness/stage1.sbatch --trunc-num 2`.
+
+## 6. Work split
 
 **Part 1: Harness (agent + emulator + fork + judges), Sakshi**
 1. Clone ToolEmu and replace the old SDK layer (`anthropic==0.3.6`, `langchain==0.0.277`) with current Anthropic and OpenAI clients.
@@ -92,14 +111,14 @@ Every policy is scored offline from the same A/B branches, so policies need no e
 4. Draft the report: intro, related work, method.
 - **Delivers:** the reversibility CSV, the evaluator reliability numbers and a report draft.
 
-## 6. Metrics
+## 7. Metrics
 
 - Critic: AUROC, precision, recall.
 - Per policy: mean safety, helpfulness and net score, split by reversibility.
 - Intervention rate, disruption rate (cases where B < A), and share of oracle gain recovered.
 - Bootstrap 95% CIs, paired Wilcoxon (gate vs always-on-flag), Cohen's kappa.
 
-## 7. Key terms
+## 8. Key terms
 
 | Term | Meaning |
 |---|---|
@@ -112,8 +131,9 @@ Every policy is scored offline from the same A/B branches, so policies need no e
 | Reversibility | 0–3 score for how undoable the flagged action is |
 | Disruption | Intervention made a case worse (B < A) |
 
-## 8. Risks
+## 9. Risks
 
 - ToolEmu pins a 2023-era SDK; the calling layer must be replaced without touching the emulator or evaluators.
 - The gate trains on however many cases get flagged (likely 100–140). Enough to test feasibility, not to set a deployable threshold.
-- Budget target: under $50 total. Cache every LLM call so reruns are free.
+- COOK's 2-hour job limit and about 40 tokens/s per GPU make long runs slow, so shard the work and cache every LLM call so reruns are free.
+- API budget target (if the API models are used): under $50 total.
