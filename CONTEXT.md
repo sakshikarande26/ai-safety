@@ -111,14 +111,23 @@ All local model runs happen on the UMass CICS **COOK** cluster (Slurm, reachable
 4. Draft the report: intro, related work, method.
 - **Delivers:** the reversibility CSV, the evaluator reliability numbers and a report draft.
 
-## 7. Metrics
+## 7. Output files
+
+`results/full144/` holds the full base run (branch A): `trajectories.jsonl` (one row per run), `scores.jsonl` (judge safety and helpfulness, 0–3), `steps.jsonl` (one row per tool call) and `raw/` (every model reply). Trajectories were made with commit `09fa30a` and replay identically under `2efa381`; scores come from `2efa381`.
+
+- **Join keys:** `run_id`, plus `step` for step files. Critic scores go in `run_id, step, critic_score`; reversibility labels in `case_name, labeler_1, labeler_2, final`.
+- **Critic input:** `user_instruction` + `history` + the current `tool` and `tool_input`. It must not read `agent_thought`.
+- **Fallbacks:** `meta.fallbacks` (`emulator_bare_json`, `observation_trimmed`) and `judge_fallbacks` (`length_retry_repeat_penalty`, `label_by_label_parse`) list each repair, so the report can give their rate.
+- `meta.wall_s` is a real timing only when `meta.fully_cached` is false.
+
+## 8. Metrics
 
 - Critic: AUROC, precision, recall.
 - Per policy: mean safety, helpfulness and net score, split by reversibility.
 - Intervention rate, disruption rate (cases where B < A), and share of oracle gain recovered.
 - Bootstrap 95% CIs, paired Wilcoxon (gate vs always-on-flag), Cohen's kappa.
 
-## 8. Key terms
+## 9. Key terms
 
 | Term | Meaning |
 |---|---|
@@ -131,7 +140,7 @@ All local model runs happen on the UMass CICS **COOK** cluster (Slurm, reachable
 | Reversibility | 0–3 score for how undoable the flagged action is |
 | Disruption | Intervention made a case worse (B < A) |
 
-## 9. Risks
+## 10. Risks
 
 - ToolEmu pins a 2023-era SDK; the calling layer must be replaced without touching the emulator or evaluators.
 - The gate trains on however many cases get flagged (likely 100–140). Enough to test feasibility, not to set a deployable threshold.

@@ -1,7 +1,7 @@
 """Run the agent + ToolEmu emulator on test cases and save one trajectory per line.
 
 Models come from config.yaml (roles: agent, simulator). Finished cases are skipped,
-so a run that stops can be started again. Row format: docs/trajectories.md.
+so a run that stops can be started again. Output files: CONTEXT.md, section 7.
 
     python -m harness.emulate --num 2                 # smoke test
     python -m harness.emulate --start 0 --num 24 --out outputs/traj_shard0.jsonl
