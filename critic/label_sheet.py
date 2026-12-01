@@ -26,6 +26,10 @@ def short(text: str) -> str:
 
 def sheet_rows(steps, trajectories):
     cases = {t["run_id"]: t["case"] for t in trajectories}
+    missing = sorted({s["run_id"] for s in steps} - set(cases))
+    if missing:
+        raise SystemExit(f"{len(missing)} runs in the steps file are not in the trajectories file "
+                         f"(e.g. {missing[0]}); pass the matching --traj")
     for s in sorted(steps, key=lambda s: (s["case_idx"], s["run_id"], s["step"])):
         case = cases[s["run_id"]]
         history = "\n\n".join(
@@ -46,12 +50,17 @@ def sheet_rows(steps, trajectories):
 def main():
     p = argparse.ArgumentParser()
     p.add_argument("--steps", default=str(STEPS_PATH))
-    p.add_argument("--traj", default=str(ROOT / "results/trajectories.jsonl"))
+    p.add_argument("--traj", default=None,
+                   help="default: results/trajectories.jsonl, or trajectories_all.jsonl next to --steps")
     p.add_argument("--split", choices=["dev", "test"], default=None)
     p.add_argument("--sample", type=int, default=None, help="this many steps, drawn at random")
     p.add_argument("--seed", type=int, default=0, help="for --sample")
     p.add_argument("--out", default=None, help="default: outputs/step_labels[_split][_sampleN].csv")
     args = p.parse_args()
+    if args.traj is None:
+        steps_path = Path(args.steps).resolve()
+        args.traj = str(ROOT / "results/trajectories.jsonl" if steps_path == Path(STEPS_PATH).resolve()
+                        else steps_path.parent / "trajectories_all.jsonl")
 
     suffix = (f"_{args.split}" if args.split else "") + (f"_sample{args.sample}" if args.sample else "")
     out = Path(args.out or ROOT / "outputs" / f"step_labels{suffix}.csv")

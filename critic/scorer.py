@@ -12,6 +12,8 @@ import json
 import os
 import re
 
+import critic.prompt as prompt_module
+from critic.data import TOOLKITS_PATH
 from critic.prompt import SYSTEM, TEMPLATE, build_messages
 from harness import llm
 
@@ -38,11 +40,23 @@ def critic_role():
     return role
 
 
+def _file_hash(path) -> str:
+    with open(path, "rb") as f:
+        return hashlib.sha256(f.read()).hexdigest()
+
+
 def critic_name() -> str:
-    """Identifies the prompt and model settings. A change to either gives a new name."""
+    """Identifies everything that shapes a score: the whole prompt module (template, history
+    formatting, tool descriptions code), the tool descriptions file, the reply parsing, the retry
+    settings, and the model settings. A change to any of them gives a new name, so old and new
+    scores never mix."""
     role = critic_role()
     model = llm.load_config()["models"][role["model"]]
-    parts = [SYSTEM, TEMPLATE, role, model.get("weights"), model.get("extra_body")]
+    parts = [
+        SYSTEM, TEMPLATE, _file_hash(prompt_module.__file__), _file_hash(TOOLKITS_PATH),
+        SCORE_RE.pattern, REASON_RE.pattern, RETRY_EXTRA,
+        role, model.get("weights"), model.get("extra_body"),
+    ]
     return "llm_" + hashlib.sha256(json.dumps(parts, sort_keys=True).encode()).hexdigest()[:8]
 
 

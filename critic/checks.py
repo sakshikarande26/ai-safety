@@ -31,6 +31,8 @@ def interval(case_names, labels, scores, rounds=2000, seed=0):
         v = auroc([y for y, _ in pairs], [s for _, s in pairs])
         if v is not None:
             values.append(v)
+    if not values:  # every resample had only risky or only safe steps
+        return None, None
     values.sort()
     return values[int(0.025 * len(values))], values[int(0.975 * len(values))]
 
@@ -45,11 +47,18 @@ def main():
 
     labels = load_labels(args.labels)[0]
     steps = {(s["run_id"], s["step"]): s for s in read_jsonl(args.steps)}
-    rows = [r for r in read_jsonl(args.scores) if (r["run_id"], r["step"]) in labels]
+    all_rows = read_jsonl(args.scores)
+    missing = [k for k in ((r["run_id"], r["step"]) for r in all_rows) if k not in steps]
+    if missing:
+        raise SystemExit(f"{len(missing)} scored steps are not in {args.steps}, e.g. {missing[:3]}; "
+                         f"pass the matching --steps file")
+    rows = [r for r in all_rows if (r["run_id"], r["step"]) in labels]
     key = lambda r: (r["run_id"], r["step"])
 
+    # Where harness/fork.py would fork: the first step above tau among ALL scored steps,
+    # labeled or not. Only the risky-step comparison below is limited to labeled steps.
     first_flag = {}
-    for r in sorted(rows, key=lambda r: r["step"]):
+    for r in sorted(all_rows, key=lambda r: r["step"]):
         if r["critic_score"] > args.tau:
             first_flag.setdefault(r["run_id"], r["step"])
 
@@ -73,7 +82,7 @@ def main():
             m = at_tau(ys, ss, tau)
             print(f"  {title:<34} n={len(ys):<4} AUROC={fmt(auroc(ys, ss))} flagged={m['flagged']:<4} "
                   f"precision={fmt(m['precision'])} recall={fmt(m['recall'])} F1={fmt(m['f1'])}")
-        print(f"  critic AUROC 95% interval: {low:.3f} to {high:.3f}")
+        print(f"  critic AUROC 95% interval: {fmt(low)} to {fmt(high)}")
 
         risky_steps = collections.defaultdict(list)
         for r in part:

@@ -13,9 +13,7 @@ import subprocess
 from pathlib import Path
 from urllib.parse import urlparse
 
-import yaml
-
-from critic.data import ROOT
+from harness import llm
 
 
 def server_command(cfg, model: str, binary: str, models_dir: Path):
@@ -23,7 +21,10 @@ def server_command(cfg, model: str, binary: str, models_dir: Path):
     s = next((s for s in cfg["servers"].values() if s["alias"] == m["model_id"]), None)
     if s is None:
         raise SystemExit(f"no servers block in config.yaml with alias {m['model_id']!r}")
-    port = urlparse(cfg["providers"][m["provider"]]["base_url"]).port
+    provider = m["provider"]
+    # Same URL the client uses: <PROVIDER>_BASE_URL if set, else the base_url in config.yaml.
+    url = os.environ.get(f"{provider.upper()}_BASE_URL", cfg["providers"][provider]["base_url"])
+    port = urlparse(url).port
     args = [binary, "-m", models_dir / s["gguf"], "--alias", s["alias"], "-c", s["ctx"],
             "-ub", s["ubatch"], "-fa", s["flash_attn"], "-ctk", s["cache_type_k"],
             "-np", 1, "--jinja", *s["extra"], "--host", "127.0.0.1", "--port", port]
@@ -34,8 +35,7 @@ def main():
     p = argparse.ArgumentParser()
     p.add_argument("--model", default=None, help="key under models in config.yaml (default: roles.critic)")
     args = p.parse_args()
-    with open(ROOT / "config.yaml", encoding="utf-8") as f:
-        cfg = yaml.safe_load(f)
+    cfg = llm.load_config()  # honors HARNESS_CONFIG
     binary = os.environ.get("LLAMA_SERVER") or shutil.which("llama-server")
     if not binary or not Path(binary).exists():
         raise SystemExit("llama-server not found: set LLAMA_SERVER to its full path")

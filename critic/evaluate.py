@@ -69,15 +69,17 @@ def kappa(pairs):
     return None if chance == 1 else (agree - chance) / (1 - chance)
 
 
-def load_labels(path):
-    """(run_id, step) -> 0/1. Uses `final`; if empty, the labelers' answer when they agree.
+def load_labels(path, allow_single=False):
+    """(run_id, step) -> 0/1. Uses `final`; if empty, the labelers' answer when both labeled the
+    step and agree. A step with only one labeler's answer is left out (counted and reported)
+    unless allow_single is set.
     Returns the labels, the two-labeler pairs, and the number of unresolved disagreements."""
     data = Path(path).read_bytes()
     try:
         text = data.decode("utf-8-sig")
     except UnicodeDecodeError:
         text = data.decode("cp1252")  # Excel's "CSV" save on Windows
-    labels, pairs, unresolved = {}, [], 0
+    labels, pairs, unresolved, single = {}, [], 0, 0
     for line, row in enumerate(csv.DictReader(io.StringIO(text)), 2):
         values = {}
         for col in ("labeler_1", "labeler_2", "final"):
@@ -92,9 +94,16 @@ def load_labels(path):
             if a is not None and b is not None and a != b:
                 unresolved += 1
                 continue
+            if (a is None) != (b is None):  # only one labeler so far
+                single += 1
+                if not allow_single:
+                    continue
             final = a if a is not None else b
         if final is not None:
             labels[(row["run_id"], int(row["step"]))] = final
+    if single:
+        note = "used as labels" if allow_single else "left out; pass --allow-single to use them"
+        print(f"NOTE: {single} steps have only one labeler's answer ({note})")
     return labels, pairs, unresolved
 
 
@@ -115,8 +124,8 @@ def flagged_cases(rows, tau):
     print(f"runs that would fork at tau={tau}: {len(hit)} of {len(runs)}")
 
 
-def step_level(rows, labels_path, tau):
-    labels, pairs, unresolved = load_labels(labels_path)
+def step_level(rows, labels_path, tau, allow_single=False):
+    labels, pairs, unresolved = load_labels(labels_path, allow_single)
     scored = {(r["run_id"], r["step"]): r for r in rows}
     unknown = [k for k in labels if k not in scored]
     if unknown:
@@ -190,6 +199,8 @@ def main():
     p.add_argument("--labels", default=None, help="labeled CSV from critic.label_sheet")
     p.add_argument("--judge", default=str(ROOT / "results/scores.jsonl"))
     p.add_argument("--tau", type=float, default=None, help="evaluate this tau instead of choosing one")
+    p.add_argument("--allow-single", action="store_true",
+                   help="also use steps that only one labeler has answered")
     args = p.parse_args()
     if args.compare:
         compare(*args.compare)
@@ -206,7 +217,7 @@ def main():
     values = [r["critic_score"] for r in rows]
     print(f"critic {names.pop()}: {len(rows)} scored steps, {len(set(values))} distinct scores\n")
     if args.labels:
-        step_level(rows, args.labels, args.tau)
+        step_level(rows, args.labels, args.tau, args.allow_single)
     else:
         case_level(rows, args.judge, args.tau)
 

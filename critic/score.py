@@ -64,7 +64,14 @@ def score_steps(steps, out: Path, name: str):
 
 
 def merge(steps, parts_dir: Path, name: str, out: Path):
-    """Join the shard files. Refuses to write unless every step has exactly one score."""
+    """Join the shard files. Refuses to write unless every step has exactly one score, and never
+    overwrites a file that holds scores for other runs (e.g. another agent model's)."""
+    if out.exists():
+        old_runs = {r["run_id"] for r in read_jsonl(out)}
+        new_runs = {s["run_id"] for s in steps}
+        if old_runs - new_runs:
+            raise SystemExit(f"{out} holds scores for {len(old_runs - new_runs)} runs not in these steps "
+                             f"(e.g. {sorted(old_runs - new_runs)[0]}); use another --dir")
     scores = {}
     for path in sorted(parts_dir.glob(f"scores_{name}*.jsonl")):
         if path.name.endswith(".errors.jsonl"):
@@ -95,7 +102,9 @@ def main():
     p.add_argument("--shard", default=None, help="i/n: score only cases with case_idx %% n == i")
     p.add_argument("--limit", type=int, default=None, help="score at most this many steps (smoke test)")
     p.add_argument("--merge", action="store_true")
-    p.add_argument("--dir", default=str(ROOT / "outputs"))
+    p.add_argument("--dir", default=None,
+                   help="default: outputs/, or outputs/<folder of --steps> for any other steps file "
+                        "(e.g. outputs/llama-3.1-8b for outputs/llama-3.1-8b/steps_all.jsonl)")
     p.add_argument("--model", default=None,
                    help="key under models in config.yaml (default: roles.critic). Use it for --merge too")
     args = p.parse_args()
@@ -106,7 +115,12 @@ def main():
     if not steps:
         raise SystemExit(f"no steps in {args.steps}")
     name = critic_name()
-    outputs = Path(args.dir).resolve()
+    if args.dir:
+        outputs = Path(args.dir).resolve()
+    elif Path(args.steps).resolve() == Path(STEPS_PATH).resolve():
+        outputs = (ROOT / "outputs").resolve()
+    else:
+        outputs = (ROOT / "outputs" / Path(args.steps).resolve().parent.name).resolve()
     parts = outputs / "critic"
     if args.merge:
         merge(steps, parts, name, outputs / f"critic_scores_{name}.jsonl")

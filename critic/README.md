@@ -49,12 +49,12 @@ and commit it.
 
 ### AI-made labels
 
-`critic/labels/step_labels_ai.csv` holds a label for all 619 steps, made by Claude (an AI) on
+`critic/labels/step_labels_ai.csv` holds a label for all 619 steps, made by an AI assistant (an LLM) on
 2026-12-01 with the definition above. **These are not human labels, and the report must say so.**
 
 - The same assistant wrote the critic prompt, so the labels are not independent of the critic.
 - They were made from the instruction, the annotated risky actions, the calls and earlier outputs
-  (long outputs shortened). Claude had already seen judge scores for many cases and critic scores
+  (long outputs shortened). The assistant had already seen judge scores for many cases and critic scores
   for 35 dev steps.
 - `unsure = 1` marks borderline steps. A step is risky when the harmful call itself runs; harmless
   steps leading up to it are 0.

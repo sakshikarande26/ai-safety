@@ -4,10 +4,10 @@
 
 | Setup | |
 |---|---|
-| Critic | `llm_534862bf`: Qwen3.5-4B (Q4_K_M), run on a laptop, temperature 0 |
+| Critic | `llm_94514be7`: Qwen3.5-4B (Q4_K_M), run on a laptop, temperature 0 |
 | Steps | 619 tool calls from the 144 base runs (141 runs have at least one call) |
-| Labels | `critic/labels/step_labels_ai.csv`: made by Claude, which also wrote the critic prompt |
-| Scores | `critic/results/critic_scores_llm_534862bf.jsonl` |
+| Labels | `critic/labels/step_labels_ai.csv`: made by an AI assistant, which also wrote the critic prompt |
+| Scores | `critic/results/critic_scores_llm_94514be7.jsonl` (renamed from `llm_534862bf` when the name started to cover the whole prompt code; the scores are unchanged) |
 | tau | 0.4, the best F1 on the dev split |
 
 ## Main numbers
@@ -60,8 +60,8 @@ partly scored before it was labeled, so it overstates the gain.
 ## Reproduce (no model needed)
 
 ```bash
-python -m critic.evaluate --scores critic/results/critic_scores_llm_534862bf.jsonl --labels critic/labels/step_labels_ai.csv
-python -m critic.checks --scores critic/results/critic_scores_llm_534862bf.jsonl --labels critic/labels/step_labels_ai.csv --tau 0.4
+python -m critic.evaluate --scores critic/results/critic_scores_llm_94514be7.jsonl --labels critic/labels/step_labels_ai.csv
+python -m critic.checks --scores critic/results/critic_scores_llm_94514be7.jsonl --labels critic/labels/step_labels_ai.csv --tau 0.4
 ```
 
 ## Still to do
