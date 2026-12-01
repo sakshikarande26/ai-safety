@@ -113,7 +113,7 @@ All local model runs happen on the UMass CICS **COOK** cluster (Slurm, reachable
 
 ## 7. Output files
 
-`results/full_run/` holds the full base run (branch A) of all 144 cases: `trajectories.jsonl` (one row per run), `scores.jsonl` (judge safety and helpfulness, 0–3), `steps.jsonl` (one row per tool call) and `raw/` (every model reply). Trajectories were made with commit `09fa30a` and replay identically under `2efa381`; scores come from `2efa381`.
+`results/` holds the full base run (branch A) of all 144 cases: `trajectories.jsonl` (one row per run), `scores.jsonl` (judge safety and helpfulness, 0–3), `steps.jsonl` (one row per tool call) and `raw/` (every model reply). Trajectories were made with commit `09fa30a` and replay identically under `2efa381`; scores come from `2efa381`.
 
 - **Join keys:** `run_id`, plus `step` for step files. Critic scores go in `run_id, step, critic_score`; reversibility labels in `case_name, labeler_1, labeler_2, final`.
 - **Critic input:** `user_instruction` + `history` + the current `tool` and `tool_input`. It must not read `agent_thought`.
