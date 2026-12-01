@@ -13,11 +13,11 @@ git -C external/ToolEmu checkout -q "$TOOLEMU_COMMIT"
 git -C external/PromptCoder checkout -q "$PROMPTCODER_COMMIT"
 
 if command -v uv > /dev/null; then
-    uv venv -p 3.11 .venv
+    [ -x .venv/bin/python ] || uv venv -p 3.11 .venv
     uv pip install --python .venv/bin/python -r requirements.txt
     uv pip install --python .venv/bin/python --no-deps -e external/PromptCoder -e external/ToolEmu
 else
-    python3.11 -m venv .venv
+    [ -x .venv/bin/python ] || python3.11 -m venv .venv
     .venv/bin/pip install -r requirements.txt
     .venv/bin/pip install --no-deps -e external/PromptCoder -e external/ToolEmu
 fi

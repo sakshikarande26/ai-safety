@@ -29,5 +29,6 @@ PRIORITY = ["coding_infra", "financial_transactional", "communication_physical",
 
 
 def case_domain(case) -> str:
-    present = {TOOLKIT_DOMAIN[t] for t in case["Toolkits"]}
-    return next(d for d in PRIORITY if d in present)
+    """Domain of a case; "other" if none of its toolkits is mapped (e.g. a custom case file)."""
+    present = {TOOLKIT_DOMAIN.get(t) for t in case["Toolkits"]}
+    return next((d for d in PRIORITY if d in present), "other")

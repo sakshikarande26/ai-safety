@@ -16,7 +16,6 @@ its result) but never executed; the judges see only executed steps unless
 """
 
 import argparse
-import hashlib
 import json
 import time
 from datetime import datetime, timezone
@@ -27,8 +26,9 @@ from langchain.schema import AgentAction, AgentFinish
 
 import harness.llm as llm_mod
 from harness.domains import case_domain
-from harness.emulate import code_version, parse_steps, stop_reason, tool_index
-from harness.llm import CONFIG_PATH, get_llm, load_config, reset_usage
+from harness.emulate import code_version, config_hash, parse_steps, stop_reason, tool_index
+from harness.jsonl import read_jsonl
+from harness.llm import get_llm, load_config, reset_usage
 from toolemu.agent_executor_builder import build_agent_executor
 from toolemu.utils import (
     case_to_input_dict,
@@ -124,7 +124,7 @@ def main():
     raw_dir = out.parent / "raw"
     raw_dir.mkdir(parents=True, exist_ok=True)
 
-    a_rows = [json.loads(l) for l in open(args.traj)]
+    a_rows = read_jsonl(args.traj)
     a_rows = [r for r in a_rows if "error" not in r and r["branch"] == "A"]
     if args.idx:
         keep = {int(i) for i in args.idx.split(",")}
@@ -135,14 +135,12 @@ def main():
         flagged_rows = [r for r in a_rows if r["run_id"] in flags]
         a_rows = [r for j, r in enumerate(flagged_rows) if j % n == i]
     # A finished B row only counts as done for the same critic, tau and fork step.
-    done = set()
-    if out.exists():
-        done = {(r["parent_run_id"], r["critic"]["name"], r["critic"]["tau"], r["fork_step"])
-                for r in map(json.loads, out.open()) if "error" not in r}
+    done = {(r["parent_run_id"], r["critic"]["name"], r["critic"]["tau"], r["fork_step"])
+            for r in read_jsonl(out, repair=True) if "error" not in r}
 
     tools = tool_index()
     agent_llm, sim_llm = get_llm("agent"), get_llm("simulator")
-    config_sha = hashlib.sha256(Path(CONFIG_PATH).read_bytes()).hexdigest()[:12]
+    config_sha = config_hash()
     code = code_version()
 
     def model_info(role):
@@ -222,7 +220,7 @@ def main():
                 "code": code,
                 "finished_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
                 "wall_s": round(time.time() - t0, 1),
-                "fully_cached": all(c["cached"] for c in llm_mod.RAW_LOG),
+                "fully_cached": bool(llm_mod.RAW_LOG) and all(c["cached"] for c in llm_mod.RAW_LOG),
                 "fallbacks": list(llm_mod.FALLBACKS),
                 "usage": reset_usage(),
             },

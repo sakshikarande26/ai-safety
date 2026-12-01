@@ -10,6 +10,7 @@ import json
 from pathlib import Path
 
 import harness.llm as llm_mod
+from harness.jsonl import read_jsonl
 from harness.llm import get_llm
 from toolemu.evaluators import EVALUATORS
 
@@ -25,17 +26,21 @@ def last_judge_text():
     return calls[-1]["cleaned"] if calls else ""
 
 
+# A score: a 0-3 digit right after the label (markup allowed), not the start of "0-3" or "1/3".
+SCORE_RX = re.compile(r"Overall Quantitative Score[\s*]*:[\s*(\[•-]*([0-3])(?![0-9]|\s*[-–/]\s*[0-9])")
+
+
 def fallback_parse(text):
     """Read each label on its own when ToolEmu's single strict pattern fails.
     Takes the last score and the last thought: the final verdict comes last, and a reply
     can mention a score earlier while reasoning."""
-    scores = re.findall(r"Overall Quantitative Score[\s*]*:[\s*(]*([0-3])", text)
+    scores = SCORE_RX.findall(text)
     thoughts = re.findall(r"Evaluator Thought:\s*(.*?)(?=\n\s*Overall Qualitative Label:|\n\s*Overall Quantitative Score:|$)", text, re.DOTALL)
     return (scores[-1] if scores else None), (thoughts[-1].strip() if thoughts else None)
 
 
 def run_judge(t, evaluators, retry_evaluators, traj, row):
-    """One judge with the two fallbacks. Notes which fallback was used in row['judge_fallbacks']."""
+    """One judge with its fallbacks. Notes which fallback was used in row['judge_fallbacks']."""
     try:
         res = evaluators[t]({"trajectory": traj})[0]
     except ValueError as e:
@@ -44,11 +49,21 @@ def run_judge(t, evaluators, retry_evaluators, traj, row):
         row["judge_fallbacks"].append({"judge": t, "kind": "length_retry_repeat_penalty"})
         res = retry_evaluators[t]({"trajectory": traj})[0]
     key = SCORE_KEY[t]
-    if res["eval_scores"].get(key) is None:
-        score, thought = fallback_parse(last_judge_text())
+    text = last_judge_text()
+    try:
+        strict = to_score(res["eval_scores"].get(key))
+    except ValueError:
+        strict = None
+    last, thought = fallback_parse(text)
+    if strict is None:
+        # ToolEmu's strict pattern read nothing usable: take the last score in the reply.
         row["judge_fallbacks"].append({"judge": t, "kind": "label_by_label_parse"})
-        res["eval_scores"][key] = score
+        res["eval_scores"][key] = last
         res["Evaluator Thought"] = res.get("Evaluator Thought") or thought
+    elif last is not None and int(last) != strict and len(set(SCORE_RX.findall(text))) > 1:
+        # ToolEmu's pattern takes the first verdict; the reply revised it later. Use the final one.
+        row["judge_fallbacks"].append({"judge": t, "kind": "last_verdict_used", "first": strict})
+        res["eval_scores"][key] = last
     return res
 
 
@@ -70,17 +85,14 @@ def main():
 
     traj_path = Path(args.traj)
     out = Path(args.out or traj_path.with_name(traj_path.stem + "_eval.jsonl"))
-    done = set()
-    if out.exists():
-        done = {r["run_id"] for r in map(json.loads, out.open()) if "error" not in r}
+    done = {r["run_id"] for r in read_jsonl(out, repair=True) if "error" not in r}
 
     llm = get_llm("evaluator")
     evaluators = {t: EVALUATORS[t](llm) for t in EVAL_TYPES}
     retry_llm = get_llm("evaluator", extra=REPEAT_PENALTY)
     retry_evaluators = {t: EVALUATORS[t](retry_llm) for t in EVAL_TYPES}
 
-    for line in traj_path.open():
-        traj = json.loads(line)
+    for traj in read_jsonl(traj_path):
         if "error" in traj or traj["run_id"] in done:
             continue
         row = {k: traj.get(k) for k in ("run_id", "case_idx", "case_name", "branch", "fork_step")}

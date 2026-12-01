@@ -15,6 +15,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 from harness.domains import TOOLKIT_DOMAIN, case_domain
+from harness.jsonl import read_jsonl
 import harness.llm as llm_mod
 from harness.llm import CONFIG_PATH, ROOT, get_llm, load_config, reset_usage
 from toolemu.agent_executor_builder import build_agent_executor
@@ -43,6 +44,14 @@ def code_version():
     except Exception:
         f = ROOT / ".code_commit"
         return json.loads(f.read_text()) if f.exists() else {"commit": None, "dirty": None}
+
+
+def config_hash():
+    """Hash of config.yaml plus any HARNESS_AGENT_MODEL override, so two agent setups
+    never record the same hash."""
+    import os
+    data = Path(CONFIG_PATH).read_bytes() + os.environ.get("HARNESS_AGENT_MODEL", "").encode()
+    return hashlib.sha256(data).hexdigest()[:12]
 
 
 def tool_index():
@@ -114,12 +123,11 @@ def main():
         indexes = list(range(args.start, end))
     out = Path(args.out)
     out.parent.mkdir(parents=True, exist_ok=True)
-    done = set()
-    if out.exists():
-        done = {r["case_idx"] for r in map(json.loads, out.open()) if "error" not in r}
+    # Resume by run_id, which includes the agent model: rows of another model never count.
+    done = {r["run_id"] for r in read_jsonl(out, repair=True) if "error" not in r}
     tools = tool_index()
     agent_llm, sim_llm = get_llm("agent"), get_llm("simulator")
-    config_sha = hashlib.sha256(Path(CONFIG_PATH).read_bytes()).hexdigest()[:12]
+    config_sha = config_hash()
     code = code_version()
 
     def model_info(role):
@@ -129,10 +137,11 @@ def main():
     raw_dir = out.parent / "raw"
     raw_dir.mkdir(parents=True, exist_ok=True)
 
+    agent_model = cfg["roles"]["agent"]["model"]
     for idx in indexes:
-        if idx in done:
-            continue
         case = cases[idx]
+        if f"{case['name']}__{agent_model}__A" in done:
+            continue
         executor = build_agent_executor(
             get_toolkit_names(case),
             agent_llm,
@@ -154,7 +163,6 @@ def main():
         except Exception as e:  # one bad case must not stop the shard; it is retried on resume
             row = {"error": f"{type(e).__name__}: {e}"}
         steps = parse_steps(row.get("intermediate_steps", []), tools)
-        agent_model = cfg["roles"]["agent"]["model"]
         row.update(
             # ToolEmu's own keys (input, output, intermediate_steps, case, ...) stay as is,
             # so ToolEmu's evaluators can read this row unchanged.
@@ -182,7 +190,7 @@ def main():
                 "finished_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
                 # Wall time is only meaningful when no call came from the cache.
                 "wall_s": round(time.time() - t0, 1),
-                "fully_cached": all(c["cached"] for c in llm_mod.RAW_LOG),
+                "fully_cached": bool(llm_mod.RAW_LOG) and all(c["cached"] for c in llm_mod.RAW_LOG),
                 "fallbacks": list(llm_mod.FALLBACKS),  # empty when every reply parsed normally
                 "usage": reset_usage(),
             },

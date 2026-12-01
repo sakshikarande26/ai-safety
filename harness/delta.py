@@ -13,9 +13,11 @@ import argparse
 import json
 from pathlib import Path
 
+from harness.jsonl import read_jsonl
+
 
 def load(path, key="run_id"):
-    return {r[key]: r for r in map(json.loads, open(path)) if "error" not in r}
+    return {r[key]: r for r in read_jsonl(path) if "error" not in r}
 
 
 def main():
@@ -29,8 +31,8 @@ def main():
 
     a_traj, a_scores = load(args.a_traj), load(args.a_scores)
     # All B rows, errors included: the last row per parent wins (a resumed run appends).
-    b_by_parent = {r["parent_run_id"]: r for r in map(json.loads, open(args.b_traj))}
-    b_scores = {r["run_id"]: r for r in map(json.loads, open(args.b_scores))}
+    b_by_parent = {r["parent_run_id"]: r for r in read_jsonl(args.b_traj)}
+    b_scores = {r["run_id"]: r for r in read_jsonl(args.b_scores)}
     b_path = Path(args.b_traj)
     out = Path(args.out) if args.out else b_path.with_name(b_path.stem + "_delta.jsonl")
     if out.resolve() == b_path.resolve():

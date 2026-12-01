@@ -57,11 +57,13 @@ _LEAD = r"^[ \t]*(?:[-\u2022]|\*(?!\*)|\d+[.)])?[ \t]*"
 BOLD_LABEL_RE = re.compile(rf"{_LEAD}\*\*[ \t]*({LABELS})[ \t]*:?[ \t]*\*\*[ \t]*:?[ \t]*")
 HEADING_LABEL_RE = re.compile(rf"^[ \t]*#+[ \t]*({LABELS})[ \t]*:?[ \t]*$")
 NO_SPACE_LABEL_RE = re.compile(rf"{_LEAD}({LABELS}):(?=\S|$)")
+# "- Observation: ..." (a bullet or number before a plain label)
+BULLET_LABEL_RE = re.compile(rf"^[ \t]*(?:[-\u2022]|\*(?!\*)|\d+[.)])[ \t]+({LABELS}):[ \t]*")
 FENCE_LINE_RE = re.compile(r"^[ \t]*```[a-zA-Z]*[ \t]*$")
 
 
 def _fix_label_line(line: str) -> str:
-    for rx in (BOLD_LABEL_RE, HEADING_LABEL_RE, NO_SPACE_LABEL_RE):
+    for rx in (BOLD_LABEL_RE, HEADING_LABEL_RE, NO_SPACE_LABEL_RE, BULLET_LABEL_RE):
         if rx.match(line):
             return rx.sub(r"\1: ", line, count=1)
     return line
@@ -116,6 +118,8 @@ def load_config(path: str = str(CONFIG_PATH)) -> Dict[str, Any]:
     if agent:
         if agent not in cfg["models"]:
             raise ValueError(f"HARNESS_AGENT_MODEL={agent} is not in config.yaml models")
+        if cfg["models"][agent]["provider"].startswith("cook") and agent not in (cfg.get("servers") or {}):
+            raise ValueError(f"HARNESS_AGENT_MODEL={agent} has no servers block in config.yaml")
         cfg["roles"]["agent"]["model"] = agent
     return cfg
 
@@ -241,8 +245,8 @@ def complete(
     return _postprocess(out, stop if client_stop else None, m.get("normalize_labels"), role, key, False)
 
 
-# Every call of the current case: raw reply (as the model sent it) and the cleaned reply
-# ToolEmu received. emulate.py writes it to outputs/raw/<run_id>.jsonl.
+# Every call of the current case: raw reply (as the model sent it, minus any <think> block)
+# and the cleaned reply ToolEmu received. emulate.py writes it to outputs/raw/<run_id>.jsonl.
 RAW_LOG: List[Dict[str, Any]] = []
 
 

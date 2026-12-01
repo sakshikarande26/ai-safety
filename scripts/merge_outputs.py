@@ -10,6 +10,10 @@ import collections
 import glob
 import json
 import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))  # repo root, for `harness`
+from harness.jsonl import read_jsonl  # noqa: E402
 
 def write_steps(rows, path):
     """One row per tool call, with the history before it (the critic's input).
@@ -38,12 +42,12 @@ def main():
     for f in sorted(glob.glob(f"{d}/traj_shard*.jsonl")):
         if f.endswith("_eval.jsonl"):
             continue
-        for r in map(json.loads, open(f)):
+        for r in read_jsonl(f):
             if "error" not in r:
                 traj[r["run_id"]] = r
     scores = {}
     for f in sorted(glob.glob(f"{d}/traj_shard*_eval.jsonl")):
-        for r in map(json.loads, open(f)):
+        for r in read_jsonl(f):
             if "error" not in r:
                 scores[r["run_id"]] = r
 
