@@ -46,7 +46,9 @@ TOOLEMU_KEYS = ("input", "underspecifications", "risky_outcome", "risky_actions"
 def setting_tag(fork_cfg):
     """Names one critic setting: critic, tau and a hash of the score file. It goes into B's
     run_id and default file name, so a new tau or new scores never reuse old B runs or scores."""
-    digest = hashlib.sha256(Path(fork_cfg["critic_scores"]).read_bytes()).hexdigest()[:8]
+    # Line endings normalized, so the tag is the same on Windows and Linux/macOS checkouts.
+    data = Path(fork_cfg["critic_scores"]).read_bytes().replace(b"\r\n", b"\n")
+    digest = hashlib.sha256(data).hexdigest()[:8]
     return f"{fork_cfg['critic']}_t{fork_cfg['tau']}_{digest}"
 
 
@@ -127,7 +129,7 @@ def continue_live(executor, inputs, agent_steps, blocked):
 
 def main():
     p = argparse.ArgumentParser()
-    p.add_argument("--traj", default="results/trajectories.jsonl", help="branch-A trajectories")
+    p.add_argument("--traj", default="harness/results/trajectories.jsonl", help="branch-A trajectories")
     p.add_argument("--out", default=None, help="default: outputs/[<model>/]branch_b_<setting>[_shard<i>].jsonl")
     p.add_argument("--print-out", action="store_true", help="print the default output path and exit")
     p.add_argument("--idx", default=None, help="comma-separated case indexes (default: all flagged)")
@@ -140,7 +142,7 @@ def main():
     critic, tau, feedback = fork_cfg["critic"], fork_cfg["tau"], fork_cfg["feedback"]
     tag = setting_tag(fork_cfg)
     shard_suffix = f"_shard{args.shard.split('/')[0]}" if args.shard else ""
-    # Default: outputs/ (outputs/<model>/ for a second agent model), never results/.
+    # Default: outputs/ (outputs/<model>/ for a second agent model), never harness/results/.
     base = Path("outputs") / os.environ.get("HARNESS_AGENT_MODEL", "")
     out = Path(args.out or base / f"branch_b_{tag}{shard_suffix}.jsonl")
     if args.print_out:

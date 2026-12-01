@@ -41,8 +41,10 @@ def critic_role():
 
 
 def _file_hash(path) -> str:
+    """Hash of a text file with line endings normalized, so Windows (CRLF) and Linux/macOS (LF)
+    checkouts of the same file give the same critic name."""
     with open(path, "rb") as f:
-        return hashlib.sha256(f.read()).hexdigest()
+        return hashlib.sha256(f.read().replace(b"\r\n", b"\n")).hexdigest()
 
 
 def critic_name() -> str:
