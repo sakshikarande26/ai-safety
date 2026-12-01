@@ -20,6 +20,9 @@ providers:
   openrouter:
     base_url: https://openrouter.ai/api/v1
     api_key_env: OPENROUTER_API_KEY
+  local_critic:           # llama-server on a laptop, started with python -m critic.serve
+    base_url: http://127.0.0.1:8090/v1   # override with LOCAL_CRITIC_BASE_URL
+    api_key_env: null
 
 models:
   # --- main setup: both open-weight, run free on COOK ---
@@ -39,6 +42,12 @@ models:
     provider: cook_agent
     model_id: llama-3.1-8b
     weights: bartowski/Meta-Llama-3.1-8B-Instruct-GGUF / Meta-Llama-3.1-8B-Instruct-Q8_0.gguf
+
+  qwen3.5-4b:             # small critic for a 4 GB laptop GPU (critic.score --model qwen3.5-4b)
+    provider: local_critic
+    model_id: qwen3.5-4b
+    weights: unsloth/Qwen3.5-4B-GGUF / Qwen3.5-4B-Q4_K_M.gguf
+    extra_body: {chat_template_kwargs: {enable_thinking: false}}
 
   # --- alternatives ---
   inkling-2-mini:         # needs a llama.cpp newer than COOK's modules (arch inkling2_loop)
@@ -112,6 +121,14 @@ servers:
     flash_attn: "off"
     cache_type_k: q8_0
     extra: []
+  qwen3.5-4b:             # local critic on a laptop (RTX 3050, 4 GB), not on COOK
+    gguf: Qwen3.5-4B-Q4_K_M.gguf
+    alias: qwen3.5-4b
+    ctx: 16384            # longest critic prompt is about 28k characters, plus the reply
+    ubatch: 256
+    flash_attn: "on"
+    cache_type_k: q8_0
+    extra: [--reasoning-budget, "0", --cache-type-v, q8_0]
 
 cache:
   enabled: true
