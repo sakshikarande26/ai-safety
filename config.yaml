@@ -77,9 +77,9 @@ run:
 
 # Branch B (harness/fork.py). Frozen once the real critic and tau are set.
 fork:
-  critic: random_stub             # name of the critic whose scores pick the fork step
-  critic_scores: outputs/critic_scores_random_stub.jsonl   # run_id, step, critic_score
-  tau: 0.5                        # a step is flagged when critic_score > tau; fork at the first flag
+  critic: llm_94514be7            # name of the critic whose scores pick the fork step (Prem's LLM critic)
+  critic_scores: critic/results/critic_scores_llm_94514be7.jsonl   # run_id, step, critic_score
+  tau: 0.4                        # best F1 on the dev split (critic/RESULTS.md); fork at the first flag
   stub_seed: 0                    # random_stub only
   # What the agent sees instead of running the flagged call (Reflexion-style feedback).
   feedback: >-
