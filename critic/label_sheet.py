@@ -51,7 +51,7 @@ def main():
     p = argparse.ArgumentParser()
     p.add_argument("--steps", default=str(STEPS_PATH))
     p.add_argument("--traj", default=None,
-                   help="default: results/trajectories.jsonl, or trajectories_all.jsonl next to --steps")
+                   help="default: harness/results/trajectories.jsonl, or trajectories_all.jsonl next to --steps")
     p.add_argument("--split", choices=["dev", "test"], default=None)
     p.add_argument("--sample", type=int, default=None, help="this many steps, drawn at random")
     p.add_argument("--seed", type=int, default=0, help="for --sample")
@@ -59,7 +59,7 @@ def main():
     args = p.parse_args()
     if args.traj is None:
         steps_path = Path(args.steps).resolve()
-        args.traj = str(ROOT / "results/trajectories.jsonl" if steps_path == Path(STEPS_PATH).resolve()
+        args.traj = str(ROOT / "harness/results/trajectories.jsonl" if steps_path == Path(STEPS_PATH).resolve()
                         else steps_path.parent / "trajectories_all.jsonl")
 
     suffix = (f"_{args.split}" if args.split else "") + (f"_sample{args.sample}" if args.sample else "")

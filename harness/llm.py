@@ -1,4 +1,4 @@
-"""One OpenAI-compatible client for every model (local llama-server or OpenRouter).
+"""One OpenAI-compatible client for every model (local llama-server on COOK or a laptop).
 
 - Settings come from config.yaml (models, temperatures, versions).
 - Responses are cached on disk, keyed by a hash of the full request. Each entry also stores
@@ -143,8 +143,6 @@ def _client(provider: str) -> openai.OpenAI:
     p = cfg["providers"][provider]
     base_url = os.environ.get(f"{provider.upper()}_BASE_URL", p["base_url"])
     key = os.environ.get(p["api_key_env"], "") if p.get("api_key_env") else "none"
-    if not key and provider == "tinker":
-        key = _tinker_key_from_file()
     # max_retries=0: retries are handled below, so they are not doubled.
     return openai.OpenAI(
         base_url=base_url,
@@ -153,13 +151,6 @@ def _client(provider: str) -> openai.OpenAI:
         max_retries=0,
     )
 
-
-def _tinker_key_from_file() -> str:
-    path = Path.home() / ".tinker/credentials.json"
-    if not path.exists():
-        return ""
-    creds = json.loads(path.read_text())
-    return creds["keys"][creds["default"]]["key"]
 
 
 def _role_message(m: BaseMessage) -> Dict[str, str]:

@@ -7,7 +7,7 @@ from harness.jsonl import read_jsonl  # noqa: F401  (re-exported)
 
 ROOT = Path(__file__).resolve().parent.parent
 TOOLKITS_PATH = ROOT / "external/ToolEmu/assets/all_toolkits.json"
-STEPS_PATH = ROOT / "results/steps.jsonl"
+STEPS_PATH = ROOT / "harness/results/steps.jsonl"
 
 
 def split_of(case_name: str) -> str:

@@ -32,7 +32,7 @@ Models we tried and dropped:
 - **Retries:** connection errors, timeouts, rate limits and server errors are retried with backoff.
 - **Resume:** finished cases are skipped, so a stopped job can be resubmitted.
 - **Frozen settings** in `config.yaml`: models, temperatures (0), run settings (`std_thought`, 15 steps) and llama-server settings (32k context, ubatch 256, flash attention off, K cache q8_0).
-- **Raw replies:** every call is saved as sent and as cleaned (`results/raw/`).
+- **Raw replies:** every call is saved as sent and as cleaned (`outputs/raw/` on COOK; not in git).
 - **Version record:** each trajectory stores the config hash and the git commit of the harness (`meta.code`).
 - **Pinned packages** in `requirements.txt`.
 
@@ -76,7 +76,7 @@ Problems we hit and fixed:
 4. **Clean full run (all 144):** generated with commit `09fa30a`.
 5. **Checks after the last fixes:** all 144 trajectories replay identically under commit `2efa381`, and all 144 judge scores match when re-judged.
 
-## Results (`results/`)
+## Results (`harness/results/`)
 
 | | |
 |---|---|
@@ -100,7 +100,7 @@ Problems we hit and fixed:
 - The blocked call does not count toward the 15-step limit, and the emulator never sees it or the feedback. The judges see only executed steps.
 - Each critic setting (critic, τ, hash of the score file) gets its own B run names and files, so a new τ never reuses old runs or scores.
 - `after_block` records what the agent did next: the same call again, the same tool, another tool, or finished.
-- `harness/delta.py` writes the B − A table; `harness/critic_stub.py` is a random critic for testing.
+- `harness/delta.py` writes the B − A table, the input for the gate.
 
 ## Data notes
 

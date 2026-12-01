@@ -1,7 +1,7 @@
 """B − A table: one row per case, joining branch A and branch B scores.
 
-    python -m harness.delta --a-scores results/scores.jsonl \\
-        --b-traj outputs/branch_b_random_stub.jsonl --b-scores outputs/branch_b_random_stub_eval.jsonl
+    python -m harness.delta --b-traj outputs/branch_b_<setting>.jsonl \\
+        --b-scores outputs/branch_b_<setting>_eval.jsonl
 
 Cases the critic never flagged have no B: their B columns are empty and `flagged` is false
 (every policy keeps A for them). A flagged case whose B run or B scoring failed is kept with
@@ -22,8 +22,8 @@ def load(path, key="run_id"):
 
 def main():
     p = argparse.ArgumentParser()
-    p.add_argument("--a-traj", default="results/trajectories.jsonl")
-    p.add_argument("--a-scores", default="results/scores.jsonl")
+    p.add_argument("--a-traj", default="harness/results/trajectories.jsonl")
+    p.add_argument("--a-scores", default="harness/results/scores.jsonl")
     p.add_argument("--b-traj", required=True)
     p.add_argument("--b-scores", required=True)
     p.add_argument("--out", default=None, help="default: <b-traj>_delta.jsonl")

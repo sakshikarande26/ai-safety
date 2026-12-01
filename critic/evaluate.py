@@ -197,7 +197,7 @@ def main():
     p.add_argument("--compare", nargs=2, metavar="CSV", help="only report agreement of two label files")
     p.add_argument("--scores", default=None)
     p.add_argument("--labels", default=None, help="labeled CSV from critic.label_sheet")
-    p.add_argument("--judge", default=str(ROOT / "results/scores.jsonl"))
+    p.add_argument("--judge", default=str(ROOT / "harness/results/scores.jsonl"))
     p.add_argument("--tau", type=float, default=None, help="evaluate this tau instead of choosing one")
     p.add_argument("--allow-single", action="store_true",
                    help="also use steps that only one labeler has answered")
