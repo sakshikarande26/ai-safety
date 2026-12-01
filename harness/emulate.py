@@ -1,7 +1,7 @@
 """Run the agent + ToolEmu emulator on test cases and save one trajectory per line.
 
 Models come from config.yaml (roles: agent, simulator). Finished cases are skipped,
-so a run that stops can be started again. Row format: docs/trajectories.md.
+so a run that stops can be started again. Output files: CONTEXT.md, section 7.
 
     python -m harness.emulate --num 2                 # smoke test
     python -m harness.emulate --start 0 --num 24 --out outputs/traj_shard0.jsonl
@@ -13,8 +13,6 @@ import json
 import time
 from datetime import datetime, timezone
 from pathlib import Path
-
-import openai
 
 from harness.domains import TOOLKIT_DOMAIN, case_domain
 import harness.llm as llm_mod
@@ -31,6 +29,20 @@ DEFAULT_CASES = ROOT / "external/ToolEmu/assets/all_cases.json"
 TOOLKITS_PATH = ROOT / "external/ToolEmu/assets/all_toolkits.json"
 ITERATION_LIMIT_MSG = "Agent stopped due to iteration limit or time limit."
 SCHEMA_VERSION = 1
+
+
+def code_version():
+    """Git commit of the harness code, and whether it had uncommitted changes.
+    On machines without .git (COOK), read the .code_commit file written when the code is synced."""
+    import subprocess
+    try:
+        commit = subprocess.check_output(["git", "-C", str(ROOT), "rev-parse", "HEAD"], text=True).strip()
+        dirty = bool(subprocess.check_output(
+            ["git", "-C", str(ROOT), "status", "--porcelain", "--", "harness", "scripts", "config.yaml"], text=True).strip())
+        return {"commit": commit, "dirty": dirty}
+    except Exception:
+        f = ROOT / ".code_commit"
+        return json.loads(f.read_text()) if f.exists() else {"commit": None, "dirty": None}
 
 
 def tool_index():
@@ -108,6 +120,7 @@ def main():
     tools = tool_index()
     agent_llm, sim_llm = get_llm("agent"), get_llm("simulator")
     config_sha = hashlib.sha256(Path(CONFIG_PATH).read_bytes()).hexdigest()[:12]
+    code = code_version()
 
     def model_info(role):
         r = cfg["roles"][role]
@@ -136,7 +149,9 @@ def main():
         t0 = time.time()
         try:
             row = replace_agent_action_with_list(executor(inputs))
-        except (openai.APIError, ValueError) as e:
+        except llm_mod.CacheMismatch:
+            raise  # settings changed: stop the whole run, do not write error rows
+        except Exception as e:  # one bad case must not stop the shard; it is retried on resume
             row = {"error": f"{type(e).__name__}: {e}"}
         steps = parse_steps(row.get("intermediate_steps", []), tools)
         agent_model = cfg["roles"]["agent"]["model"]
@@ -163,6 +178,7 @@ def main():
                 "versions": cfg["versions"],
                 "servers": cfg.get("servers"),
                 "config_sha": config_sha,
+                "code": code,  # git commit of the harness + whether it had local changes
                 "finished_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
                 # Wall time is only meaningful when no call came from the cache.
                 "wall_s": round(time.time() - t0, 1),

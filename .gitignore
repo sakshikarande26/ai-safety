@@ -13,3 +13,5 @@ old/
 .idea/
 .vscode/
 scripts/cook_run.sbatch
+.code_commit
+scripts/sync_cook.sh

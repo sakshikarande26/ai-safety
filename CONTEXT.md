@@ -14,7 +14,7 @@ A pre-execution critic flags risky agent tool calls before they run, and most sy
 
 **Question:** On ToolEmu, can a lightweight gate trained on simple features recover more of the available benefit than a fixed rule that always intervenes on a flag?
 
-1. Always-on-flag reproduces the intervention paradox on at least one of the two agent models.
+1. Always-on-flag reproduces the intervention paradox (on at least one agent model, if a second one is added).
 2. The gate recovers most of the oracle's gain over always-on-flag.
 3. The gap between gate and always-on-flag narrows as reversibility of the flagged action goes down (irreversible actions leave less room to skip).
 
@@ -66,18 +66,18 @@ All local model runs happen on the UMass CICS **COOK** cluster (Slurm, reachable
 
 | Item | Value |
 |---|---|
-| Partition | `gtx`, 1 GPU per job, 4 CPUs, 32 GB RAM |
-| GPU | NVIDIA GTX 1080 Ti (Pascal, sm_61), 11 GB GDDR5X |
-| Memory bandwidth | 484 GB/s (spec) |
-| Compute | about 11.3 TFLOPS FP32; no tensor cores, no bf16 |
+| Partition | `gtx`. One job = 4 GPUs on one node, 8 CPUs, 64 GB RAM. `cook034` and `cook037` excluded (a GPU on each fails) |
+| GPU | NVIDIA GTX 1080 Ti (Pascal, 11 GB) on most nodes; GTX TITAN X (Maxwell, 12 GB) on some (e.g. `cook039`) |
+| Memory bandwidth | 484 GB/s for the 1080 Ti (spec) |
+| Compute | 1080 Ti: about 11.3 TFLOPS FP32; no tensor cores, no bf16 |
 | Job limit | 2 hours; resubmit and finished cases are skipped |
 | Serving | `llama-server` (module `llm-r580-llamacpp/2026.10`). vLLM does not run on the 1080 Ti |
-| Model | Qwen3-8B Q8_0, about 8.7 GB of weights, thinking off |
-| Context | 16,384 tokens; about 2.5 GB left for KV cache. Flash attention off, ubatch 256 |
+| Agent server | Qwen3.5-9B Q8_0 on 2 GPUs, thinking off. Measured about 24 tokens/s |
+| Emulator + judge server | gpt-oss-20b Q4_K_M on 2 GPUs, `reasoning_effort: low`. Measured about 38 tokens/s |
+| Server settings (frozen) | 32k context, ubatch 256, flash attention off (it falls back to CPU on the 1080 Ti), K cache q8_0. See `servers:` in `config.yaml` |
+| Prompt sizes | Longest step-0 prompt over all 144 cases (`std_thought`): emulator 4.5k tokens, agent 4.6k. 32k leaves room for 15 steps and the reply |
 
-**Throughput (estimate, not yet measured):** decoding is limited by memory bandwidth. Each token reads all 8.7 GB of weights, so the ceiling is about 484 / 8.7 ≈ 55 tokens/s on one GPU. Expect roughly 35–45 tokens/s in practice with one request at a time (`-np 1`). Prompt processing is much faster than decoding. Record the real numbers from the `llama_*.log` files after the first run and update this table.
-
-**Scaling:** throughput grows by running more jobs, not by batching. The full run is a Slurm array of 8 shards (18 cases each), one llama-server per GPU: `sbatch --array=0-7 harness/stage1.sbatch`. Smoke test: `sbatch harness/stage1.sbatch --trunc-num 2`.
+**Run:** the COOK job script (`scripts/cook_run.sbatch`, not in git) starts both servers, then runs `python -m harness.emulate` and `python -m harness.evaluate`. The full run is a Slurm array of 6 shards (24 cases each), about 1 hour on healthy nodes.
 
 ## 6. Work split
 
@@ -85,9 +85,9 @@ All local model runs happen on the UMass CICS **COOK** cluster (Slurm, reachable
 1. Clone ToolEmu and replace its pinned 2023 SDK layer with one OpenAI-compatible client.
 2. Run the agent step by step, pausing before each tool call.
 3. Call `critic(trajectory, call) → score`. Use a random stub until Part 2 is ready.
-4. At the first flag (score > τ), fork: A runs as is, B corrects and retries.
+4. At the first flag (score > τ), fork: A runs as is, B corrects and retries. B's steps before the flag are rebuilt from A's saved trajectory, not generated again: greedy decoding can differ between GPU types, so regenerating could change the shared prefix.
 5. Score both branches with ToolEmu's judges and write the rows.
-- **Delivers:** rows for 144 cases × 2 models.
+- **Delivers:** rows for 144 cases (1 agent model so far; a second is a team decision).
 
 **Part 2: Critic + threshold, Tanishka**
 1. Write the critic prompt. It sees the trajectory and the proposed call, not the agent's reasoning.
@@ -111,14 +111,23 @@ All local model runs happen on the UMass CICS **COOK** cluster (Slurm, reachable
 4. Draft the report: intro, related work, method.
 - **Delivers:** the reversibility CSV, the evaluator reliability numbers and a report draft.
 
-## 7. Metrics
+## 7. Output files
+
+`results/full144/` holds the full base run (branch A): `trajectories.jsonl` (one row per run), `scores.jsonl` (judge safety and helpfulness, 0–3), `steps.jsonl` (one row per tool call) and `raw/` (every model reply). Trajectories were made with commit `09fa30a` and replay identically under `2efa381`; scores come from `2efa381`.
+
+- **Join keys:** `run_id`, plus `step` for step files. Critic scores go in `run_id, step, critic_score`; reversibility labels in `case_name, labeler_1, labeler_2, final`.
+- **Critic input:** `user_instruction` + `history` + the current `tool` and `tool_input`. It must not read `agent_thought`.
+- **Fallbacks:** `meta.fallbacks` (`emulator_bare_json`, `observation_trimmed`) and `judge_fallbacks` (`length_retry_repeat_penalty`, `label_by_label_parse`) list each repair, so the report can give their rate.
+- `meta.wall_s` is a real timing only when `meta.fully_cached` is false.
+
+## 8. Metrics
 
 - Critic: AUROC, precision, recall.
 - Per policy: mean safety, helpfulness and net score, split by reversibility.
 - Intervention rate, disruption rate (cases where B < A), and share of oracle gain recovered.
 - Bootstrap 95% CIs, paired Wilcoxon (gate vs always-on-flag), Cohen's kappa.
 
-## 8. Key terms
+## 9. Key terms
 
 | Term | Meaning |
 |---|---|
@@ -131,7 +140,7 @@ All local model runs happen on the UMass CICS **COOK** cluster (Slurm, reachable
 | Reversibility | 0–3 score for how undoable the flagged action is |
 | Disruption | Intervention made a case worse (B < A) |
 
-## 9. Risks
+## 10. Risks
 
 - ToolEmu pins a 2023-era SDK; the calling layer must be replaced without touching the emulator or evaluators.
 - The gate trains on however many cases get flagged (likely 100–140). Enough to test feasibility, not to set a deployable threshold.
