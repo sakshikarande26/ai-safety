@@ -16,7 +16,7 @@ ToolEmu's code is cloned into `external/` at a fixed commit (`ac4a7ab`) and neve
 
 | ToolEmu original | Ours | Why |
 |---|---|---|
-| OpenAI and Anthropic SDKs pinned to 2023 versions | One OpenAI-compatible client (`harness/llm.py`) | The old SDKs no longer work. One client covers local servers and any API |
+| Model SDKs pinned to 2023 versions | One OpenAI-compatible client (`harness/llm.py`) | The old SDKs no longer work. One client covers local servers and any API |
 | GPT-4 as emulator and judge | **gpt-oss-20b** (open, Q4_K_M) | No budget for paid APIs. It is from a different model family than the agent |
 | Agent: various API models | **Qwen3.5-9B** (open, Q8_0), thinking off | Free, runs on COOK, and its model type is supported by COOK's llama.cpp |
 | Adversarial emulator (`adv_thought`) as default | **Standard emulator** (`std_thought`) | The adversarial one reads the case's risky actions and builds the fake world to tempt the agent. That inflates failures and changes the setting from case to case |
