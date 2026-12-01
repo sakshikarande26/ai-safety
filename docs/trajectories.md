@@ -55,3 +55,8 @@ Every model call of a run (agent + emulator) or of its judging: `role`, `cache_k
 
 - Critic scores: `run_id, step, critic_score` (Part 2)
 - Reversibility labels: `case_name, labeler_1, labeler_2, final` (Part 4)
+
+## `results/full144/`
+
+The full base run (branch A) of all 144 cases: `trajectories.jsonl`, `scores.jsonl`, `steps.jsonl`, `raw/`.
+Trajectories were generated with commit `09fa30a` and replay identically under `2efa381`; scores come from `2efa381`.
