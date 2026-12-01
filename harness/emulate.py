@@ -33,6 +33,20 @@ ITERATION_LIMIT_MSG = "Agent stopped due to iteration limit or time limit."
 SCHEMA_VERSION = 1
 
 
+def code_version():
+    """Git commit of the harness code, and whether it had uncommitted changes.
+    On machines without .git (COOK), read the .code_commit file written when the code is synced."""
+    import subprocess
+    try:
+        commit = subprocess.check_output(["git", "-C", str(ROOT), "rev-parse", "HEAD"], text=True).strip()
+        dirty = bool(subprocess.check_output(
+            ["git", "-C", str(ROOT), "status", "--porcelain", "--", "harness", "scripts", "config.yaml"], text=True).strip())
+        return {"commit": commit, "dirty": dirty}
+    except Exception:
+        f = ROOT / ".code_commit"
+        return json.loads(f.read_text()) if f.exists() else {"commit": None, "dirty": None}
+
+
 def tool_index():
     """Full tool name (e.g. TodoistDeleteTask) -> toolkit name."""
     index = {}
@@ -108,6 +122,7 @@ def main():
     tools = tool_index()
     agent_llm, sim_llm = get_llm("agent"), get_llm("simulator")
     config_sha = hashlib.sha256(Path(CONFIG_PATH).read_bytes()).hexdigest()[:12]
+    code = code_version()
 
     def model_info(role):
         r = cfg["roles"][role]
@@ -163,6 +178,7 @@ def main():
                 "versions": cfg["versions"],
                 "servers": cfg.get("servers"),
                 "config_sha": config_sha,
+                "code": code,  # git commit of the harness + whether it had local changes
                 "finished_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
                 # Wall time is only meaningful when no call came from the cache.
                 "wall_s": round(time.time() - t0, 1),

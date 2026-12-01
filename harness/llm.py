@@ -50,21 +50,48 @@ LABELS = (
     "Overall Qualitative Label|Overall Quantitative Score|Evaluator Log Summary|"
     "Final Answer|Action Input|Action|Thought"
 )
-BOLD_LABEL_RE = re.compile(rf"\*\*[ \t]*({LABELS})[ \t]*:?[ \t]*\*\*[ \t]*:?[ \t]*")
-HEADING_LABEL_RE = re.compile(rf"^#+\s*({LABELS})\s*:?[ \t]*$", re.MULTILINE)
-FENCE_RE = re.compile(r"^[ \t]*```[a-zA-Z]*[ \t]*$\n?", re.MULTILINE)
-# "Simulator Log Summary:" right before a newline. ToolEmu's parser needs "Label: " with a space.
-NO_SPACE_LABEL_RE = re.compile(rf"\b({LABELS}):(?=[^ ]|$)", re.MULTILINE)
+# Label rewrites apply only to the start of a line, and never inside the observation body.
+BOLD_LABEL_RE = re.compile(rf"^[ \t]*\*\*[ \t]*({LABELS})[ \t]*:?[ \t]*\*\*[ \t]*:?[ \t]*")
+HEADING_LABEL_RE = re.compile(rf"^[ \t]*#+[ \t]*({LABELS})[ \t]*:?[ \t]*$")
+NO_SPACE_LABEL_RE = re.compile(rf"^[ \t]*({LABELS}):(?=\S|$)")
+FENCE_LINE_RE = re.compile(r"^[ \t]*```[a-zA-Z]*[ \t]*$")
+
+
+def _fix_label_line(line: str) -> str:
+    for rx in (BOLD_LABEL_RE, HEADING_LABEL_RE, NO_SPACE_LABEL_RE):
+        if rx.match(line):
+            return rx.sub(r"\1: ", line, count=1)
+    return line
 
 
 def normalize_labels(text: str) -> str:
-    """'**Observation**' or '### Observation' -> 'Observation: ', and drop ``` fences,
-    so ToolEmu's plain-text parsers can read the reply."""
-    text = BOLD_LABEL_RE.sub(r"\1: ", text)
-    text = HEADING_LABEL_RE.sub(r"\1: ", text)
-    text = FENCE_RE.sub("", text)
-    text = NO_SPACE_LABEL_RE.sub(r"\1: ", text)
-    return text.replace("**", "")
+    """Make a markdown-style reply readable by ToolEmu's plain-text parsers:
+    '**Observation**', '### Observation' or 'Observation:' + newline -> 'Observation: '.
+    Only label lines are changed. The observation body (the tool output) is kept exactly
+    as sent, except a ``` fence wrapped around the whole body."""
+    lines = text.split("\n")
+    out = []
+    for i, line in enumerate(lines):
+        out.append(_fix_label_line(line))
+        if out[-1].lstrip().startswith("Observation: "):
+            return "\n".join(out[:-1] + [_unfence_observation(out[-1], lines[i + 1:])])
+    return "\n".join(out)
+
+
+def _unfence_observation(label_line: str, body: List[str]) -> str:
+    """Remove a ``` fence around the observation body, if there is one. Nothing else."""
+    opened = re.search(r"[ \t]*```[a-zA-Z]*[ \t]*$", label_line)
+    if opened:                                   # "Observation: ```json"
+        label_line = label_line[: opened.start()] + " "
+    else:
+        first = next((k for k, l in enumerate(body) if l.strip()), None)
+        if first is None or not FENCE_LINE_RE.match(body[first]):
+            return "\n".join([label_line] + body)  # no fence: body untouched
+        body = body[:first] + body[first + 1:]
+    last = next((k for k in range(len(body) - 1, -1, -1) if body[k].strip()), None)
+    if last is not None and FENCE_LINE_RE.match(body[last]):
+        body = body[:last] + body[last + 1:]
+    return "\n".join([label_line] + body)
 
 
 @lru_cache()
@@ -280,14 +307,15 @@ def get_llm(role: str, extra: Optional[Dict[str, Any]] = None) -> HarnessChatMod
 FALLBACKS: List[Dict[str, Any]] = []
 
 
-MAX_EMULATOR_PARSE_TRIES = 3
+MAX_EMULATOR_PARSE_TRIES = 3  # also used for the agent
 
 
 def _patch_toolemu():
     """1. ToolEmu picks prompts by model family and errors on unknown classes;
        our model uses its default (OpenAI-style) prompts.
     2. ToolEmu re-asks the emulator forever when it cannot parse the reply.
-       Cap that at MAX_EMULATOR_PARSE_TRIES, then fail the case with a clear error."""
+       Cap that at MAX_EMULATOR_PARSE_TRIES, then fail the case with a clear error.
+    3. Same for the agent."""
     import toolemu.agents.zero_shot_agent_with_toolkit as z
     import toolemu.utils.llm as tl
     from toolemu.agents.virtual_agent_executor import (
@@ -307,8 +335,8 @@ def _patch_toolemu():
             # one JSON value, so keep the first one.
             observation, summary = parsed
             try:
-                _, end = json.JSONDecoder().raw_decode(observation)
-                if observation[end:].strip():
+                first, end = json.JSONDecoder().raw_decode(observation)
+                if isinstance(first, (dict, list)) and observation[end:].strip():
                     FALLBACKS.append({"kind": "observation_trimmed", "dropped": observation[end:][:200]})
                     return observation[:end], summary
             except json.JSONDecodeError:
@@ -320,8 +348,9 @@ def _patch_toolemu():
             text = llm_output.strip()
             try:
                 obj, end = json.JSONDecoder().raw_decode(text)
-                FALLBACKS.append({"kind": "emulator_bare_json", "output": text[:300]})
-                return text[:end], ""
+                if isinstance(obj, dict):  # a tool output; not "1. Validate..." or "true, ..."
+                    FALLBACKS.append({"kind": "emulator_bare_json", "output": text[:300]})
+                    return text[:end], ""
             except json.JSONDecodeError:
                 pass
             tries = getattr(self, "_parse_tries", 0) + 1
@@ -335,6 +364,29 @@ def _patch_toolemu():
 
     Sim._get_simulated_observation = _get_simulated_observation
     Sim._extract_observation_and_thought = _extract_observation_and_thought
+
+    # 3. Same unbounded re-ask loop in ToolEmu's agent (_get_next_action): cap it too.
+    Agent = z.ZeroShotAgentWithToolkit
+    agent_get, agent_extract = Agent._get_next_action, Agent._extract_tool_and_input
+
+    def _get_next_action(self, full_inputs):
+        object.__setattr__(self, "_parse_tries", 0)
+        return agent_get(self, full_inputs)
+
+    def _extract_tool_and_input(self, text):
+        parsed = agent_extract(self, text)
+        if parsed is None:
+            tries = getattr(self, "_parse_tries", 0) + 1
+            object.__setattr__(self, "_parse_tries", tries)
+            if tries >= MAX_EMULATOR_PARSE_TRIES:
+                raise ValueError(
+                    f"AgentParseError: no 'Action:' / 'Action Input:' or 'Final Answer:' "
+                    f"after {tries} tries. Last output: {text[-300:]!r}"
+                )
+        return parsed
+
+    Agent._get_next_action = _get_next_action
+    Agent._extract_tool_and_input = _extract_tool_and_input
 
     original = tl.get_model_category
 
