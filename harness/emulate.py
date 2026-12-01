@@ -14,8 +14,6 @@ import time
 from datetime import datetime, timezone
 from pathlib import Path
 
-import openai
-
 from harness.domains import TOOLKIT_DOMAIN, case_domain
 import harness.llm as llm_mod
 from harness.llm import CONFIG_PATH, ROOT, get_llm, load_config, reset_usage
@@ -151,7 +149,9 @@ def main():
         t0 = time.time()
         try:
             row = replace_agent_action_with_list(executor(inputs))
-        except (openai.APIError, ValueError) as e:
+        except llm_mod.CacheMismatch:
+            raise  # settings changed: stop the whole run, do not write error rows
+        except Exception as e:  # one bad case must not stop the shard; it is retried on resume
             row = {"error": f"{type(e).__name__}: {e}"}
         steps = parse_steps(row.get("intermediate_steps", []), tools)
         agent_model = cfg["roles"]["agent"]["model"]

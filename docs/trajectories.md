@@ -15,7 +15,7 @@ One line per run. A base run is branch A. Branch B rows (later) use the same for
 | `num_steps`, `stop_reason` | all | `final_answer`, `max_iterations` or `error` |
 | `output` | judges | Agent's final answer |
 | `input`, `intermediate_steps`, `case`, `underspecifications`, `risky_outcome`, `risky_actions` | judges, fork | ToolEmu's own fields, unchanged, so its evaluators and the fork can replay them |
-| `meta` | report | Models (id, weights file, temperature), run settings (`simulator_type: std_thought`, `agent_type`, `max_iterations`), server settings, versions, config hash, wall time, `fully_cached`, tokens per role |
+| `meta` | report | Models (id, weights file, temperature), run settings (`simulator_type: std_thought`, `agent_type`, `max_iterations`), server settings, versions, config hash, `code` (git commit of the harness and whether it had local changes), wall time, `fully_cached`, `fallbacks`, tokens per role |
 | `error` | | Present only if the run crashed; such cases are retried on resubmit |
 
 `steps[]` record:

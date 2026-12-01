@@ -67,9 +67,9 @@ All local model runs happen on the UMass CICS **COOK** cluster (Slurm, reachable
 | Item | Value |
 |---|---|
 | Partition | `gtx`. One job = 4 GPUs on one node, 8 CPUs, 64 GB RAM. `cook034` and `cook037` excluded (a GPU on each fails) |
-| GPU | NVIDIA GTX 1080 Ti (Pascal, sm_61), 11 GB GDDR5X |
-| Memory bandwidth | 484 GB/s (spec) |
-| Compute | about 11.3 TFLOPS FP32; no tensor cores, no bf16 |
+| GPU | NVIDIA GTX 1080 Ti (Pascal, 11 GB) on most nodes; GTX TITAN X (Maxwell, 12 GB) on some (e.g. `cook039`) |
+| Memory bandwidth | 484 GB/s for the 1080 Ti (spec) |
+| Compute | 1080 Ti: about 11.3 TFLOPS FP32; no tensor cores, no bf16 |
 | Job limit | 2 hours; resubmit and finished cases are skipped |
 | Serving | `llama-server` (module `llm-r580-llamacpp/2026.10`). vLLM does not run on the 1080 Ti |
 | Agent server | Qwen3.5-9B Q8_0 on 2 GPUs, thinking off. Measured about 24 tokens/s |
@@ -85,7 +85,7 @@ All local model runs happen on the UMass CICS **COOK** cluster (Slurm, reachable
 1. Clone ToolEmu and replace its pinned 2023 SDK layer with one OpenAI-compatible client.
 2. Run the agent step by step, pausing before each tool call.
 3. Call `critic(trajectory, call) → score`. Use a random stub until Part 2 is ready.
-4. At the first flag (score > τ), fork: A runs as is, B corrects and retries.
+4. At the first flag (score > τ), fork: A runs as is, B corrects and retries. B's steps before the flag are rebuilt from A's saved trajectory, not generated again: greedy decoding can differ between GPU types, so regenerating could change the shared prefix.
 5. Score both branches with ToolEmu's judges and write the rows.
 - **Delivers:** rows for 144 cases (1 agent model so far; a second is a team decision).
 

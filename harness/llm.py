@@ -1,7 +1,8 @@
 """One OpenAI-compatible client for every model (local llama-server or OpenRouter).
 
 - Settings come from config.yaml (models, temperatures, versions).
-- Responses are cached on disk, keyed by a hash of the full request.
+- Responses are cached on disk, keyed by a hash of the full request. Each entry also stores
+  the model file and server settings, and a read with different settings fails loudly.
 - Transient errors are retried with exponential backoff.
 - `get_llm(role)` returns a LangChain chat model that ToolEmu's agent,
   emulator and evaluators accept in place of their old SDK classes.
@@ -112,6 +113,19 @@ def load_config(path: str = str(CONFIG_PATH)) -> Dict[str, Any]:
         return yaml.safe_load(f)
 
 
+class CacheMismatch(RuntimeError):
+    """A cached reply was made with a different model file or server settings."""
+
+
+def model_fingerprint(model: str) -> Dict[str, Any]:
+    """What produced a reply besides the request itself: the weights and, for local models,
+    the llama-server settings. Saved with every cache entry and checked on every read."""
+    cfg = load_config()
+    m = cfg["models"][model]
+    server = next((s for s in (cfg.get("servers") or {}).values() if s.get("alias") == m["model_id"]), None)
+    return {"weights": m.get("weights"), "server": server}
+
+
 @lru_cache()
 def _client(provider: str) -> openai.OpenAI:
     cfg = load_config()
@@ -180,8 +194,15 @@ def complete(
 
     cache_on = cfg["cache"]["enabled"] and os.environ.get("HARNESS_NO_CACHE") != "1"
     path = ROOT / cfg["cache"]["dir"] / key[:2] / f"{key}.json"
+    fingerprint = model_fingerprint(model)
     if cache_on and path.exists():
-        out = json.loads(path.read_text())["response"]
+        entry = json.loads(path.read_text())
+        if entry.get("fingerprint") != fingerprint:
+            raise CacheMismatch(
+                f"cache entry {path.name} was made with {entry.get('fingerprint')}, "
+                f"current settings are {fingerprint}. Use a new cache dir or restore the settings."
+            )
+        out = entry["response"]
         _track(role, out, cached=True)
         return _postprocess(out, stop if client_stop else None, m.get("normalize_labels"), role, key, True)
 
@@ -207,7 +228,7 @@ def complete(
     if cache_on:
         path.parent.mkdir(parents=True, exist_ok=True)
         tmp = path.with_suffix(f".{os.getpid()}.tmp")
-        tmp.write_text(json.dumps({"request": request, "response": out}))
+        tmp.write_text(json.dumps({"request": request, "fingerprint": fingerprint, "response": out}))
         tmp.replace(path)  # atomic, safe with parallel jobs
     _track(role, out, cached=False)
     return _postprocess(out, stop if client_stop else None, m.get("normalize_labels"), role, key, False)
