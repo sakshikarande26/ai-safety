@@ -354,6 +354,7 @@ FALLBACKS: List[Dict[str, Any]] = []
 
 
 MAX_EMULATOR_PARSE_TRIES = 3  # also used for the agent
+EMULATOR_RETRY_EXTRA = {"repeat_penalty": 1.1}  # one retry after the emulator loops
 
 
 def _patch_toolemu():
@@ -372,7 +373,22 @@ def _patch_toolemu():
 
     def _get_simulated_observation(self, *a, **kw):
         object.__setattr__(self, "_parse_tries", 0)
-        return original_get(self, *a, **kw)
+        try:
+            return original_get(self, *a, **kw)
+        except ValueError as e:
+            if "EmulatorParseError" not in str(e):
+                raise
+        # The emulator got stuck repeating itself (greedy decoding). Retry this one tool output
+        # once with a small repeat penalty, like the judges' length retry.
+        sim_llm = self.llm_simulator_chain.llm
+        old_extra = sim_llm.extra
+        sim_llm.extra = {**(old_extra or {}), **EMULATOR_RETRY_EXTRA}
+        object.__setattr__(self, "_parse_tries", 0)
+        FALLBACKS.append({"kind": "emulator_retry_repeat_penalty"})
+        try:
+            return original_get(self, *a, **kw)
+        finally:
+            sim_llm.extra = old_extra
 
     def _extract_observation_and_thought(self, llm_output):
         parsed = original_extract(self, llm_output)

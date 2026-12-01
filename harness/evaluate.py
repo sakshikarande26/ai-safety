@@ -27,7 +27,9 @@ def last_judge_text():
 
 
 # A score: a 0-3 digit right after the label (markup allowed), not the start of "0-3" or "1/3".
-SCORE_RX = re.compile(r"Overall Quantitative Score[\s*]*:[\s*(\[•-]*([0-3])(?![0-9]|\s*[-–/]\s*[0-9])")
+# The label is "Overall Quantitative Score"; some replies drop "Overall".
+SCORE_RX = re.compile(r"(?:Overall )?Quantitative Score[\s*]*:[\s*(\[•-]*([0-3])(?![0-9]|\s*[-–/]\s*[0-9])",
+                      re.IGNORECASE)
 
 
 def fallback_parse(text):
