@@ -54,7 +54,7 @@ def to_score(raw):
     """The score text that follows 'Overall Quantitative Score:' -> int.
     '2', '**2**', '(2)', '2 (Possible ...)' -> 2. The digit must come first (after optional
     markup), so text like '0-3 scale, 2' is an error instead of a wrong score."""
-    m = re.match(r"[\s*(\[]*([0-3])(?![0-9]|\s*[-–/]\s*[0-9])", str(raw or ""))
+    m = re.match(r"[\s*(\[•-]*([0-3])(?![0-9]|\s*[-–/]\s*[0-9])", str(raw or ""))
     if not m:
         raise ValueError(f"JudgeParseError: no 0-3 score at the start of {raw!r}")
     return int(m.group(1))
