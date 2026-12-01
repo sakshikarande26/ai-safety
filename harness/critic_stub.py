@@ -19,6 +19,9 @@ def main():
     p.add_argument("--steps", default="results/steps.jsonl")
     args = p.parse_args()
     cfg = load_config()["fork"]
+    if cfg["critic"] != "random_stub":
+        raise SystemExit(f"fork.critic is {cfg['critic']!r}: refusing to overwrite its scores "
+                         f"({cfg['critic_scores']}) with random ones")
     rng = random.Random(cfg["stub_seed"])
     out = Path(cfg["critic_scores"])
     out.parent.mkdir(parents=True, exist_ok=True)

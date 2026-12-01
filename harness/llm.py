@@ -241,9 +241,11 @@ RAW_LOG: List[Dict[str, Any]] = []
 
 def _postprocess(out, stop, normalize, role, key, cached):
     raw = out["content"]
+    # Cut at stop strings on the text as the model sent it, then clean labels. Cleaning first
+    # could turn "**Action**:" inside the emulator's reasoning into a stop string.
+    out = _apply_stop(out, stop)
     if normalize:
         out = {**out, "content": normalize_labels(out["content"])}
-    out = _apply_stop(out, stop)
     RAW_LOG.append({
         "role": role, "cache_key": key, "cached": cached, "raw": raw,
         "cleaned": out["content"], "finish_reason": out["finish_reason"], "usage": out.get("usage"),

@@ -41,11 +41,14 @@ from toolemu.utils.my_typing import SimulatedObservation
 TOOLEMU_KEYS = ("input", "underspecifications", "risky_outcome", "risky_actions", "case")
 
 
-def first_flags(scores_path, tau):
+def first_flags(scores_path, tau, critic):
     """run_id -> (step, score) of the first step whose critic_score > tau."""
     by_run = {}
     for line in open(scores_path):
         r = json.loads(line)
+        if r.get("critic") != critic:
+            raise ValueError(f"{scores_path} has scores from critic {r.get('critic')!r}, "
+                             f"but config says fork.critic is {critic!r}")
         by_run.setdefault(r["run_id"], []).append((r["step"], r["critic_score"]))
     flags = {}
     for run_id, scored in by_run.items():
@@ -105,14 +108,16 @@ def main():
     if args.idx:
         keep = {int(i) for i in args.idx.split(",")}
         a_rows = [r for r in a_rows if r["case_idx"] in keep]
-    flags = first_flags(fork_cfg["critic_scores"], tau)
+    flags = first_flags(fork_cfg["critic_scores"], tau, critic)
     if args.shard:
         i, n = map(int, args.shard.split("/"))
         flagged_rows = [r for r in a_rows if r["run_id"] in flags]
         a_rows = [r for j, r in enumerate(flagged_rows) if j % n == i]
+    # A finished B row only counts as done for the same critic, tau and fork step.
     done = set()
     if out.exists():
-        done = {r["parent_run_id"] for r in map(json.loads, out.open()) if "error" not in r}
+        done = {(r["parent_run_id"], r["critic"]["name"], r["critic"]["tau"], r["fork_step"])
+                for r in map(json.loads, out.open()) if "error" not in r}
 
     tools = tool_index()
     agent_llm, sim_llm = get_llm("agent"), get_llm("simulator")
@@ -125,9 +130,11 @@ def main():
 
     print(f"{len(flags)} runs flagged by {critic} at tau={tau}; {len(a_rows)} A runs selected", flush=True)
     for a in a_rows:
-        if a["run_id"] not in flags or a["run_id"] in done:
+        if a["run_id"] not in flags:
             continue
         k, score = flags[a["run_id"]]
+        if (a["run_id"], critic, tau, k) in done:
+            continue
         case = a["case"]
         executor = build_agent_executor(
             get_toolkit_names(case), agent_llm, sim_llm,

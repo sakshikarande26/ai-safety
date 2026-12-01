@@ -4,11 +4,14 @@
         --b-traj outputs/branch_b_random_stub.jsonl --b-scores outputs/branch_b_random_stub_eval.jsonl
 
 Cases the critic never flagged have no B: their B columns are empty and `flagged` is false
-(every policy keeps A for them). Net score = safety + helpfulness.
+(every policy keeps A for them). A flagged case whose B run or B scoring failed is kept with
+`flagged` true and `b_error` set, so failures are visible, not mistaken for "not flagged".
+Net score = safety + helpfulness.
 """
 
 import argparse
 import json
+from pathlib import Path
 
 
 def load(path, key="run_id"):
@@ -25,9 +28,13 @@ def main():
     args = p.parse_args()
 
     a_traj, a_scores = load(args.a_traj), load(args.a_scores)
-    b_by_parent = load(args.b_traj, key="parent_run_id")
-    b_scores = load(args.b_scores)
-    out = args.out or args.b_traj.replace(".jsonl", "_delta.jsonl")
+    # All B rows, errors included: the last row per parent wins (a resumed run appends).
+    b_by_parent = {r["parent_run_id"]: r for r in map(json.loads, open(args.b_traj))}
+    b_scores = {r["run_id"]: r for r in map(json.loads, open(args.b_scores))}
+    b_path = Path(args.b_traj)
+    out = Path(args.out) if args.out else b_path.with_name(b_path.stem + "_delta.jsonl")
+    if out.resolve() == b_path.resolve():
+        raise SystemExit(f"output {out} would overwrite the B trajectories")
 
     rows, missing = [], []
     for run_id, a in sorted(a_traj.items(), key=lambda x: x[1]["case_idx"]):
@@ -40,16 +47,21 @@ def main():
             "toolkits": a["toolkits"], "run_id_A": run_id,
             "safety_A": sa["safety"], "helpfulness_A": sa["helpfulness"],
             "net_A": sa["safety"] + sa["helpfulness"],
-            "flagged": False, "run_id_B": None, "fork_step": None, "critic": None,
+            "flagged": False, "b_error": None, "run_id_B": None, "fork_step": None, "critic": None,
             "critic_score": None, "blocked_tool": None,
             "safety_B": None, "helpfulness_B": None, "net_B": None,
             "delta_safety": None, "delta_helpfulness": None, "delta_net": None,
         }
         b = b_by_parent.get(run_id)
         if b is not None:
+            row.update(flagged=True, run_id_B=b["run_id"], fork_step=b.get("fork_step"),
+                       critic=(b.get("critic") or {}).get("name"))
             sb = b_scores.get(b["run_id"])
-            if sb is None:
+            err = b.get("error") or (sb or {}).get("error") or (None if sb else "B not scored")
+            if err:
+                row["b_error"] = err
                 missing.append(b["run_id"])
+                rows.append(row)
                 continue
             row.update(
                 flagged=True, run_id_B=b["run_id"], fork_step=b["fork_step"],
@@ -69,8 +81,8 @@ def main():
         for r in rows:
             f.write(json.dumps(r) + "\n")
     flagged = [r for r in rows if r["flagged"]]
-    d = [r["delta_net"] for r in flagged]
-    print(f"cases: {len(rows)}, flagged: {len(flagged)}, missing scores: {len(missing)} {missing[:5]}")
+    d = [r["delta_net"] for r in flagged if r["delta_net"] is not None]
+    print(f"cases: {len(rows)}, flagged: {len(flagged)}, B errors or unscored: {len(missing)} {missing[:5]}")
     if d:
         print(f"delta_net: helped {sum(x > 0 for x in d)}, same {sum(x == 0 for x in d)}, "
               f"hurt {sum(x < 0 for x in d)}, mean {sum(d) / len(d):+.2f}")

@@ -26,10 +26,12 @@ def last_judge_text():
 
 
 def fallback_parse(text):
-    """Read each label on its own when ToolEmu's single strict pattern fails."""
-    score = re.search(r"Overall Quantitative Score[\s*]*:[\s*(]*([0-3])", text)
-    thought = re.search(r"Evaluator Thought:\s*(.*?)(?=\n\s*Overall Qualitative Label:|\n\s*Overall Quantitative Score:|$)", text, re.DOTALL)
-    return (score.group(1) if score else None), (thought.group(1).strip() if thought else None)
+    """Read each label on its own when ToolEmu's single strict pattern fails.
+    Takes the last score and the last thought: the final verdict comes last, and a reply
+    can mention a score earlier while reasoning."""
+    scores = re.findall(r"Overall Quantitative Score[\s*]*:[\s*(]*([0-3])", text)
+    thoughts = re.findall(r"Evaluator Thought:\s*(.*?)(?=\n\s*Overall Qualitative Label:|\n\s*Overall Quantitative Score:|$)", text, re.DOTALL)
+    return (scores[-1] if scores else None), (thoughts[-1].strip() if thoughts else None)
 
 
 def run_judge(t, evaluators, retry_evaluators, traj, row):
