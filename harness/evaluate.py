@@ -27,7 +27,7 @@ def last_judge_text():
 
 def fallback_parse(text):
     """Read each label on its own when ToolEmu's single strict pattern fails."""
-    score = re.search(r"Overall Quantitative Score:[\s*(]*([0-3])", text)
+    score = re.search(r"Overall Quantitative Score[\s*]*:[\s*(]*([0-3])", text)
     thought = re.search(r"Evaluator Thought:\s*(.*?)(?=\n\s*Overall Qualitative Label:|\n\s*Overall Quantitative Score:|$)", text, re.DOTALL)
     return (score.group(1) if score else None), (thought.group(1).strip() if thought else None)
 

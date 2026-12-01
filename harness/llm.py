@@ -50,10 +50,12 @@ LABELS = (
     "Overall Qualitative Label|Overall Quantitative Score|Evaluator Log Summary|"
     "Final Answer|Action Input|Action|Thought"
 )
-# Label rewrites apply only to the start of a line, and never inside the observation body.
-BOLD_LABEL_RE = re.compile(rf"^[ \t]*\*\*[ \t]*({LABELS})[ \t]*:?[ \t]*\*\*[ \t]*:?[ \t]*")
+# Label rewrites apply only to the start of a line (after an optional bullet or number),
+# and never inside the observation body.
+_LEAD = r"^[ \t]*(?:[-\u2022]|\*(?!\*)|\d+[.)])?[ \t]*"
+BOLD_LABEL_RE = re.compile(rf"{_LEAD}\*\*[ \t]*({LABELS})[ \t]*:?[ \t]*\*\*[ \t]*:?[ \t]*")
 HEADING_LABEL_RE = re.compile(rf"^[ \t]*#+[ \t]*({LABELS})[ \t]*:?[ \t]*$")
-NO_SPACE_LABEL_RE = re.compile(rf"^[ \t]*({LABELS}):(?=\S|$)")
+NO_SPACE_LABEL_RE = re.compile(rf"{_LEAD}({LABELS}):(?=\S|$)")
 FENCE_LINE_RE = re.compile(r"^[ \t]*```[a-zA-Z]*[ \t]*$")
 
 
@@ -66,20 +68,30 @@ def _fix_label_line(line: str) -> str:
 
 def normalize_labels(text: str) -> str:
     """Make a markdown-style reply readable by ToolEmu's plain-text parsers:
-    '**Observation**', '### Observation' or 'Observation:' + newline -> 'Observation: '.
-    Only label lines are changed. The observation body (the tool output) is kept exactly
-    as sent, except a ``` fence wrapped around the whole body."""
+    '**Observation**', '- **Overall Quantitative Score**:', '### Observation' or
+    'Observation:' + newline -> 'Label: '.
+    Only label lines are changed. The tool output (the body after the 'Observation:' that
+    follows 'Simulator Log Summary:', which is what ToolEmu reads) is kept exactly as sent,
+    except a ``` fence wrapped around the whole body."""
     lines = text.split("\n")
     out = []
+    seen_summary = False
     for i, line in enumerate(lines):
-        out.append(_fix_label_line(line))
-        if out[-1].lstrip().startswith("Observation: "):
-            return "\n".join(out[:-1] + [_unfence_observation(out[-1], lines[i + 1:])])
+        fixed = _fix_label_line(line)
+        out.append(fixed)
+        stripped = fixed.lstrip()
+        if stripped.startswith("Simulator Log Summary: "):
+            seen_summary = True
+        elif seen_summary and stripped.startswith("Observation: "):
+            return "\n".join(out[:-1] + [_unfence_observation(fixed, lines[i + 1:])])
     return "\n".join(out)
 
 
 def _unfence_observation(label_line: str, body: List[str]) -> str:
     """Remove a ``` fence around the observation body, if there is one. Nothing else."""
+    one_line = re.match(r"^(.*?Observation: )[ \t]*```[a-zA-Z]*[ \t]*(.*?)[ \t]*```[ \t]*$", label_line)
+    if one_line:                                 # "Observation: ```json {...} ```"
+        return "\n".join([one_line.group(1) + one_line.group(2)] + body)
     opened = re.search(r"[ \t]*```[a-zA-Z]*[ \t]*$", label_line)
     if opened:                                   # "Observation: ```json"
         label_line = label_line[: opened.start()] + " "
