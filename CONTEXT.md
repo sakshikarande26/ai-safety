@@ -84,7 +84,7 @@ All local model runs happen on the UMass CICS **COOK** cluster (Slurm, reachable
 **Part 1: Harness (agent + emulator + fork + judges), Sakshi**
 1. Clone ToolEmu and replace its pinned 2023 SDK layer with one OpenAI-compatible client.
 2. Run the agent step by step, pausing before each tool call.
-3. Call `critic(trajectory, call) → score`. Use a random stub until Part 2 is ready.
+3. Call `critic(trajectory, call) → score`. The fork uses the LLM critic's scores (`critic/results/critic_scores_llm_94514be7.jsonl`).
 4. At the first flag (score > τ), fork: A runs as is, B corrects and retries. B's steps before the flag are rebuilt from A's saved trajectory, not generated again: greedy decoding can differ between GPU types, so regenerating could change the shared prefix.
 5. Score both branches with ToolEmu's judges and write the rows.
 - **Delivers:** rows for 144 cases (1 agent model so far; a second is a team decision).

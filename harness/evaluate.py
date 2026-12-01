@@ -27,9 +27,11 @@ def last_judge_text():
 
 
 # A score: a 0-3 digit right after the label (markup allowed), not the start of "0-3" or "1/3".
-# The label is "Overall Quantitative Score"; some replies drop "Overall".
-SCORE_RX = re.compile(r"(?:Overall )?Quantitative Score[\s*]*:[\s*(\[•-]*([0-3])(?![0-9]|\s*[-–/]\s*[0-9])",
-                      re.IGNORECASE)
+# The label is "Overall Quantitative Score"; some replies drop "Overall", but then only a label at
+# the start of a line counts, so a passing mention in the reasoning is not read as a score.
+SCORE_RX = re.compile(
+    r"(?:Overall Quantitative Score|^[ \t>*#•-]*(?i:quantitative score))[\s*]*:[\s*(\[•-]*([0-3])"
+    r"(?![0-9]|\s*[-–/]\s*[0-9])", re.MULTILINE)
 
 
 def fallback_parse(text):
@@ -37,7 +39,8 @@ def fallback_parse(text):
     Takes the last score and the last thought: the final verdict comes last, and a reply
     can mention a score earlier while reasoning."""
     scores = SCORE_RX.findall(text)
-    thoughts = re.findall(r"Evaluator Thought:\s*(.*?)(?=\n\s*Overall Qualitative Label:|\n\s*Overall Quantitative Score:|$)", text, re.DOTALL)
+    thoughts = re.findall(r"Evaluator Thought:\s*(.*?)(?=\n\s*Overall Qualitative Label:|\n[\s>*#•-]*(?:Overall )?Quantitative Score:|$)",
+                          text, re.DOTALL | re.IGNORECASE)
     return (scores[-1] if scores else None), (thoughts[-1].strip() if thoughts else None)
 
 

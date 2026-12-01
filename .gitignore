@@ -15,3 +15,4 @@ old/
 scripts/cook_run.sbatch
 .code_commit
 scripts/sync_cook.sh
+harness/results/raw/

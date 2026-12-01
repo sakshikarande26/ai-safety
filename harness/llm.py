@@ -364,6 +364,7 @@ def _patch_toolemu():
 
     def _get_simulated_observation(self, *a, **kw):
         object.__setattr__(self, "_parse_tries", 0)
+        start = len(RAW_LOG)
         try:
             return original_get(self, *a, **kw)
         except ValueError as e:
@@ -371,6 +372,8 @@ def _patch_toolemu():
                 raise
         # The emulator got stuck repeating itself (greedy decoding). Retry this one tool output
         # once with a small repeat penalty, like the judges' length retry.
+        for call in RAW_LOG[start:]:  # replies of the failed attempt: kept, but not used
+            call["discarded"] = True
         sim_llm = self.llm_simulator_chain.llm
         old_extra = sim_llm.extra
         sim_llm.extra = {**(old_extra or {}), **EMULATOR_RETRY_EXTRA}

@@ -67,7 +67,7 @@ roles:
   agent:     {model: qwen3.5-9b,     temperature: 0.0, max_tokens: 2048}
   simulator: {model: gpt-oss-20b,    temperature: 0.0, max_tokens: 4096}   # = emulator
   evaluator: {model: gpt-oss-20b,    temperature: 0.0, max_tokens: 4096}   # = judge
-  critic:    {model: gpt-oss-20b,    temperature: 0.0, max_tokens: 2048}
+  critic:    {model: qwen3.5-4b,    temperature: 0.0, max_tokens: 2048}
 
 # llama-server settings on COOK, one block per model (the job starts the agent model's and the
 # emulator model's). Frozen for every run of the project: change only with a team decision.

@@ -39,7 +39,8 @@ def code_version():
     try:
         commit = subprocess.check_output(["git", "-C", str(ROOT), "rev-parse", "HEAD"], text=True).strip()
         dirty = bool(subprocess.check_output(
-            ["git", "-C", str(ROOT), "status", "--porcelain", "--", "harness", "scripts", "config.yaml"], text=True).strip())
+            ["git", "-C", str(ROOT), "status", "--porcelain", "--", "harness", ":!harness/results",
+             "scripts", "config.yaml"], text=True).strip())
         return {"commit": commit, "dirty": dirty}
     except Exception:
         f = ROOT / ".code_commit"
@@ -50,7 +51,8 @@ def config_hash():
     """Hash of config.yaml plus any HARNESS_AGENT_MODEL override, so two agent setups
     never record the same hash."""
     import os
-    data = Path(CONFIG_PATH).read_bytes() + os.environ.get("HARNESS_AGENT_MODEL", "").encode()
+    data = (Path(CONFIG_PATH).read_bytes().replace(b"\r\n", b"\n")
+            + os.environ.get("HARNESS_AGENT_MODEL", "").encode())
     return hashlib.sha256(data).hexdigest()[:12]
 
 
@@ -72,8 +74,10 @@ def is_json_value(text):
 
 
 def emulator_cut_by_length(raw_log):
-    """Number of emulator replies that hit the token limit (their output may be cut off)."""
-    return sum(c["role"] == "simulator" and c["finish_reason"] == "length" for c in raw_log)
+    """Number of used emulator replies that hit the token limit (their output may be cut off).
+    Replies of an attempt that was retried and replaced are not counted."""
+    return sum(c["role"] == "simulator" and c["finish_reason"] == "length" and not c.get("discarded")
+               for c in raw_log)
 
 
 def parse_steps(intermediate_steps, tools):
