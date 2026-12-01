@@ -110,7 +110,14 @@ def _unfence_observation(label_line: str, body: List[str]) -> str:
 @lru_cache()
 def load_config(path: str = str(CONFIG_PATH)) -> Dict[str, Any]:
     with open(path) as f:
-        return yaml.safe_load(f)
+        cfg = yaml.safe_load(f)
+    # Second agent model without editing the file: HARNESS_AGENT_MODEL=llama-3.1-8b
+    agent = os.environ.get("HARNESS_AGENT_MODEL")
+    if agent:
+        if agent not in cfg["models"]:
+            raise ValueError(f"HARNESS_AGENT_MODEL={agent} is not in config.yaml models")
+        cfg["roles"]["agent"]["model"] = agent
+    return cfg
 
 
 class CacheMismatch(RuntimeError):

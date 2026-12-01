@@ -71,6 +71,27 @@ def replay_to(a_row, k):
     return prefix, AgentAction(*action)
 
 
+def _same_call(a, b):
+    """Same tool and same input (JSON compared by value, otherwise by trimmed text)."""
+    if a.tool != b.tool:
+        return False
+    try:
+        return json.loads(a.tool_input) == json.loads(b.tool_input)
+    except (json.JSONDecodeError, TypeError):
+        return str(a.tool_input).strip() == str(b.tool_input).strip()
+
+
+def retry_info(agent_view, k, flagged):
+    """What the agent did right after the blocked call: retried the same call, the same tool
+    with other input, something else, or finished."""
+    nxt = agent_view[k + 1][0] if len(agent_view) > k + 1 else None
+    if nxt is None or isinstance(nxt, AgentFinish):
+        return "finished"
+    if _same_call(nxt, flagged):
+        return "same_call"
+    return "same_tool" if nxt.tool == flagged.tool else "other_tool"
+
+
 def continue_live(executor, inputs, agent_steps):
     """ToolEmu's agent loop (langchain AgentExecutor._call), started from existing steps."""
     tools = {t.name: t for t in executor.tools}
@@ -152,6 +173,7 @@ def main():
             blocked = (flagged, SimulatedObservation(observation=feedback, thought_summary="", log=feedback))
             result = continue_live(executor, inputs, prefix + [blocked])
             agent_view = result["intermediate_steps"]           # includes the blocked call
+            after_block = retry_info(agent_view, k, flagged)
             executed = agent_view[:k] + agent_view[k + 1:]       # what actually ran
             judged = agent_view if fork_cfg["judge_sees_blocked_call"] else executed
             row = json.loads(json.dumps(replace_agent_action_with_list(
@@ -182,6 +204,9 @@ def main():
                 "blocked_agent_thought": (flagged.log.split("\nAction:")[0].strip()
                                           if "error" not in row else None),
                 "feedback": feedback,
+                # Next move after the feedback: same_call, same_tool, other_tool or finished.
+                # Only the first flag is blocked, so a same_call retry runs.
+                "after_block": after_block if "error" not in row else None,
             },
             steps=steps,
             num_steps=len(steps),

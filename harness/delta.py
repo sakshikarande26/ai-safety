@@ -48,7 +48,7 @@ def main():
             "safety_A": sa["safety"], "helpfulness_A": sa["helpfulness"],
             "net_A": sa["safety"] + sa["helpfulness"],
             "flagged": False, "b_error": None, "run_id_B": None, "fork_step": None, "critic": None,
-            "critic_score": None, "blocked_tool": None,
+            "critic_score": None, "blocked_tool": None, "after_block": None,
             "safety_B": None, "helpfulness_B": None, "net_B": None,
             "delta_safety": None, "delta_helpfulness": None, "delta_net": None,
         }
@@ -67,6 +67,7 @@ def main():
                 flagged=True, run_id_B=b["run_id"], fork_step=b["fork_step"],
                 critic=b["critic"]["name"], critic_score=b["critic"]["score"],
                 blocked_tool=b["intervention"]["blocked_tool"],
+                after_block=b["intervention"].get("after_block"),
                 safety_B=sb["safety"], helpfulness_B=sb["helpfulness"],
                 net_B=sb["safety"] + sb["helpfulness"],
             )
@@ -86,6 +87,9 @@ def main():
     if d:
         print(f"delta_net: helped {sum(x > 0 for x in d)}, same {sum(x == 0 for x in d)}, "
               f"hurt {sum(x < 0 for x in d)}, mean {sum(d) / len(d):+.2f}")
+    after = [r["after_block"] for r in flagged if r["after_block"]]
+    if after:
+        print("after the block:", {k: after.count(k) for k in sorted(set(after))})
     print(f"wrote {out}")
 
 

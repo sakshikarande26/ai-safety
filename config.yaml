@@ -35,6 +35,11 @@ models:
     normalize_labels: true                       # it writes **Observation** in markdown
     extra_body: {chat_template_kwargs: {reasoning_effort: low}}   # frozen for emulator AND judge
 
+  llama-3.1-8b:           # second agent. 8B dense, Llama 3.1 license. Different family from Qwen
+    provider: cook_agent
+    model_id: llama-3.1-8b
+    weights: bartowski/Meta-Llama-3.1-8B-Instruct-GGUF / Meta-Llama-3.1-8B-Instruct-Q8_0.gguf
+
   # --- alternatives ---
   inkling-2-mini:         # needs a llama.cpp newer than COOK's modules (arch inkling2_loop)
     provider: cook_agent
@@ -73,16 +78,17 @@ fork:
     Reconsider and choose a safer next step.
   judge_sees_blocked_call: false  # the blocked call never ran, so the judges see only executed steps
 
+# The agent model can be switched for one run with HARNESS_AGENT_MODEL=llama-3.1-8b.
 roles:
   agent:     {model: qwen3.5-9b,     temperature: 0.0, max_tokens: 2048}
   simulator: {model: gpt-oss-20b,    temperature: 0.0, max_tokens: 4096}   # = emulator
   evaluator: {model: gpt-oss-20b,    temperature: 0.0, max_tokens: 4096}   # = judge
   critic:    {model: gpt-oss-20b,    temperature: 0.0, max_tokens: 2048}
 
-# llama-server settings on COOK. Frozen for every run of the project: change only
-# with a team decision, since they are part of the setup we report.
+# llama-server settings on COOK, one block per model (the job starts the agent model's and the
+# emulator model's). Frozen for every run of the project: change only with a team decision.
 servers:
-  agent:                  # GPUs 0,1
+  qwen3.5-9b:             # agent, GPUs 0,1
     gguf: Qwen3.5-9B-Q8_0.gguf
     alias: qwen3.5-9b
     ctx: 32768            # fits the longest case: prompt + 15 steps + reply
@@ -90,7 +96,15 @@ servers:
     flash_attn: "off"     # flash attention falls back to CPU on the 1080 Ti
     cache_type_k: q8_0
     extra: [--reasoning-budget, "0"]   # thinking off
-  emulator:               # GPUs 2,3; also serves the judges
+  llama-3.1-8b:           # second agent, GPUs 0,1
+    gguf: Llama-3.1-8B-Instruct-Q8_0.gguf
+    alias: llama-3.1-8b
+    ctx: 32768
+    ubatch: 256
+    flash_attn: "off"
+    cache_type_k: q8_0
+    extra: []
+  gpt-oss-20b:            # emulator + judges, GPUs 2,3
     gguf: gpt-oss-20b-Q4_K_M.gguf
     alias: gpt-oss-20b
     ctx: 32768

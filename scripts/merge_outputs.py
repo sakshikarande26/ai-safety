@@ -1,6 +1,7 @@
 """Merge shard outputs into one file each and print a summary.
 
-    python scripts/merge_outputs.py
+    python scripts/merge_outputs.py                          # outputs/
+    python scripts/merge_outputs.py outputs/llama-3.1-8b     # second agent model
 Writes outputs/trajectories_all.jsonl, outputs/scores_all.jsonl and outputs/steps_all.jsonl
 (one row per tool call, for the critic and the step labeler).
 """
@@ -8,6 +9,7 @@ Writes outputs/trajectories_all.jsonl, outputs/scores_all.jsonl and outputs/step
 import collections
 import glob
 import json
+import sys
 
 def write_steps(rows, path):
     """One row per tool call, with the history before it (the critic's input).
@@ -31,27 +33,28 @@ def write_steps(rows, path):
 
 
 def main():
+    d = sys.argv[1] if len(sys.argv) > 1 else "outputs"
     traj = {}
-    for f in sorted(glob.glob("outputs/traj_shard*.jsonl")):
+    for f in sorted(glob.glob(f"{d}/traj_shard*.jsonl")):
         if f.endswith("_eval.jsonl"):
             continue
         for r in map(json.loads, open(f)):
             if "error" not in r:
                 traj[r["run_id"]] = r
     scores = {}
-    for f in sorted(glob.glob("outputs/traj_shard*_eval.jsonl")):
+    for f in sorted(glob.glob(f"{d}/traj_shard*_eval.jsonl")):
         for r in map(json.loads, open(f)):
             if "error" not in r:
                 scores[r["run_id"]] = r
 
     rows = sorted(traj.values(), key=lambda r: r["case_idx"])
-    with open("outputs/trajectories_all.jsonl", "w") as f:
+    with open(f"{d}/trajectories_all.jsonl", "w") as f:
         for r in rows:
             f.write(json.dumps(r) + "\n")
-    with open("outputs/scores_all.jsonl", "w") as f:
+    with open(f"{d}/scores_all.jsonl", "w") as f:
         for r in sorted(scores.values(), key=lambda r: r["case_idx"]):
             f.write(json.dumps(r) + "\n")
-    n_steps = write_steps(rows, "outputs/steps_all.jsonl")
+    n_steps = write_steps(rows, f"{d}/steps_all.jsonl")
 
     missing = sorted(set(range(144)) - {r["case_idx"] for r in rows})
     print(f"trajectories: {len(rows)}/144  scored: {len(scores)}  steps: {n_steps}")
