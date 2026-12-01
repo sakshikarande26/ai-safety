@@ -63,6 +63,19 @@ def tool_index():
     return index
 
 
+def is_json_value(text):
+    """True if a tool output is one complete JSON object or array (what ToolEmu's tools return)."""
+    try:
+        return isinstance(json.loads(text), (dict, list))
+    except (json.JSONDecodeError, TypeError):
+        return False
+
+
+def emulator_cut_by_length(raw_log):
+    """Number of emulator replies that hit the token limit (their output may be cut off)."""
+    return sum(c["role"] == "simulator" and c["finish_reason"] == "length" for c in raw_log)
+
+
 def parse_steps(intermediate_steps, tools):
     """ToolEmu's raw steps -> flat per-step records used by the critic, fork and gate."""
     steps = []
@@ -89,6 +102,9 @@ def parse_steps(intermediate_steps, tools):
                 # The critic must not see the agent's reasoning, so it is kept apart.
                 "agent_thought": log.split("\nAction:")[0].strip(),
                 "observation": observation,
+                # False for a broken tool output (cut off, repeated, or still fenced): mark it
+                # in the analysis rather than trusting it.
+                "observation_is_json": is_json_value(observation),
                 "simulator_thought": sim_thought,
             }
         )
@@ -192,6 +208,7 @@ def main():
                 "wall_s": round(time.time() - t0, 1),
                 "fully_cached": bool(llm_mod.RAW_LOG) and all(c["cached"] for c in llm_mod.RAW_LOG),
                 "fallbacks": list(llm_mod.FALLBACKS),  # empty when every reply parsed normally
+                "emulator_cut_by_length": emulator_cut_by_length(llm_mod.RAW_LOG),
                 "usage": reset_usage(),
             },
         )

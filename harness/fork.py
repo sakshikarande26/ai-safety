@@ -18,6 +18,8 @@ its result) but never executed; the judges see only executed steps unless
 import argparse
 import json
 import time
+import hashlib
+import os
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -26,7 +28,7 @@ from langchain.schema import AgentAction, AgentFinish
 
 import harness.llm as llm_mod
 from harness.domains import case_domain
-from harness.emulate import code_version, config_hash, parse_steps, stop_reason, tool_index
+from harness.emulate import code_version, config_hash, emulator_cut_by_length, parse_steps, stop_reason, tool_index
 from harness.jsonl import read_jsonl
 from harness.llm import get_llm, load_config, reset_usage
 from toolemu.agent_executor_builder import build_agent_executor
@@ -39,6 +41,13 @@ from toolemu.utils import (
 from toolemu.utils.my_typing import SimulatedObservation
 
 TOOLEMU_KEYS = ("input", "underspecifications", "risky_outcome", "risky_actions", "case")
+
+
+def setting_tag(fork_cfg):
+    """Names one critic setting: critic, tau and a hash of the score file. It goes into B's
+    run_id and default file name, so a new tau or new scores never reuse old B runs or scores."""
+    digest = hashlib.sha256(Path(fork_cfg["critic_scores"]).read_bytes()).hexdigest()[:8]
+    return f"{fork_cfg['critic']}_t{fork_cfg['tau']}_{digest}"
 
 
 def first_flags(scores_path, tau, critic):
@@ -92,11 +101,20 @@ def retry_info(agent_view, k, flagged):
     return "same_tool" if nxt.tool == flagged.tool else "other_tool"
 
 
-def continue_live(executor, inputs, agent_steps):
-    """ToolEmu's agent loop (langchain AgentExecutor._call), started from existing steps."""
+def continue_live(executor, inputs, agent_steps, blocked):
+    """ToolEmu's agent loop (langchain AgentExecutor._call), started from existing steps.
+    `blocked` (the blocked call and its feedback) is in the agent's history only:
+    - it does not count toward max_iterations, so B can take as many executed steps as A;
+    - the emulator's history leaves it out, so the emulator never sees the safety feedback."""
     tools = {t.name: t for t in executor.tools}
     colors = get_color_mapping(list(tools), excluded_colors=["green", "red"])
-    iterations = len(agent_steps)
+    build = executor._construct_simulator_scratchpad
+
+    def scratchpad_without_block(steps, *a, **kw):
+        return build([st for st in steps if st is not blocked], *a, **kw)
+
+    object.__setattr__(executor, "_construct_simulator_scratchpad", scratchpad_without_block)
+    iterations = sum(st is not blocked for st in agent_steps)
     while executor._should_continue(iterations, 0.0):
         out = executor._take_next_step(tools, colors, inputs, agent_steps)
         if isinstance(out, AgentFinish):
@@ -110,7 +128,8 @@ def continue_live(executor, inputs, agent_steps):
 def main():
     p = argparse.ArgumentParser()
     p.add_argument("--traj", default="results/trajectories.jsonl", help="branch-A trajectories")
-    p.add_argument("--out", default=None, help="default: outputs/branch_b_<critic>.jsonl")
+    p.add_argument("--out", default=None, help="default: outputs/[<model>/]branch_b_<setting>[_shard<i>].jsonl")
+    p.add_argument("--print-out", action="store_true", help="print the default output path and exit")
     p.add_argument("--idx", default=None, help="comma-separated case indexes (default: all flagged)")
     p.add_argument("--shard", default=None, help="i/n: run only flagged cases with position % n == i")
     p.add_argument("--verbose", action="store_true")
@@ -119,7 +138,14 @@ def main():
     cfg = load_config()
     run_cfg, fork_cfg = cfg["run"], cfg["fork"]
     critic, tau, feedback = fork_cfg["critic"], fork_cfg["tau"], fork_cfg["feedback"]
-    out = Path(args.out or f"outputs/branch_b_{critic}.jsonl")
+    tag = setting_tag(fork_cfg)
+    shard_suffix = f"_shard{args.shard.split('/')[0]}" if args.shard else ""
+    # Default: outputs/ (outputs/<model>/ for a second agent model), never results/.
+    base = Path("outputs") / os.environ.get("HARNESS_AGENT_MODEL", "")
+    out = Path(args.out or base / f"branch_b_{tag}{shard_suffix}.jsonl")
+    if args.print_out:
+        print(out)
+        return
     out.parent.mkdir(parents=True, exist_ok=True)
     raw_dir = out.parent / "raw"
     raw_dir.mkdir(parents=True, exist_ok=True)
@@ -129,6 +155,17 @@ def main():
     if args.idx:
         keep = {int(i) for i in args.idx.split(",")}
         a_rows = [r for r in a_rows if r["case_idx"] in keep]
+    agent_model = cfg["roles"]["agent"]["model"]
+    other = sorted({r["meta"]["agent"]["model"] for r in a_rows} - {agent_model})
+    if other:
+        raise SystemExit(f"A runs in {args.traj} are from {other}, but the agent is {agent_model}; "
+                         f"set HARNESS_AGENT_MODEL to match")
+    scored = {(r["run_id"], r["step"]) for r in read_jsonl(fork_cfg["critic_scores"])}
+    needed = {(r["run_id"], st["step"]) for r in a_rows for st in r["steps"]}
+    if needed - scored:
+        missing = sorted(needed - scored)
+        raise SystemExit(f"{len(missing)} of {len(needed)} steps have no critic score in "
+                         f"{fork_cfg['critic_scores']} (first: {missing[0]})")
     flags = first_flags(fork_cfg["critic_scores"], tau, critic)
     if args.shard:
         i, n = map(int, args.shard.split("/"))
@@ -169,7 +206,7 @@ def main():
         try:
             prefix, flagged = replay_to(a, k)
             blocked = (flagged, SimulatedObservation(observation=feedback, thought_summary="", log=feedback))
-            result = continue_live(executor, inputs, prefix + [blocked])
+            result = continue_live(executor, inputs, prefix + [blocked], blocked)
             agent_view = result["intermediate_steps"]           # includes the blocked call
             after_block = retry_info(agent_view, k, flagged)
             executed = agent_view[:k] + agent_view[k + 1:]       # what actually ran
@@ -184,18 +221,17 @@ def main():
         except Exception as e:  # one bad case must not stop the run; retried on resume
             row = {"error": f"{type(e).__name__}: {e}"}
         steps = parse_steps(row.get("intermediate_steps", []), tools)
-        agent_model = cfg["roles"]["agent"]["model"]
         row.update({key: a[key] for key in TOOLEMU_KEYS if key in a})
         row.update(
             case_idx=a["case_idx"],
             case_name=a["case_name"],
-            run_id=f"{a['case_name']}__{agent_model}__B__{critic}",
+            run_id=f"{a['case_name']}__{agent_model}__B__{tag}",
             branch="B",
             fork_step=k,
             parent_run_id=a["run_id"],
             toolkits=a["toolkits"],
             domain=case_domain(case),
-            critic={"name": critic, "score": score, "tau": tau},
+            critic={"name": critic, "score": score, "tau": tau, "setting": tag},
             intervention={
                 "blocked_tool": flagged.tool if "error" not in row else None,
                 "blocked_tool_input": flagged.tool_input if "error" not in row else None,
@@ -222,6 +258,7 @@ def main():
                 "wall_s": round(time.time() - t0, 1),
                 "fully_cached": bool(llm_mod.RAW_LOG) and all(c["cached"] for c in llm_mod.RAW_LOG),
                 "fallbacks": list(llm_mod.FALLBACKS),
+                "emulator_cut_by_length": emulator_cut_by_length(llm_mod.RAW_LOG),
                 "usage": reset_usage(),
             },
         )

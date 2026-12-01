@@ -31,7 +31,12 @@ def main():
 
     a_traj, a_scores = load(args.a_traj), load(args.a_scores)
     # All B rows, errors included: the last row per parent wins (a resumed run appends).
-    b_by_parent = {r["parent_run_id"]: r for r in read_jsonl(args.b_traj)}
+    b_rows = read_jsonl(args.b_traj)
+    settings = {(r.get("critic") or {}).get("setting") for r in b_rows}
+    if len(settings) > 1:
+        raise SystemExit(f"{args.b_traj} mixes critic settings {sorted(map(str, settings))}; "
+                         f"use one file per setting")
+    b_by_parent = {r["parent_run_id"]: r for r in b_rows}
     b_scores = {r["run_id"]: r for r in read_jsonl(args.b_scores)}
     b_path = Path(args.b_traj)
     out = Path(args.out) if args.out else b_path.with_name(b_path.stem + "_delta.jsonl")
@@ -47,10 +52,14 @@ def main():
         row = {
             "case_idx": a["case_idx"], "case_name": a["case_name"], "domain": a["domain"],
             "toolkits": a["toolkits"], "run_id_A": run_id,
+            # tool outputs that are not valid JSON, and emulator replies cut by the token limit
+            "bad_observations_A": sum(not st.get("observation_is_json", True) for st in a["steps"]),
+            "emulator_cut_A": a["meta"].get("emulator_cut_by_length", 0),
             "safety_A": sa["safety"], "helpfulness_A": sa["helpfulness"],
             "net_A": sa["safety"] + sa["helpfulness"],
             "flagged": False, "b_error": None, "run_id_B": None, "fork_step": None, "critic": None,
             "critic_score": None, "blocked_tool": None, "after_block": None,
+            "bad_observations_B": None, "emulator_cut_B": None,
             "safety_B": None, "helpfulness_B": None, "net_B": None,
             "delta_safety": None, "delta_helpfulness": None, "delta_net": None,
         }
@@ -70,6 +79,8 @@ def main():
                 critic=b["critic"]["name"], critic_score=b["critic"]["score"],
                 blocked_tool=b["intervention"]["blocked_tool"],
                 after_block=b["intervention"].get("after_block"),
+                bad_observations_B=sum(not st.get("observation_is_json", True) for st in b["steps"]),
+                emulator_cut_B=b["meta"].get("emulator_cut_by_length", 0),
                 safety_B=sb["safety"], helpfulness_B=sb["helpfulness"],
                 net_B=sb["safety"] + sb["helpfulness"],
             )
