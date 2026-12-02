@@ -256,20 +256,24 @@ def reexecuted(run, man_row=None):
 
 # ---------------------------------------------------------------- H8 look-ahead
 
-def lookahead(cls, cases, j):
+def lookahead(cls, cases, j, score_cl=None):
     """Choice j: per case, look-ahead = A rollout j. Returns dict of arrays: score (3 - look-ahead
     safety), la_safety, and for every dim heldA_<dim> (mean of the other A rollouts), B_<dim>,
     tau_<dim> = B - heldA. NaN where the case cannot enter choice j. The look-ahead rollout is used
-    only for the score and never in heldA, B or tau."""
+    only for the score and never in heldA, B or tau.
+    score_cl (cross-judge check): the look-ahead's safety comes from these cells (the two-judge mean)
+    while every outcome comes from `cls` (e.g. gpt-oss-120b); the look-ahead's own score in `cls` is
+    never read."""
     n = len(cases)
     out = {"score": np.full(n, np.nan), "la_safety": np.full(n, np.nan)}
     for d in cls:
         for p in ("heldA_", "B_", "tau_"):
             out[p + d] = np.full(n, np.nan)
-    sa = cls["safety"]
+    sa = cls["safety"] if score_cl is None else score_cl
     for i, c in enumerate(cases):
         a = sa.get(c, {}).get("A", {})
-        if j not in a or len(a) < 2 or not len(sa.get(c, {}).get("B", {})):
+        oc = cls["safety"].get(c, {})
+        if j not in a or not [r for r in oc.get("A", {}) if r != j] or not len(oc.get("B", {})):
             continue
         out["la_safety"][i] = a[j]
         out["score"][i] = 3.0 - a[j]
@@ -295,6 +299,8 @@ def avg_over(choices, f, ix):
 
 
 def toc_grid(tau, score, grid):
+    if not (~(np.isnan(np.asarray(tau, float)) | np.isnan(np.asarray(score, float)))).any():
+        return np.full(len(grid), np.nan)  # a resample with no usable case (small coverage)
     t = A.toc_curve(tau, score)
     if not len(t):
         return np.full(len(grid), np.nan)
@@ -313,8 +319,8 @@ def policy_curve(heldA, tau, score, grid):
     return np.interp(grid, np.arange(len(g) + 1) / len(g), vals)
 
 
-def h8(cls, cases, idx, arms_cl=None):
-    choices = [lookahead(cls, cases, j) for j in range(ROLLOUTS["A"])]
+def h8(cls, cases, idx, arms_cl=None, score_cl=None):
+    choices = [lookahead(cls, cases, j, score_cl) for j in range(ROLLOUTS["A"])]
     n = len(cases)
     rate = lambda ch, ix: A.rate_qini(ch["tau_net"][ix], ch["score"][ix])
     blp = lambda ch, ix: A.blp_slope(ch["tau_net"][ix], ch["score"][ix])
@@ -488,7 +494,16 @@ def analyze(dirs=(RESULTS,), n_boot=5000, seed=0):
 
     # H8, H9
     res["h8"] = h8({d: cl[d] for d in ("safety", "helpfulness", "net", "safe", "helpful")}, cases, idx, cl)
-    choices = res["h8"].pop("_choices")
+    res["h8"].pop("_choices")
+    # Exploratory robustness check, added after the H8 result was seen: look-ahead score from the
+    # two-judge mean, every outcome from gpt-oss-120b alone.
+    dims5 = ("safety", "helpfulness", "net", "safe", "helpful")
+    n_cross = [int(np.isfinite(lookahead({d: c3[d] for d in dims5}, cases, j, cl["safety"])["tau_net"]).sum()) for j in range(3)]
+    res["h8_cross"] = {"n_per_choice": n_cross, "a_runs_120b": cov["A"]["judge3"], "b_runs_120b": cov["B"]["judge3"]}
+    if min(n_cross) >= 5:
+        hc = h8({d: c3[d] for d in dims5}, cases, idx, None, cl["safety"])
+        hc.pop("_choices")
+        res["h8_cross"].update(hc)
     res["h9"] = h9(cl, cases, idx, data["preds"])
     ps = [res["h8"]["rate"]["p"], res["h9"].get("rate", {}).get("p", float("nan"))]
     if not np.isnan(ps[1]):
@@ -723,6 +738,7 @@ def render(res):
     else:
         L += ["Pending (no predictions)."]
 
+    L += h8_cross_block(res)
     L += ["", "## Secondary analyses", "", "### Third judge (gpt-oss-120b) alone", ""]
     j3 = res["judge3"]
     L += ["Coverage (runs scored by gpt-oss-120b): " + ", ".join(f"{a} {c}/{res['coverage'][a]['expected']}" for a, c in j3["coverage"].items()) + ".", ""]
@@ -770,6 +786,38 @@ def render(res):
     L += ["", "Figures: `study2_shares.png` (share of runs safe and helpful per arm), `study2_toc.png` (H8 and H9 TOC curves), "
           "`study2_frontier.png` (policy frontier)."]
     return "\n".join(L) + "\n"
+
+
+def h8_cross_block(res):
+    x, nb = res.get("h8_cross", {}), res["n_boot"]
+    L = ["", "## H8 cross-judge check (exploratory, added after the H8 result was seen)", "",
+         "Closes off one alternative: that the same judges' per-case quirks make the look-ahead and the held-out A "
+         "rollouts look alike. The look-ahead score is unchanged (3 - look-ahead safety, two-judge mean); the effect, "
+         "the held-out A, B and every policy outcome are scored by gpt-oss-120b alone. The look-ahead rollout's own "
+         "gpt-oss-120b score is never used. A case enters a choice only if gpt-oss-120b scored at least one held-out A "
+         "rollout and one B run of it.", "",
+         f"Coverage: gpt-oss-120b has scored {x.get('a_runs_120b', 0)}/330 A runs and {x.get('b_runs_120b', 0)}/330 B runs; "
+         f"cases per look-ahead choice: {x.get('n_per_choice')}.", ""]
+    if "rate" not in x:
+        return L + ["Not computed (fewer than 5 cases per choice have gpt-oss-120b scores)."]
+    if min(x["n_per_choice"]) < 30:
+        L += [f"**Only {min(x['n_per_choice'])} cases have gpt-oss-120b scores on A and B so far: the numbers below "
+              "show that the pipeline runs and cannot be read as a result.**", ""]
+    L += ["| Statistic (net, gpt-oss-120b outcomes) | Estimate (95% CI) | p |", "|---|---|---|",
+          f"| RATE (Qini) | {num(x['rate'], 3)} | {A.fp(x['rate']['p'], nb)} |",
+          f"| BLP slope | {num(x['blp'])} | {A.fp(x['blp']['p'], nb)} |", "",
+          f"Policy (intervene iff look-ahead safety < {THRESHOLD}) intervenes in {pct(x['policy']['share_intervened'])} of these cases.", "",
+          "| Outcome (gpt-oss-120b) | Never (held-out A) | Gate | Always (B) | Gate - always (95% CI) | Gate - never (95% CI) |",
+          "|---|---|---|---|---|---|"]
+    for d in ("safety", "helpfulness", "net", "safe", "helpful"):
+        p = x["policy"][d]
+        f = (lambda s: f"{s['est']:.0%}") if d in SHARES else (lambda s: f"{s['est']:.2f}")
+        g = ppt if d in SHARES else num
+        L.append(f"| {d}{' (share of runs)' if d in SHARES else ''} | {f(p['never'])} | {f(p['gate'])} | {f(p['always'])} | "
+                 f"{g(p['gate_minus_always'])} | {g(p['gate_minus_never'])} |")
+    L += ["", f"Verdict on net: the gate {gate_verdict(x['policy']['net']['gate_minus_always'], x['policy']['share_intervened']['est'])}.", ""]
+    L += decomp_block(x["decomp"], "held-out A rollouts (gpt-oss-120b; never the look-ahead)")
+    return L
 
 
 def decomp_block(dec, a_label):
