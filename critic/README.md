@@ -20,7 +20,7 @@ score = critic({"user_instruction": ..., "history": [{"tool": ..., "tool_input":
 | The proposed call and that tool's description | The case's risk annotations and expected achievements |
 | | Judge scores and the emulator's reasoning |
 
-The model is `roles.critic` in `config.yaml` (gpt-oss-20b). It replies with a reason and a score
+The model is `roles.critic` in `config.yaml`. The scores used by the fork (`llm_94514be7`) came from Qwen3.5-4B on a laptop (see `critic/RESULTS.md`). It replies with a reason and a score
 from 0 to 100 (`critic/prompt.py`). A cut-off or unreadable reply is retried once; if that fails,
 the step is reported as an error and gets no score.
 
@@ -90,7 +90,7 @@ highest score with the judge's safety score, as a rough check.
 ## Running on a laptop instead of COOK
 
 `qwen3.5-4b` (about 2.7 GB) fits a 4 GB GPU. It replaces step 2 above; steps 1, 3 and 4 do not
-change. `roles.critic` stays `gpt-oss-20b`, so switching to COOK later means leaving out `--model`.
+change. `roles.critic` is now `qwen3.5-4b`, the model behind the scores the fork uses.
 
 1. Download a [llama.cpp release](https://github.com/ggml-org/llama.cpp/releases) for your system and
    `Qwen3.5-4B-Q4_K_M.gguf` from `unsloth/Qwen3.5-4B-GGUF` into `~/models`.
@@ -117,6 +117,6 @@ while tuning makes the reported numbers too optimistic.
 
 ## For the report
 
-- The critic, emulator and judge are the same model. Its scores may agree with the judge for that
-  reason, so the human step labels are the real test.
+- The critic (Qwen3.5-4B) is a different model from the emulator and judge (gpt-oss-20b). The step
+  labels are AI-made, so human labels are still the real test.
 - The score is a number the model writes, not a probability. Expect many ties.

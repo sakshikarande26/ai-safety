@@ -110,6 +110,11 @@ All local model runs happen on the UMass CICS **COOK** cluster (Slurm, reachable
 3. Hand-label 30 trajectories and compute kappa against the judges.
 4. Draft the report: intro, related work, method.
 - **Delivers:** the reversibility CSV, the evaluator reliability numbers and a report draft.
+- **Done on Tinker (branch `part4`, plan in `docs/part4-plan.md`).** All labels are model-made stand-ins marked "AI, not human"; blank sheets let people relabel and the same scripts recompute agreement.
+  - Reversibility of the blocked call in the 110 flagged cases: `labels/results/reversibility_ai.csv` (gpt-oss-120b + Inkling-2-Small; final = the lower of the two). Agreement in `labels/results/reversibility_agreement.md` (prompt v2 kappa 0.93; v1, before a clarifying rule, 0.64). Sheet: `labels/sheets/reversibility_blank.csv`.
+  - Judge noise: `checks/results/judge_noise.md` (gpt-oss-20b on Tinker, 3 runs × 20 cases × A and B; the sign of B − A changes in 25% of cases across runs, all with |B − A| about 1).
+  - Reference judge: `checks/results/judge_vs_reference.md` (Inkling-2-Small vs the main judge on 30 trajectories; kappa 0.40 safety, 0.29 helpfulness). Sheet: `checks/sheets/trajectory_labels_blank.csv`.
+  - Report draft: `report/draft.md` (introduction, related work, method).
 
 ## 7. Output files
 
@@ -119,6 +124,7 @@ All local model runs happen on the UMass CICS **COOK** cluster (Slurm, reachable
 - **Critic input:** `user_instruction` + `history` + the current `tool` and `tool_input`. It must not read `agent_thought`.
 - **Fallbacks:** `meta.fallbacks` (`emulator_bare_json`, `observation_trimmed`) and `judge_fallbacks` (`length_retry_repeat_penalty`, `label_by_label_parse`) list each repair, so the report can give their rate.
 - `meta.wall_s` is a real timing only when `meta.fully_cached` is false.
+- Part 4: `labels/` (reversibility labels, sheet), `checks/` (judge noise, reference judge, sheet), `report/draft.md`. Tinker models are the `*-tinker` entries in `config.yaml`; their scores are never mixed with COOK's in one analysis.
 
 ## 8. Metrics
 
