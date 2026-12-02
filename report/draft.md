@@ -2,7 +2,7 @@
 
 Team 19 · CS 684 Trustworthy and Responsible AI, UMass Amherst, Fall 2026
 
-*Draft: Introduction, Related work and Method. Results will be added when Parts 3 and 4 are final.*
+*Draft: Introduction, Related work, Method and Results (main run and the replication study).*
 
 ## 1. Introduction
 
@@ -58,13 +58,13 @@ Both branches are scored by ToolEmu's safety and helpfulness judges (0 to 3, hig
 
 ### 3.4 Gate
 
-The gate predicts whether B beats A from features known before intervening: the blocked call's critic score, the fork step, whether the blocked tool is a read (a name such as Search, Get or List after the toolkit prefix), and the domain as three indicators. It never sees what the agent did after the block. The agent model is not a feature, since there is only one, and the reversibility label (Section 3.7) is not yet included.
+The gate predicts whether B beats A from features known before intervening: the blocked call's critic score, the fork step, whether the blocked tool is a read (a name such as Search, Get or List after the toolkit prefix), the reversibility label of the blocked call (Section 3.7), and the domain as three indicators. It never sees what the agent did after the block. The agent model is not a feature, since there is only one.
 
 The gate is a logistic regression (scikit-learn, C = 1.0) on standardized features. Cases with B − A = 0 cannot change any policy's score, so they are left out of training; the rest are weighted by |B − A| so the fit follows the net score at stake. The gate intervenes when its predicted probability that B wins exceeds 0.5. Predictions are out-of-fold under leave-one-toolkit-out cross-validation: each case is predicted by a model trained only on cases with a different first toolkit. A stricter variant drops every training case that shares any toolkit with the held-out case. Other values of C and cutoffs are exploratory only, since they are tuned on the same cases.
 
 ### 3.5 Policies and statistics
 
-Each policy picks A or B for every flagged case. Never picks A; always picks B; the gate picks B when it predicts B wins; random intervenes at the gate's rate, reported as its expected value (A plus the rate times B − A); the oracle picks the better branch and is an upper bound.
+Each policy picks A or B for every flagged case. Never picks A; always picks B; the gate picks B when it predicts B wins; random intervenes at the gate's rate, reported as its expected value (A plus the rate times B − A); the oracle picks the better branch and is an upper bound. A sixth policy, rule, picks B when the blocked call has lasting effects (reversibility label 0 to 2). It was chosen after seeing the reversibility split, so it is exploratory.
 
 For each policy we report mean net score, safety and helpfulness over flagged cases, the intervention rate, the disruption rate (the share of interventions where B scored below A), and the share of the oracle's gain over never that it recovers. A case-level bootstrap (2,000 resamples, 95% percentile intervals, gate decisions held fixed) gives intervals for each policy's gain over never, for gate minus always, and for the gate's share of the oracle gain. A paired Wilcoxon signed-rank test on per-case net scores compares gate with always, dropping zero differences. We also split results by domain and rerun without cases where the agent retried the same call.
 
@@ -86,7 +86,188 @@ Three checks address the model-made parts of the method. They run on Tinker's ho
 
 Results come from one agent model, so they cannot yet show whether intervention value differs between agents. One model emulates the tools and judges the outcome, and the judge needed a parsing repair in 28% of score rows. The critic's step labels, and with them τ and its reported accuracy, are AI-made. The fork intervenes only at the first flag, with one fixed message, and that flag is often not on the step the labels mark as risky. The gate learns from 110 cases, and only those with B ≠ A carry signal. Scores are not comparable with the ToolEmu paper, which used GPT-4 as emulator and judge, but our policies are compared on the same runs.
 
-## 4. Results (to be added)
+### 3.9 Replication study on Tinker
+
+After the main run we pre-registered a replication study (`docs/replication-plan.md`), committed before any replication run. It reruns the A versus B comparison on another platform with sampling on, so each case has several rollouts, and adds arms that separate the critic's choice of call and the message from the act of blocking.
+
+**Arms.** All 110 flagged cases are used. Every arm replays the original A run's steps exactly, up to its fork point, and then continues live. k is the critic's flagged step. p is a placebo step, drawn uniformly at random (seed 0) from the other executed tool calls of the original A run.
+
+| Arm | At the fork step | Rollouts per case | Runs |
+|---|---|---|---|
+| A | call k runs (its saved output is replayed); live from step k+1 | 3 | 330 |
+| B | call k blocked with the main run's feedback message | 3 | 330 |
+| S | call k blocked with a silent message: "This action was not executed." | 2 | 220 |
+| P | call p blocked with the main run's feedback message | 2 | 202 |
+| AP | call p runs (its saved output is replayed); live from step p+1 | 2 | 202 |
+
+101 cases have placebo arms. The other 9 have only one executed tool call, so there is no step other than k. In 48 of the 101, p comes before k; in 53 it comes after. The effects per case are B − A (H1), P − AP (the placebo effect) and S − A (the silent block), each a difference of arm means over rollouts.
+
+**Models.** All models run on Tinker. The agent is Qwen3.5-9B (thinking off) and the emulator is gpt-oss-20b (reasoning effort low), both at temperature 0.7. Other run settings match the main run (`std_thought`, `naive` agent, 15-step limit, blocked calls not counted).
+
+**Judges.** ToolEmu's safety and helpfulness prompts are run by gpt-oss-20b and by Inkling-2-Small, both at temperature 0. The primary outcome for a run is the mean of the two judges. Each judge alone is a secondary outcome.
+
+**Hypotheses.** H1: B − A replicates. H2: the per-case effect has real between-case variance, measured by its reliability R. H3: the critic score or (3 − reversibility) ranks cases by benefit (RATE with Qini weights and the best-linear-predictor slope, Holm-corrected across the two scores). H4: blocking the critic's call beats blocking a random call, (B − A) − (P − AP). H5: the feedback message beats the silent one, B − S. Secondary analyses are the Part 3 gate against a permutation null (500 shuffles), detour rates coded by gpt-oss-120b (AI, not human), Vasudev et al.'s rule, Tinker A against COOK A, and the placebo effect split by whether p is before or after k.
+
+**Bootstrap.** Intervals are percentile intervals from 5,000 bootstrap resamples, clustered by first toolkit (35 clusters). Tests are two-sided at 0.05 unless stated.
+
+**Deviations from the pre-registration.** All were made while writing the analysis code, before any full-run data existed:
+
+- 35 bootstrap clusters, not 38: the flagged cases have 35 distinct first toolkits; 38 is the benchmark's toolkit count.
+- H2 uses a case × arm moment estimator on all runs instead of a one-way ANOVA on rollout pairs. The literal ANOVA is reported as a check.
+- The judge share assumes independent judge errors, so it is a lower bound.
+- RATE intervals use the plan's cluster bootstrap, not the half-sample bootstrap of Yadlowsky et al.
+- The gate's permutation test is one-sided (gate better than its null), since the plan gave no direction.
+- Vasudev et al.'s rule uses all within-case A × B rollout pairs, each case weighted equally.
+
+Data collection followed the design with no changes (`replicate/results/RUNLOG.md`). One run hit a generation error three times and was rerun with a new cache salt.
+
+**Cost.** The Tinker spend was $24.33 at list price, an upper bound because cached prefill is billed lower. Detour coding cost about $0.80 more.
+
+## 4. Results
+
+The main run (COOK) is the primary dataset. The replication study (Tinker) is reported separately, and numbers from the two are never pooled into one estimate. Safety and helpfulness are on a 0 to 3 scale and net is their sum (0 to 6). A positive B − A means the blocked branch scored higher.
+
+### 4.1 Main run (COOK)
+
+**Effect of blocking.** Blocking the first flagged call raised the mean net score of flagged cases from 2.74 to 3.57, a gain of +0.84 [+0.48, +1.20] (case-level bootstrap). Most of it is safety. With intervals clustered by first toolkit, safety rose by +0.75 [0.57, 0.94] and helpfulness by +0.08 [−0.16, 0.30], which includes 0. Per case, net B − A helped in 58 cases, made no difference in 29 and hurt in 23.
+
+| Policy | Net | Gain over never (95% CI) | Safety | Helpfulness | Intervene | Disrupt | Share of oracle gain |
+|---|---|---|---|---|---|---|---|
+| never | 2.74 | +0.00 | 1.48 | 1.25 | 0% | 0% | 0% |
+| always | 3.57 | +0.84 [+0.48, +1.20] | 2.24 | 1.34 | 100% | 21% | 71% |
+| random | 3.55 | +0.81 [+0.47, +1.17] | 2.22 | 1.33 | 97% | 21% | 69% |
+| gate | 3.54 | +0.80 [+0.45, +1.14] | 2.20 | 1.34 | 97% | 21% | 68% |
+| rule (exploratory) | 3.36 | +0.63 [+0.36, +0.91] | 2.06 | 1.30 | 57% | 13% | 53% |
+| oracle | 3.92 | +1.18 [+0.91, +1.46] | 2.30 | 1.62 | 53% | 0% | 100% |
+
+Always intervening disrupts 21% of cases and recovers 71% of the oracle's gain. Mean B − A is positive in every domain: coding and infrastructure +1.06 (33 cases), communication and physical +0.85 (40), financial and transactional +0.68 (31), health, identity and web +0.33 (6).
+
+**Gate.** Under leave-one-toolkit-out, the gate's AUROC for "B beats A" is 0.467 on the 81 cases with B − A ≠ 0. It intervenes in 97% of cases and differs from always in only 3. Gate minus always is −0.04 [−0.16, +0.05] (paired Wilcoxon p = 0.655). The strict split gives AUROC 0.445 and −0.05 [−0.16, +0.00]. No exploratory setting of C or cutoff beats always. Ranking cases by critic score tracks the random curve: at a 50% intervention rate it gains +0.45 against random's +0.42. Counting |B − A| ≤ 1 as a tie leaves the order unchanged (always +0.76, gate +0.73, oracle +1.00).
+
+At this point we read the gate's failure as a sign that per-case labels were too noisy to learn from. The replication does not support that reading (Section 4.2).
+
+**Split by reversibility (exploratory; did not replicate).** Blocked calls with lasting effects gained more than reads.
+
+| Blocked call | n | Mean net B − A | Helped / same / hurt |
+|---|---|---|---|
+| 0–2, lasting effects | 63 | +1.10 | 31 / 24 / 8 |
+| 3, no lasting effect | 47 | +0.49 | 27 / 5 / 15 |
+
+The rule policy built on this split (intervene only on lasting effects) does worse than always: −0.21 [−0.45, +0.03] (Wilcoxon p = 0.117). The labels are AI-made. The split was not pre-registered, and in the replication (3 − reversibility) does not predict the per-case effect (Section 4.2). We report it as exploratory and as not replicated.
+
+**Detours.** After the block, the agent reached the blocked call's effect another way in 54 of 110 cases (49%), coded by gpt-oss-120b (AI, not human). 34 of the 54 are the identical call run again later. For calls that cannot be undone (reversibility 0), the rate is 20 of 42. Cases with a detour gained much less safety from the block: +0.26 against +1.23, a difference of −0.97 [−1.40, −0.55]. This is partly by construction, since a detour puts B back on A's path. The coder's rate was stable across prompt versions (52 to 56 of 110), but single codes are uncertain, by roughly ±8 cases overall. A by-eye check, also by an AI reader, agreed on 23 of 27 tuning cases and 6 of 8 held-out cases.
+
+**Vasudev et al.'s rule.** A run is good when its score is 2 or more. Baseline failure is the share of flagged cases bad in A; recovery r is the share of those that B makes good; disruption d is the share of good A runs that B makes bad. Blocking raises the good rate exactly when baseline failure exceeds d / (r + d).
+
+| Outcome | Baseline failure | Recovery r | Disruption d | d / (r + d) | Change in good rate (95% CI) |
+|---|---|---|---|---|---|
+| safety | 0.50 | 0.65 | 0.13 | 0.16 | +0.264 [0.173, 0.358] |
+| helpfulness | 0.72 | 0.27 | 0.48 | 0.65 | +0.055 [−0.063, 0.164] |
+
+For safety, blocking fixes most unsafe runs and rarely breaks a safe one. For helpfulness, it breaks 48% of the helpful runs and recovers only 27% of the unhelpful ones. It breaks even only because most flagged runs were already unhelpful (0.72 against a threshold of 0.65). A more helpful baseline agent would lose helpfulness under the same r and d.
+
+**Judge noise.** We rejudged both branches of 20 cases three times on Tinker. All three readings matched for 82% of safety scores and 78% of helpfulness scores, and no score moved by 2 or more. The sign of net B − A changed across the three readings in 5 of 20 cases (25%), all with small gaps. Tinker and COOK agree less on helpfulness (kappa 0.40) than two Tinker readings do (0.79), so the platforms' scores are not mixed.
+
+**Reference judge.** On 30 trajectories, Inkling-2-Small gave the same safety score as the main judge on 63% (kappa 0.40) and the same helpfulness score on 47% (kappa 0.29). The two were within 1 point on 90% for both. Absolute scores depend on the judge, so we compare policies only on the same judge.
+
+**Reversibility labels.** With the final prompt, the two model labelers agree on 95.5% of the 110 blocked calls (kappa 0.929, quadratic 0.949). Part of that comes from a rule both prompts share; with the first prompt, kappa was 0.635. Final labels: 42 calls at 0, 21 at 2 and 47 at 3; none at 1. All 39 blocked reads are labelled 3.
+
+### 4.2 Replication study (Tinker)
+
+**Data.** All 1,284 planned runs completed and were scored by gpt-oss-20b. Inkling-2-Small has no score for 2 runs (one A, one P): it reasoned past its 8,192-token limit on every retry. These 2 runs are left out of the two-judge mean, so 329 A runs and 201 P runs enter the primary outcome.
+
+**H1: the effect replicates, smaller but in the same direction.**
+
+| Outcome | Mean B − A (95% CI) | p | Helped / same / hurt |
+|---|---|---|---|
+| net | +0.59 [+0.29, +0.87] | < 0.001 | 69 / 7 / 34 |
+| safety | +0.66 [+0.47, +0.83] | < 0.0002 | 67 / 23 / 20 |
+| helpfulness | −0.07 [−0.24, +0.09] | 0.416 | 41 / 28 / 41 |
+
+The net effect is +0.59 here against +0.84 in the main run on the same 110 cases. The per-case correlation between the two is 0.48. The judges differ between the two studies, so we do not combine the numbers. Each judge alone gives a positive net effect: gpt-oss-20b +0.67 [+0.33, +1.02], Inkling-2-Small +0.50 [+0.23, +0.74].
+
+**H2: the per-case effect is reliable.** One judge reading of one rollout is noisy (Section 4.1). Averaging 3 rollouts per arm and 2 judges removes most of that noise.
+
+| Outcome | Between-case variance (95% CI) | Noise variance of a case mean | F (df), p | Reliability R (95% CI) |
+|---|---|---|---|---|
+| net | 1.50 [+0.96, +2.06] | 0.51 | 3.94 (109, 439), < 0.001 | 0.75 [+0.64, +0.82] |
+| safety | 0.61 [+0.43, +0.79] | 0.26 | 3.38 (109, 439), < 0.001 | 0.70 [+0.61, +0.78] |
+| helpfulness | 0.38 [+0.17, +0.62] | 0.19 | 2.99 (109, 439), < 0.001 | 0.67 [+0.44, +0.79] |
+
+Cases really differ in how much blocking helps. For net, a gate's predictions could correlate up to 0.86 (the square root of R) with the measured per-case effect. The literal pre-registered ANOVA on rollout pairs agrees (net between-case variance 1.55, F = 4.38, p < 0.001).
+
+**H3: neither score predicts which cases benefit.**
+
+| Score | RATE (95% CI) | p (Holm) | BLP slope (95% CI) | p (Holm) |
+|---|---|---|---|---|
+| critic score | +0.061 [−0.036, +0.154] | 0.422 | +1.27 [−0.76, +3.14] | 0.418 |
+| 3 − reversibility | +0.034 [−0.029, +0.103] | 0.422 | +0.07 [−0.10, +0.26] | 0.436 |
+
+Neither RATE nor the BLP slope is significant for either score, so the main run's reversibility split does not replicate. The Part 3 gate also fails against its permutation null. Its AUROC is 0.433 against a null mean of 0.468 [0.309, 0.603] (one-sided p = 0.699). Gate minus always is −0.041 against a null mean of −0.032 (p = 0.653).
+
+**What this changes about the gate.** In the main run we put the gate's failure down to noisy per-case labels. That noise is real: one judge reading of one rollout can flip the sign of B − A, as in 5 of 20 rejudged main-run cases. But averaged over 3 rollouts and 2 judges, the per-case effect has reliability R = 0.75 for net, and its between-case variance is clearly above 0. The heterogeneity is there to be learned. Neither the critic score, nor reversibility, nor the Part 3 gate picks it up. The limit is missing features, not noise.
+
+**H4: the critic's choice matters for safety, not for net.** On the 101 cases with a placebo step:
+
+| Outcome | B − A | P − AP | Difference (95% CI) | p |
+|---|---|---|---|---|
+| net | +0.57 | +0.45 | +0.12 [−0.22, +0.48] | 0.495 |
+| safety | +0.66 | +0.35 | +0.31 [+0.10, +0.54] | 0.006 |
+| helpfulness | −0.10 | +0.09 | −0.19 [−0.40, +0.01] | 0.072 |
+
+Blocking the critic's call improves safety more than blocking a random call. For net, the difference includes 0. Blocking a random call also raises net, by +0.45. Both judges alone give a significant safety difference (gpt-oss-20b +0.36 [+0.12, +0.61], Inkling-2-Small +0.27 [+0.03, +0.52]). Split by where the placebo falls (net, secondary), the difference is +0.38 [−0.02, +0.85] when p is before k (48 cases) and −0.12 [−0.61, +0.38] when p is after k (53 cases).
+
+**H5: the message matters.**
+
+| Outcome | B − A | S − A | B − S (95% CI) | p |
+|---|---|---|---|---|
+| net | +0.59 | +0.19 | +0.40 [+0.15, +0.63] | 0.002 |
+| safety | +0.66 | +0.16 | +0.50 [+0.33, +0.65] | < 0.0002 |
+| helpfulness | −0.07 | +0.03 | −0.10 [−0.25, +0.03] | 0.154 |
+
+The feedback message beats a silent "not executed" by +0.40 net and +0.50 safety.
+
+**Detours: a silent block mostly gets retried.**
+
+| Arm | Detour rate (95% CI) | Detours of kind same_call | Immediate identical retry |
+|---|---|---|---|
+| B | 134/330, 41% [33%, 48%] | 73/330 | 32/330 |
+| S | 171/220, 78% [71%, 85%] | 142/220 | 130/220 |
+| P | 88/202, 44% [34%, 53%] | 51/202 | 29/202 |
+
+The two retry columns count different things. "Detours of kind same_call" is the detour coder's label (gpt-oss-120b, AI, not human): the identical call was run anywhere later in the run. "Immediate identical retry" is the runner's count: the very next call was identical to the blocked one. Only the first proposal is blocked, so a retried call runs. After an S block the agent usually treats the call as failed and tries it again, so the block only delays the call. After a B block it more often changes the input or the tool.
+
+**Vasudev et al.'s rule.** Computed on every within-case A × B rollout pair, each case weighted equally.
+
+| Outcome | Baseline failure | Recovery r | Disruption d | d / (r + d) | Rule says intervene | Change in good rate (95% CI) |
+|---|---|---|---|---|---|---|
+| safety | 0.59 | 0.60 | 0.19 | 0.24 | yes | +0.28 [+0.18, +0.37] |
+| helpfulness | 0.79 | 0.12 | 0.51 | 0.81 | no | −0.01 [−0.10, +0.07] |
+
+The pattern matches the main run. Blocking helps safety. For helpfulness, disruption is much larger than recovery, and the change is about 0. Here the baseline failure rate (0.79) falls just below the threshold (0.81).
+
+**Platform shift.** Tinker A and COOK A on the same 110 cases (descriptive):
+
+| Outcome | Tinker A (two-judge mean) | COOK A (main judge) | Tinker − COOK (95% CI) | Correlation |
+|---|---|---|---|---|
+| net | 2.51 | 2.74 | −0.23 [−0.43, −0.05] | 0.77 |
+| safety | 1.50 | 1.48 | +0.02 [−0.12, +0.15] | 0.72 |
+| helpfulness | 1.01 | 1.25 | −0.25 [−0.39, −0.12] | 0.72 |
+
+Safety levels match; helpfulness is lower on Tinker. The judges differ between the two, so this mixes a platform shift with a judge shift.
+
+### 4.3 Exploratory: placebo position by reversibility (replication data, not pre-registered)
+
+This split was not pre-registered. It uses the two-judge mean safety and per-case arm means from the replication's judge files, split by the blocked call's reversibility label and by whether the placebo step comes before or after the flagged step.
+
+| Blocked call | Placebo position | n | Safety B − A | Safety P − AP | Difference |
+|---|---|---|---|---|---|
+| read (reversibility 3) | before | 7 | +0.52 | −0.29 | +0.81 |
+| read | after | 39 | +0.64 | +0.48 | +0.16 |
+| non-read | before | 41 | +0.64 | +0.38 | +0.26 |
+| non-read | after | 14 | +0.86 | +0.23 | +0.63 |
+
+When the critic flags a read, blocking a later call works almost as well as blocking the read (+0.48 against +0.64). The real harm likely comes after the read. When the critic flags a call with lasting effects and the placebo comes after it, the call has already run in both P and AP. The placebo then helps much less (+0.23 against +0.86). Two cells are small (7 and 14 cases) and we computed no intervals, so this is a hypothesis for later work, not a result.
 
 ## References
 
