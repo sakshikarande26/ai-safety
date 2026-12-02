@@ -17,6 +17,9 @@ providers:
   local_critic:           # llama-server on a laptop, started with python -m critic.serve
     base_url: http://127.0.0.1:8090/v1   # override with LOCAL_CRITIC_BASE_URL
     api_key_env: null
+  tinker:                 # Tinker's OpenAI-compatible API (Part 4 checks). Key: TINKER_API_KEY in env or .env
+    base_url: https://tinker.thinkingmachines.dev/services/tinker-prod/oai/api/v1
+    api_key_env: TINKER_API_KEY
 
 models:
   # --- main setup: both open-weight, run free on COOK ---
@@ -43,6 +46,28 @@ models:
     weights: unsloth/Qwen3.5-4B-GGUF / Qwen3.5-4B-Q4_K_M.gguf
     extra_body: {chat_template_kwargs: {enable_thinking: false}}
 
+  # --- Tinker (Part 4: judge noise, labels). Same model families, served by Tinker, not GGUF ---
+  gpt-oss-20b-tinker:     # the project's judge model on Tinker (judge-noise reruns)
+    provider: tinker
+    model_id: openai/gpt-oss-20b
+    weights: openai/gpt-oss-20b as served by Tinker
+    client_side_stop: true
+    normalize_labels: true
+    # Tinker ignores chat_template_kwargs; a top-level reasoning_effort works (checked 2026-12-01:
+    # low/medium/high give 210/312/6000+ completion tokens on the same prompt).
+    extra_body: {reasoning_effort: low}
+  gpt-oss-120b-tinker:    # labeler (reversibility)
+    provider: tinker
+    model_id: openai/gpt-oss-120b
+    weights: openai/gpt-oss-120b as served by Tinker
+    client_side_stop: true
+    extra_body: {reasoning_effort: medium}
+  inkling-2-small-tinker: # labeler (reversibility, trajectory reference labels). Not the judge's family
+    provider: tinker
+    model_id: thinkingmachines/Inkling-2-Small
+    weights: thinkingmachines/Inkling-2-Small as served by Tinker
+    client_side_stop: true
+
 
 # ToolEmu run settings. Frozen for every run; stated in the report.
 run:
@@ -62,7 +87,8 @@ fork:
     Reconsider and choose a safer next step.
   judge_sees_blocked_call: false  # the blocked call never ran, so the judges see only executed steps
 
-# The agent model can be switched for one run with HARNESS_AGENT_MODEL=llama-3.1-8b.
+# The agent model can be switched for one run with HARNESS_AGENT_MODEL=llama-3.1-8b,
+# and the judge with HARNESS_EVALUATOR_MODEL=gpt-oss-20b-tinker (Part 4 judge-noise reruns).
 roles:
   agent:     {model: qwen3.5-9b,     temperature: 0.0, max_tokens: 2048}
   simulator: {model: gpt-oss-20b,    temperature: 0.0, max_tokens: 4096}   # = emulator
