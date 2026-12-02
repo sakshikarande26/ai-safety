@@ -81,3 +81,7 @@ This is an upper bound: Tinker bills cached prefill at about a fifth of the pref
 
 - With the default critic feedback, the agent at temperature 0.7 often re-proposes the same tool with changed input (B: 89 "same tool"). With the silent message it usually retries the exact call (S: 130 of 220 "same call"), which then runs. So S differs from B in more than the wording: an S block usually just delays the call.
 - When the safety judge sees no executed risky call, it can still give 3 even if the agent failed the task. Helpfulness catches that. This is the expected split, noted so nobody mistakes it for a parse problem.
+
+## Study 2
+
+The Study 2 arms (R, T, C, H, B2) and the third judge (gpt-oss-120b) are logged in `study2/RUNLOG.md`. The files of this replication were not changed, except for the new `eval_gptoss120b.jsonl`.
