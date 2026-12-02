@@ -20,3 +20,5 @@ checks/results/**/raw/
 labels/results/**/raw/
 replicate/results/raw/
 replicate/results/work/
+replicate/results/study2/raw/
+replicate/results/study2/work/

@@ -515,12 +515,25 @@ def replicate_blocked(run, man):
                    f"manifest keys {sorted(man)}")
 
 
+# (results dir, arms coded): the replication's blocking arms, then Study 2's (docs/study2-plan.md).
+# For R and T the blocked call is call k (blocked repeats after it never ran, so they are not steps).
+REPLICATE_SOURCES = ((REPLICATE, ("B", "S", "P")), (REPLICATE / "study2", ("R", "T", "C", "B2", "H")))
+
+
 def run_replicate(args):
-    man_path, runs_path = REPLICATE / "manifest.jsonl", REPLICATE / "runs.jsonl"
+    for d, arms in REPLICATE_SOURCES:
+        if args.arms:
+            arms = tuple(a for a in arms if a in args.arms.split(","))
+        if arms and (d / "manifest.jsonl").exists():
+            run_replicate_dir(args, d, arms)
+
+
+def run_replicate_dir(args, d, arms):
+    man_path, runs_path = d / "manifest.jsonl", d / "runs.jsonl"
     if not (man_path.exists() and runs_path.exists()):
         raise SystemExit(f"need {man_path} and {runs_path}; not there yet")
-    manifest = {m["run_id"]: m for m in read_jsonl(man_path) if m.get("arm") in ("B", "S", "P")}
-    out = REPLICATE / "detour.jsonl"
+    manifest = {m["run_id"]: m for m in read_jsonl(man_path) if m.get("arm") in arms}
+    out = d / "detour.jsonl"
     done = {r["run_id"] for r in read_jsonl(out) if r.get("detour") in (0, 1)} if out.exists() else set()
     jobs = []
     for run in read_jsonl(runs_path):
@@ -535,7 +548,7 @@ def run_replicate(args):
         jobs.append((rid, run, blocked, feedback))
     if args.limit:
         jobs = jobs[: args.limit]
-    print(f"{len(jobs)} replicate runs to code ({len(done)} already done)", flush=True)
+    print(f"{d.name}: {len(jobs)} replicate runs to code ({len(done)} already done)", flush=True)
     for i in range(0, len(jobs), 40):  # write in chunks, so a stopped run resumes
         res = code_all(jobs[i:i + 40], args.workers)
         _archive([a for _, at in res for a in at], "replicate")
@@ -558,6 +571,7 @@ def main():
     p.add_argument("--cases", default=None, help="--main: dry run on these case names (comma-separated)")
     p.add_argument("--analyze-only", action="store_true")
     p.add_argument("--workers", type=int, default=8)
+    p.add_argument("--arms", default=None, help="--replicate: only these arms (comma-separated)")
     args = p.parse_args()
     run_main(args) if args.main else run_replicate(args)
 
