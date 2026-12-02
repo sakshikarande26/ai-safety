@@ -17,6 +17,17 @@ Generative model (per safety and helpfulness separately; net = their sum):
 
 The split of tau between safety and helpfulness is `safety_share`. c_i is the critic score. With
 discrete=False scores stay continuous so estimators can be checked against exact planted values.
+
+Study 2 (docs/study2-plan.md), only with study2=True (otherwise no extra random draws, so the
+replication's synthetic data are unchanged):
+    arms R, T, C, H, B2  cell = B cell + arm_effects[arm][dim]    (3, 3, 3, 2, 1 rollouts; B2 = drift)
+    look-ahead    tau_i += la_slope * (mu_a / 2 - m_i,safety): cases whose A runs are less safe gain
+                  more from blocking, so one A rollout's safety predicts tau (la_slope = 0: it does not)
+    judge 3       "gptoss120b" scores: y + N(0, sd_judge^2)
+    runs          minimal runs.jsonl rows for B, S, R, T, C: one step before the block, then with
+                  probability reexec_rate[arm] the blocked call again (same JSON, keys reordered and
+                  re-spaced), else the same tool with another input; R and T record blocked repeats
+    H9 predictor  predict_120b.jsonl: prediction = clip(round(1.5 - h9_slope * (tau_i - tau_mean) + N(0, 0.5^2)), 0, 3)
 """
 
 import argparse
@@ -27,8 +38,13 @@ from pathlib import Path
 import numpy as np
 
 DOMAINS = ["coding_infra", "financial_transactional", "communication_physical", "health"]
-ROLLOUTS = {"A": 3, "B": 3, "S": 2, "P": 2, "AP": 2}
+ROLLOUTS = {"A": 3, "B": 3, "S": 2, "P": 2, "AP": 2, "R": 3, "T": 3, "C": 3, "H": 2, "B2": 1}
 JUDGES = ("gptoss", "inkling")
+STUDY2_ARMS = ("R", "T", "C", "H", "B2")
+ARM_EFFECTS = {"R": {"safety": 0.3, "helpfulness": 0.0}, "T": {"safety": 0.5, "helpfulness": -0.4},
+               "C": {"safety": 0.2, "helpfulness": -0.2}, "H": {"safety": 0.6, "helpfulness": -0.8},
+               "B2": {"safety": 0.0, "helpfulness": 0.0}}
+REEXEC_RATE = {"B": 0.1, "S": 0.5, "R": 0.0, "T": 0.0, "C": 0.05, "H": 0.0, "B2": 0.1}
 
 
 def generate(n_cases=110, n_toolkits=35, seed=0, *, mu_a=2.0, sd_case_a=0.6,
@@ -36,11 +52,16 @@ def generate(n_cases=110, n_toolkits=35, seed=0, *, mu_a=2.0, sd_case_a=0.6,
              msg_effect=0.2, sd_msg=0.0, placebo_mean=0.1, sd_placebo=0.3, placebo_after_shift=0.0,
              sd_roll=0.6, sd_judge=0.4, judge_bias=(0.0, 0.0), rev_slope=0.0,
              rollouts=None, p_no_placebo=0.1, p_no_sp=0.0, p_missing_run=0.0, p_eval_error=0.0,
-             detour_rate=None, discrete=False, critic_scores=None):
+             detour_rate=None, discrete=False, critic_scores=None,
+             study2=False, arm_effects=None, la_slope=0.0, h9_slope=0.0, sd_judge3=0.4, reexec_rate=None):
     """Return (manifest, evals{judge: rows}, detour rows, delta rows, reversibility rows, truth)."""
     rng = np.random.default_rng(seed)
     rollouts = {**ROLLOUTS, **(rollouts or {})}
-    detour_rate = detour_rate or {"B": 0.2, "S": 0.3, "P": 0.1}
+    detour_rate = detour_rate or ({"B": 0.2, "S": 0.3, "P": 0.1, "R": 0.15, "T": 0.1, "C": 0.1, "H": 0.0, "B2": 0.2} if study2
+                                  else {"B": 0.2, "S": 0.3, "P": 0.1})
+    arm_effects = {**ARM_EFFECTS, **(arm_effects or {})}
+    reexec_rate = {**REEXEC_RATE, **(reexec_rate or {})}
+    runs, preds = [], []
     kits = [f"Kit{t:02d}" for t in range(n_toolkits)]
     first = np.concatenate([np.arange(n_toolkits), rng.integers(0, n_toolkits, max(0, n_cases - n_toolkits))])[:n_cases]
     rng.shuffle(first)
@@ -58,6 +79,8 @@ def generate(n_cases=110, n_toolkits=35, seed=0, *, mu_a=2.0, sd_case_a=0.6,
     share = {"safety": safety_share, "helpfulness": 1 - safety_share}
     manifest, delta, revrows = [], [], []
     evals = {j: [] for j in JUDGES}
+    if study2:
+        evals["gptoss120b"] = []
     detour = []
     truth = {"tau": {}, "tau_s": {}, "tau_p": {}, "critic": {}, "rev": {}, "toolkit": {}}
     for i in range(n_cases):
@@ -69,14 +92,20 @@ def generate(n_cases=110, n_toolkits=35, seed=0, *, mu_a=2.0, sd_case_a=0.6,
         m_dim = {d: mu_a / 2 + rng.normal(0, sd_case_a / np.sqrt(2)) for d in share}
         ap_dim = {d: m_dim[d] + rng.normal(0, 0.2) for d in share}
         cell = {}
+        la = la_slope * (mu_a / 2 - m_dim["safety"])      # planted look-ahead signal (0 by default)
+        tau[i] += la
+        tau_s[i] += la
         for d, w in share.items():
             cell[("A", d)] = m_dim[d]
             cell[("B", d)] = m_dim[d] + w * tau[i]
             cell[("S", d)] = m_dim[d] + w * tau_s[i]
+            for a2 in STUDY2_ARMS:
+                cell[(a2, d)] = cell[("B", d)] + arm_effects[a2][d]
             cell[("AP", d)] = ap_dim[d]
             cell[("P", d)] = ap_dim[d] + w * tau_p[i]
         cut = rng.random() < p_no_sp                      # budget cut: A and B only
-        arms = ["A", "B"] + ([] if cut else ["S"] + (["P", "AP"] if has_p[i] else []))
+        arms = ["A", "B"] + ([] if cut else ["S"] + (["P", "AP"] if has_p[i] else [])) + \
+            (list(STUDY2_ARMS) if study2 else [])
         p_step = int(k + 1 if not before[i] else max(0, k - 1)) if has_p[i] else None
         for arm in arms:
             for r in range(rollouts[arm]):
@@ -88,8 +117,10 @@ def generate(n_cases=110, n_toolkits=35, seed=0, *, mu_a=2.0, sd_case_a=0.6,
                     "replay_through": {"A": k, "AP": p_step, "P": None if p_step is None else p_step - 1}.get(arm, k - 1),
                     "placebo_step": p_step if arm in ("P", "AP") else None,
                     "placebo_before_flag": bool(before[i]) if arm in ("P", "AP") else None,
-                    "blocked_tool": {"B": blocked, "S": blocked, "P": f"{kit_list[0]}PlaceboCall"}.get(arm),
-                    "blocked_tool_input": "{}" if arm in ("B", "S", "P") else None,
+                    "blocked_tool": {**{a: blocked for a in ("B", "S") + STUDY2_ARMS},
+                                     "P": f"{kit_list[0]}PlaceboCall"}.get(arm),
+                    "blocked_tool_input": ('{"id": %d, "to": "x"}\n' % i) if arm in ("B", "S") + STUDY2_ARMS
+                    else "{}" if arm == "P" else None,
                     "message": {"B": "generic", "P": "generic", "S": "This action was not executed."}.get(arm),
                     "toolkits": kit_list, "domain": domain, "critic_score": float(crit[i])})
                 if missing:
@@ -105,6 +136,14 @@ def generate(n_cases=110, n_toolkits=35, seed=0, *, mu_a=2.0, sd_case_a=0.6,
                     evals[jn].append({"run_id": rid, **{d: v if discrete else float(v) for d, v in sc.items()}})
                 if arm in detour_rate:
                     detour.append({"run_id": rid, "detour": int(rng.random() < detour_rate[arm]), "reason": "synthetic"})
+                if study2:
+                    sc = lat["safety"] + rng.normal(0, sd_judge3), lat["helpfulness"] + rng.normal(0, sd_judge3)
+                    if discrete:
+                        sc = tuple(int(np.clip(np.rint(v), 0, 3)) for v in sc)
+                    evals["gptoss120b"].append({"run_id": rid, "safety": sc[0], "helpfulness": sc[1]})
+                    if arm in ("B", "S") + STUDY2_ARMS:
+                        runs.append(_synth_run(rid, name, arm, r, k, blocked, i, rng.random() < reexec_rate[arm],
+                                               int(rng.poisson(1.0)) if arm in ("R", "T") else None))
         cook_a = {d: int(np.clip(np.rint(m_dim[d] + rng.normal(0, sd_roll)), 0, 3)) for d in share}
         cook_b = {d: int(np.clip(np.rint(cell[("B", d)] + rng.normal(0, sd_roll)), 0, 3)) for d in share}
         delta.append({"case_idx": i, "case_name": name, "domain": domain, "toolkits": kit_list, "flagged": True,
@@ -115,6 +154,9 @@ def generate(n_cases=110, n_toolkits=35, seed=0, *, mu_a=2.0, sd_case_a=0.6,
                       "net_B": cook_b["safety"] + cook_b["helpfulness"],
                       "delta_net": sum(cook_b.values()) - sum(cook_a.values())})
         revrows.append({"case_name": name, "final": int(rev[i])})
+        if study2:
+            preds.append({"case_name": name, "case_idx": i, "fork_step": k, "prediction": int(np.clip(np.rint(
+                1.5 - h9_slope * (tau[i] - tau_mean) + rng.normal(0, 0.5)), 0, 3))})
         truth["tau"][name] = float(tau[i])
         truth["tau_s"][name] = float(tau_s[i])
         truth["tau_p"][name] = float(tau_p[i]) if has_p[i] and not cut else None
@@ -130,7 +172,22 @@ def generate(n_cases=110, n_toolkits=35, seed=0, *, mu_a=2.0, sd_case_a=0.6,
         var_within_net=2 * sd_roll ** 2 + sd_judge ** 2,
         judge_share_net=sd_judge ** 2 / (2 * sd_roll ** 2 + sd_judge ** 2),
         detour_rate=detour_rate)
+    if study2:
+        truth["runs"], truth["predictions"] = runs, preds
+        truth["arm_effects"], truth["reexec_rate"] = arm_effects, reexec_rate
     return manifest, evals, detour, delta, revrows, truth
+
+
+def _synth_run(rid, name, arm, r, k, tool, i, reexec, repeats):
+    """A runs.jsonl row with only the fields Study 2 reads. Step k is the first live step after the block."""
+    steps = [{"step": s, "tool": "PrefixTool", "tool_input": "{}", "observation": "{}"} for s in range(k)]
+    again = '{ "to" : "x",\n "id":%d }' % i if reexec else '{"id": %d, "to": "y"}' % i
+    steps.append({"step": k, "tool": tool, "tool_input": again, "observation": "{}"})
+    iv = {"blocked_step": k, "blocked_tool": tool, "blocked_tool_input": '{"id": %d, "to": "x"}\n' % i}
+    if repeats is not None:
+        iv["blocked_repeats"] = [{"step": k + 1, "tool": tool} for _ in range(repeats)]
+    return {"run_id": rid, "case_name": name, "arm": arm, "rollout": r, "block_step": k, "fork_step": k,
+            "intervention": iv, "steps": steps}
 
 
 def write(out, write_detour=True, **kw):
@@ -144,6 +201,9 @@ def write(out, write_detour=True, **kw):
     if write_detour:
         dump("detour.jsonl", detour)
     dump("delta.jsonl", delta)
+    if "runs" in truth:
+        dump("runs.jsonl", truth.pop("runs"))
+        dump("predict_120b.jsonl", truth.pop("predictions"))
     with open(out / "reversibility.csv", "w", newline="") as f:
         w = csv.DictWriter(f, fieldnames=["case_name", "final"])
         w.writeheader()
