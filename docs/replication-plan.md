@@ -59,4 +59,11 @@ Pilot on 10 cases (all arms, both judges) to measure cost per case; full run onl
 
 ## Changes after pre-registration
 
-(none yet)
+All of these were made while writing `replicate/analyze.py`, before any full-run data existed.
+
+- The bootstrap has 35 clusters, not 38, because the 110 flagged cases have 35 distinct first toolkits and 38 was the number of toolkits in the whole benchmark.
+- H2 uses the case × arm moment estimator on all runs (between-case variance = variance of per-case τ̂ minus the mean of v_i, F = S² / mean(v)) instead of a one-way ANOVA on rollout pairs, because pairing every A rollout with every B rollout gives correlated residuals and pairing by rollout index drops rollouts, while this estimator targets the same quantity, uses every run and stays unbiased when rollout counts differ; the literal index-pair ANOVA is reported as a check.
+- The judge share assumes the two judges' errors are independent with equal variance, so it is a lower bound and is reported unclipped.
+- RATE intervals use the plan's 5,000-resample cluster bootstrap rather than the half-sample bootstrap Yadlowsky et al. recommend, which is valid because RATE is asymptotically normal.
+- The gate's permutation test is one-sided (gate better than its null), because the plan gave no direction.
+- Vasudev et al.'s rule is computed on all within-case A × B rollout pairs with each case weighted equally, and because its margin f·r − (1 − f)·d equals the change in the good rate, that change is reported with its CI.
