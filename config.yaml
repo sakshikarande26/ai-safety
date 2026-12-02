@@ -62,6 +62,14 @@ models:
     weights: openai/gpt-oss-120b as served by Tinker
     client_side_stop: true
     extra_body: {reasoning_effort: medium}
+  gpt-oss-120b-judge-tinker: # third judge of Study 2 (docs/study2-plan.md). A separate entry so the
+    provider: tinker         # labeler's requests (gpt-oss-120b-tinker) are unchanged.
+    model_id: openai/gpt-oss-120b
+    weights: openai/gpt-oss-120b as served by Tinker
+    client_side_stop: true
+    normalize_labels: true
+    extra_body: {reasoning_effort: medium}
+    max_tokens: 16384          # room for medium reasoning + the verdict; overrides the evaluator role
   inkling-2-small-tinker: # labeler (reversibility, trajectory reference labels). Not the judge's family
     provider: tinker
     model_id: thinkingmachines/Inkling-2-Small
