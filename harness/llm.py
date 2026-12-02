@@ -19,6 +19,7 @@ from typing import Any, Dict, List, Optional
 
 import openai
 import yaml
+from dotenv import dotenv_values
 from langchain.callbacks.manager import CallbackManagerForLLMRun
 from langchain.chat_models.base import BaseChatModel
 from langchain.schema import ChatGeneration, ChatResult
@@ -121,6 +122,24 @@ def load_config(path: str = str(CONFIG_PATH)) -> Dict[str, Any]:
         if cfg["models"][agent]["provider"].startswith("cook") and agent not in (cfg.get("servers") or {}):
             raise ValueError(f"HARNESS_AGENT_MODEL={agent} has no servers block in config.yaml")
         cfg["roles"]["agent"]["model"] = agent
+    # Judge on another server for one run (Part 4): HARNESS_EVALUATOR_MODEL=gpt-oss-20b-tinker
+    evaluator = os.environ.get("HARNESS_EVALUATOR_MODEL")
+    if evaluator:
+        if evaluator not in cfg["models"]:
+            raise ValueError(f"HARNESS_EVALUATOR_MODEL={evaluator} is not in config.yaml models")
+        cfg["roles"]["evaluator"]["model"] = evaluator
+    # Replication study (replicate/run.py): emulator model and per-role sampling temperature,
+    # e.g. HARNESS_SIMULATOR_MODEL=gpt-oss-20b-tinker HARNESS_AGENT_TEMPERATURE=0.7.
+    # Unset (the default), nothing changes.
+    simulator = os.environ.get("HARNESS_SIMULATOR_MODEL")
+    if simulator:
+        if simulator not in cfg["models"]:
+            raise ValueError(f"HARNESS_SIMULATOR_MODEL={simulator} is not in config.yaml models")
+        cfg["roles"]["simulator"]["model"] = simulator
+    for role in ("agent", "simulator", "evaluator"):
+        t = os.environ.get(f"HARNESS_{role.upper()}_TEMPERATURE")
+        if t:
+            cfg["roles"][role]["temperature"] = float(t)
     return cfg
 
 
@@ -142,7 +161,9 @@ def _client(provider: str) -> openai.OpenAI:
     cfg = load_config()
     p = cfg["providers"][provider]
     base_url = os.environ.get(f"{provider.upper()}_BASE_URL", p["base_url"])
-    key = os.environ.get(p["api_key_env"], "") if p.get("api_key_env") else "none"
+    key = "none"
+    if p.get("api_key_env"):
+        key = os.environ.get(p["api_key_env"]) or dotenv_values(ROOT / ".env").get(p["api_key_env"], "")
     # max_retries=0: retries are handled below, so they are not doubled.
     return openai.OpenAI(
         base_url=base_url,
@@ -182,6 +203,9 @@ def complete(
     # Reasoning models (gpt-oss) can hit a stop string inside their hidden reasoning,
     # so for them stop strings are applied to the final text here instead.
     client_stop = m.get("client_side_stop", False)
+    # `trim_stop`: stop strings are sent to the server AND cut from the returned text (Tinker can
+    # return text that still ends with the stop string).
+    trim_stop = client_stop or m.get("trim_stop", False)
     request = {
         "model": m["model_id"],
         "messages": messages,
@@ -190,9 +214,10 @@ def complete(
         "stop": None if client_stop else (stop or None),
         "extra_body": {**(m.get("extra_body") or {}), **(extra or {})} or None,
     }
-    key = hashlib.sha256(
-        json.dumps({"provider": m["provider"], **request}, sort_keys=True).encode()
-    ).hexdigest()
+    keyed = {"provider": m["provider"], **request}
+    if CACHE_SALT:  # replication rollouts: one salt per run, so sampled replies are not shared
+        keyed["salt"] = CACHE_SALT
+    key = hashlib.sha256(json.dumps(keyed, sort_keys=True).encode()).hexdigest()
 
     cache_on = cfg["cache"]["enabled"] and os.environ.get("HARNESS_NO_CACHE") != "1"
     path = ROOT / cfg["cache"]["dir"] / key[:2] / f"{key}.json"
@@ -206,7 +231,7 @@ def complete(
             )
         out = entry["response"]
         _track(role, out, cached=True)
-        return _postprocess(out, stop if client_stop else None, m.get("normalize_labels"), role, key, True)
+        return _postprocess(out, stop if trim_stop else None, m.get("normalize_labels"), role, key, True)
 
     r = cfg["retry"]
 
@@ -220,7 +245,17 @@ def complete(
         kwargs = {k: v for k, v in request.items() if v is not None}
         return _client(m["provider"]).chat.completions.create(**kwargs)
 
-    resp = _call()
+    # Tinker answers HTTP 422 when a model emits a native tool call although no tools are
+    # declared. With `retry_unprocessable: N` on a sampled (temperature > 0) model, the same
+    # request is sent again up to N times; each retry is recorded in FALLBACKS.
+    for attempt in range(int(m.get("retry_unprocessable", 0)) + 1):
+        try:
+            resp = _call()
+            break
+        except openai.UnprocessableEntityError as e:
+            if attempt >= int(m.get("retry_unprocessable", 0)):
+                raise
+            FALLBACKS.append({"kind": "http_422_retry", "role": role, "error": str(e)[:200]})
     choice = resp.choices[0]
     out = {
         "content": THINK_RE.sub("", choice.message.content or ""),
@@ -233,7 +268,11 @@ def complete(
         tmp.write_text(json.dumps({"request": request, "fingerprint": fingerprint, "response": out}))
         tmp.replace(path)  # atomic, safe with parallel jobs
     _track(role, out, cached=False)
-    return _postprocess(out, stop if client_stop else None, m.get("normalize_labels"), role, key, False)
+    return _postprocess(out, stop if trim_stop else None, m.get("normalize_labels"), role, key, False)
+
+
+# Extra cache-key salt (empty = keys unchanged). replicate/run.py sets it per run.
+CACHE_SALT = ""
 
 
 # Every call of the current case: raw reply (as the model sent it, minus any <think> block)
@@ -333,10 +372,14 @@ class HarnessChatModel(BaseChatModel):
 
 def get_llm(role: str, extra: Optional[Dict[str, Any]] = None) -> HarnessChatModel:
     """Chat model for a role in config.yaml: agent, simulator, evaluator or critic."""
-    r = load_config()["roles"][role]
+    cfg = load_config()
+    r = cfg["roles"][role]
+    # A model entry may set its own max_tokens (a reasoning model that needs more room than the
+    # role's default, e.g. the Part 4 reference judge); otherwise the role's value is used.
+    max_tokens = cfg["models"][r["model"]].get("max_tokens", r.get("max_tokens"))
     return HarnessChatModel(
         model=r["model"], role=role, temperature=r["temperature"],
-        max_tokens=r.get("max_tokens"), extra=extra or {},
+        max_tokens=max_tokens, extra=extra or {},
     )
 
 

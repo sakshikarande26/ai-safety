@@ -16,3 +16,9 @@ scripts/cook_run.sbatch
 .code_commit
 scripts/sync_cook.sh
 harness/results/raw/
+checks/results/**/raw/
+labels/results/**/raw/
+replicate/results/raw/
+replicate/results/work/
+replicate/results/study2/raw/
+replicate/results/study2/work/
