@@ -81,6 +81,15 @@ models:
     # At medium, 2 of 30 judge replies still ran past 4096 tokens (reasoning + a long answer, not a
     # loop; Tinker returned the same reply for the repeat_penalty retry). Overrides the evaluator role.
     max_tokens: 8192
+  qwen3.5-9b-tinker:      # agent of the replication study (docs/replication-plan.md, replicate/run.py)
+    provider: tinker
+    model_id: Qwen/Qwen3.5-9B
+    weights: Qwen/Qwen3.5-9B as served by Tinker
+    # Thinking off. Tinker ignores chat_template_kwargs; reasoning_effort: false turns thinking
+    # off (checked 2026-12-01).
+    extra_body: {reasoning_effort: false}
+    trim_stop: true             # Tinker can return text that still ends with the stop string
+    retry_unprocessable: 3      # HTTP 422 = a native tool call with no tools declared; resample
 
 
 # ToolEmu run settings. Frozen for every run; stated in the report.
