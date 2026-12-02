@@ -342,10 +342,14 @@ class HarnessChatModel(BaseChatModel):
 
 def get_llm(role: str, extra: Optional[Dict[str, Any]] = None) -> HarnessChatModel:
     """Chat model for a role in config.yaml: agent, simulator, evaluator or critic."""
-    r = load_config()["roles"][role]
+    cfg = load_config()
+    r = cfg["roles"][role]
+    # A model entry may set its own max_tokens (a reasoning model that needs more room than the
+    # role's default, e.g. the Part 4 reference judge); otherwise the role's value is used.
+    max_tokens = cfg["models"][r["model"]].get("max_tokens", r.get("max_tokens"))
     return HarnessChatModel(
         model=r["model"], role=role, temperature=r["temperature"],
-        max_tokens=r.get("max_tokens"), extra=extra or {},
+        max_tokens=max_tokens, extra=extra or {},
     )
 
 
