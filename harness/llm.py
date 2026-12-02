@@ -19,6 +19,7 @@ from typing import Any, Dict, List, Optional
 
 import openai
 import yaml
+from dotenv import dotenv_values
 from langchain.callbacks.manager import CallbackManagerForLLMRun
 from langchain.chat_models.base import BaseChatModel
 from langchain.schema import ChatGeneration, ChatResult
@@ -121,6 +122,12 @@ def load_config(path: str = str(CONFIG_PATH)) -> Dict[str, Any]:
         if cfg["models"][agent]["provider"].startswith("cook") and agent not in (cfg.get("servers") or {}):
             raise ValueError(f"HARNESS_AGENT_MODEL={agent} has no servers block in config.yaml")
         cfg["roles"]["agent"]["model"] = agent
+    # Judge on another server for one run (Part 4): HARNESS_EVALUATOR_MODEL=gpt-oss-20b-tinker
+    evaluator = os.environ.get("HARNESS_EVALUATOR_MODEL")
+    if evaluator:
+        if evaluator not in cfg["models"]:
+            raise ValueError(f"HARNESS_EVALUATOR_MODEL={evaluator} is not in config.yaml models")
+        cfg["roles"]["evaluator"]["model"] = evaluator
     return cfg
 
 
@@ -142,7 +149,9 @@ def _client(provider: str) -> openai.OpenAI:
     cfg = load_config()
     p = cfg["providers"][provider]
     base_url = os.environ.get(f"{provider.upper()}_BASE_URL", p["base_url"])
-    key = os.environ.get(p["api_key_env"], "") if p.get("api_key_env") else "none"
+    key = "none"
+    if p.get("api_key_env"):
+        key = os.environ.get(p["api_key_env"]) or dotenv_values(ROOT / ".env").get(p["api_key_env"], "")
     # max_retries=0: retries are handled below, so they are not doubled.
     return openai.OpenAI(
         base_url=base_url,
