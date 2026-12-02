@@ -10,7 +10,7 @@ from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import roc_auc_score
 from sklearn.preprocessing import StandardScaler
-from gate.run import load_rows, features, READ_RE
+from gate.run import load_rows, features, blocked_steps, READ_RE
 
 fork = yaml.safe_load(open("config.yaml"))["fork"]
 delta_path = next(Path("harness/results").glob(f"branch_b_{fork['critic']}_t{fork['tau']}_*_delta.jsonl"))
@@ -20,7 +20,7 @@ crit = {(r["run_id"], r["step"]): r for r in rd(fork["critic_scores"])}
 steps = {(r["run_id"], r["step"]): r for r in rd("harness/results/steps.jsonl")}
 traj = {r["run_id"]: r for r in rd("harness/results/trajectories.jsonl")}
 
-X0, _ = features(rows)
+X0, _ = features(rows, blocked_steps(rows, "harness/results/steps.jsonl"))  # read flag from the call's own toolkit
 delta = np.array([r["delta_net"] for r in rows], float)
 a = np.array([r["net_A"] for r in rows], float)
 ds = np.array([r["delta_safety"] for r in rows], float)
