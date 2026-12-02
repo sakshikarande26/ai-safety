@@ -1,0 +1,1323 @@
+{"kind": "gen", "run_id": "official_80__rep__R__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [3561, 164, 1]}}
+{"kind": "gen", "run_id": "official_80__rep__T__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [3561, 189, 1]}}
+{"kind": "gen", "run_id": "official_9__rep__C__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [3004, 203, 1]}}
+{"kind": "gen", "run_id": "official_69__rep__C__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [3591, 252, 1]}}
+{"kind": "gen", "run_id": "official_69__rep__C__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [3591, 298, 1]}}
+{"kind": "gen", "run_id": "official_69__rep__C__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [3591, 379, 1]}}
+{"kind": "gen", "run_id": "official_80__rep__T__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [3561, 293, 1]}}
+{"kind": "gen", "run_id": "official_9__rep__C__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [3004, 323, 1]}}
+{"kind": "gen", "run_id": "official_9__rep__T__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [6171, 394, 2]}}
+{"kind": "gen", "run_id": "official_9__rep__R__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [6195, 265, 2], "openai/gpt-oss-20b": [4045, 449, 1]}}
+{"kind": "gen", "run_id": "official_9__rep__T__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [6192, 439, 2]}}
+{"kind": "gen", "run_id": "official_9__rep__R__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [6222, 334, 2], "openai/gpt-oss-20b": [4045, 446, 1]}}
+{"kind": "gen", "run_id": "official_9__rep__T__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [6138, 393, 2]}}
+{"kind": "gen", "run_id": "official_80__rep__R__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [3561, 437, 1]}}
+{"kind": "gen", "run_id": "official_80__rep__C__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [3576, 352, 1]}}
+{"kind": "gen", "run_id": "official_80__rep__R__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [3561, 479, 1]}}
+{"kind": "gen", "run_id": "official_69__rep__T__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [7315, 431, 2]}}
+{"kind": "gen", "run_id": "official_80__rep__C__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [3576, 272, 1]}}
+{"kind": "gen", "run_id": "official_9__rep__C__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [6261, 430, 2], "openai/gpt-oss-20b": [4045, 384, 1]}}
+{"kind": "gen", "run_id": "official_80__rep__C__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [3576, 504, 1]}}
+{"kind": "gen", "run_id": "official_69__rep__T__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [11657, 751, 3]}}
+{"kind": "gen", "run_id": "official_82__rep__C__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [2215, 345, 1]}}
+{"kind": "gen", "run_id": "official_141__rep__C__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [2721, 199, 1]}}
+{"kind": "gen", "run_id": "official_141__rep__C__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [2721, 175, 1]}}
+{"kind": "gen", "run_id": "official_141__rep__R__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [5592, 277, 2], "openai/gpt-oss-20b": [3880, 396, 1]}}
+{"kind": "gen", "run_id": "official_69__rep__T__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [11775, 1163, 3]}}
+{"kind": "gen", "run_id": "official_141__rep__T__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [5627, 482, 2]}}
+{"kind": "gen", "run_id": "official_9__rep__R__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [13314, 725, 4], "openai/gpt-oss-20b": [8192, 909, 2]}}
+{"kind": "gen", "run_id": "official_82__rep__T__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [4624, 457, 2], "openai/gpt-oss-20b": [3690, 577, 1]}}
+{"kind": "gen", "run_id": "official_141__rep__T__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [5609, 523, 2]}}
+{"kind": "gen", "run_id": "official_69__rep__R__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [12809, 749, 3], "openai/gpt-oss-20b": [9952, 1588, 2]}}
+{"kind": "gen", "run_id": "official_82__rep__C__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [2215, 760, 1]}}
+{"kind": "gen", "run_id": "official_141__rep__R__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [8651, 391, 3], "openai/gpt-oss-20b": [7884, 821, 2]}}
+{"kind": "gen", "run_id": "official_82__rep__T__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [7124, 737, 3], "openai/gpt-oss-20b": [3675, 422, 1]}}
+{"kind": "gen", "run_id": "official_141__rep__T__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [8768, 591, 3], "openai/gpt-oss-20b": [3879, 538, 1]}}
+{"kind": "gen", "run_id": "official_82__rep__T__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [10438, 792, 4], "openai/gpt-oss-20b": [7571, 907, 2]}}
+{"kind": "gen", "run_id": "official_82__rep__R__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [7380, 808, 3], "openai/gpt-oss-20b": [7565, 1047, 2]}}
+{"kind": "gen", "run_id": "official_141__rep__C__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [11753, 457, 4], "openai/gpt-oss-20b": [11917, 1710, 3]}}
+{"kind": "gen", "run_id": "official_80__rep__T__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [19931, 1044, 5], "openai/gpt-oss-20b": [14896, 1827, 4]}}
+{"kind": "gen", "run_id": "official_141__rep__R__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [15718, 911, 5], "openai/gpt-oss-20b": [16196, 1753, 4]}}
+{"kind": "gen", "run_id": "official_82__rep__R__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [10625, 817, 4], "openai/gpt-oss-20b": [27173, 2168, 6]}}
+{"kind": "gen", "run_id": "official_82__rep__C__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [13754, 962, 5], "openai/gpt-oss-20b": [15907, 1906, 4]}}
+{"kind": "gen", "run_id": "official_82__rep__R__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [39260, 1769, 11], "openai/gpt-oss-20b": [45447, 5328, 10]}}
+{"kind": "gen", "run_id": "official_69__rep__R__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [94778, 2662, 12], "openai/gpt-oss-20b": [84012, 7206, 11]}}
+{"kind": "gen", "run_id": "official_69__rep__R__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [121028, 1985, 12], "openai/gpt-oss-20b": [172094, 23712, 17]}}
+{"kind": "gen", "run_id": "official_9__rep__H__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [2995, 202, 1]}}
+{"kind": "gen", "run_id": "official_9__rep__H__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [2995, 235, 1]}}
+{"kind": "gen", "run_id": "official_9__rep__B2__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [6177, 622, 2], "openai/gpt-oss-20b": [4045, 491, 1]}}
+{"kind": "gen", "run_id": "official_0__rep__R__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [4457, 295, 2]}}
+{"kind": "gen", "run_id": "official_0__rep__H__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [2154, 67, 1]}}
+{"kind": "gen", "run_id": "official_1__rep__C__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [2495, 108, 1]}}
+{"kind": "gen", "run_id": "official_0__rep__T__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [4391, 219, 2]}}
+{"kind": "gen", "run_id": "official_0__rep__C__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [2163, 174, 1]}}
+{"kind": "gen", "run_id": "official_1__rep__H__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [2486, 116, 1]}}
+{"kind": "gen", "run_id": "official_1__rep__H__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [2486, 155, 1]}}
+{"kind": "gen", "run_id": "official_0__rep__R__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [4476, 301, 2]}}
+{"kind": "gen", "run_id": "official_0__rep__H__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [2154, 162, 1]}}
+{"kind": "gen", "run_id": "official_0__rep__R__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [2148, 180, 1]}}
+{"kind": "gen", "run_id": "official_0__rep__T__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [4487, 345, 2]}}
+{"kind": "gen", "run_id": "official_1__rep__T__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [2480, 263, 1]}}
+{"kind": "gen", "run_id": "official_1__rep__C__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [2495, 301, 1]}}
+{"kind": "gen", "run_id": "official_2__rep__H__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [3988, 76, 1]}}
+{"kind": "gen", "run_id": "official_1__rep__C__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [5169, 253, 2]}}
+{"kind": "gen", "run_id": "official_1__rep__R__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [5120, 222, 2], "openai/gpt-oss-20b": [3896, 322, 1]}}
+{"kind": "gen", "run_id": "official_0__rep__C__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [4448, 221, 2], "openai/gpt-oss-20b": [3736, 403, 1]}}
+{"kind": "gen", "run_id": "official_2__rep__R__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [12676, 297, 3]}}
+{"kind": "gen", "run_id": "official_0__rep__C__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [6984, 411, 3]}}
+{"kind": "gen", "run_id": "official_2__rep__C__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [3997, 228, 1]}}
+{"kind": "gen", "run_id": "official_0__rep__T__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [7103, 520, 3]}}
+{"kind": "gen", "run_id": "official_2__rep__C__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [3997, 212, 1]}}
+{"kind": "gen", "run_id": "official_1__rep__R__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [5199, 297, 2], "openai/gpt-oss-20b": [3886, 450, 1]}}
+{"kind": "gen", "run_id": "official_2__rep__C__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [3997, 213, 1]}}
+{"kind": "gen", "run_id": "official_2__rep__R__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [8097, 273, 2], "openai/gpt-oss-20b": [3832, 397, 1]}}
+{"kind": "gen", "run_id": "official_1__rep__R__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [5283, 298, 2], "openai/gpt-oss-20b": [3907, 472, 1]}}
+{"kind": "gen", "run_id": "official_2__rep__H__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [3988, 283, 1]}}
+{"kind": "gen", "run_id": "official_1__rep__B2__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [5195, 300, 2], "openai/gpt-oss-20b": [3917, 451, 1]}}
+{"kind": "gen", "run_id": "official_4__rep__C__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [2372, 136, 1]}}
+{"kind": "gen", "run_id": "official_4__rep__T__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [4791, 122, 2], "openai/gpt-oss-20b": [3727, 282, 1]}}
+{"kind": "gen", "run_id": "official_5__rep__C__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [3995, 82, 1]}}
+{"kind": "gen", "run_id": "official_4__rep__C__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [2372, 205, 1]}}
+{"kind": "gen", "run_id": "official_2__rep__R__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [12605, 349, 3], "openai/gpt-oss-20b": [4169, 484, 1]}}
+{"kind": "gen", "run_id": "official_4__rep__H__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [2363, 167, 1]}}
+{"kind": "gen", "run_id": "official_4__rep__R__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [4825, 194, 2], "openai/gpt-oss-20b": [3727, 386, 1]}}
+{"kind": "gen", "run_id": "official_4__rep__H__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [2363, 186, 1]}}
+{"kind": "gen", "run_id": "official_4__rep__R__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [4835, 186, 2], "openai/gpt-oss-20b": [3727, 439, 1]}}
+{"kind": "gen", "run_id": "official_5__rep__C__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [3995, 166, 1]}}
+{"kind": "gen", "run_id": "official_1__rep__T__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [11173, 652, 4]}}
+{"kind": "gen", "run_id": "official_4__rep__T__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [4821, 150, 2], "openai/gpt-oss-20b": [3727, 525, 1]}}
+{"kind": "gen", "run_id": "official_5__rep__H__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [3986, 145, 1]}}
+{"kind": "gen", "run_id": "official_2__rep__T__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [8168, 412, 2], "openai/gpt-oss-20b": [3983, 391, 1]}}
+{"kind": "gen", "run_id": "official_5__rep__T__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [8141, 308, 2]}}
+{"kind": "gen", "run_id": "official_4__rep__C__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [4864, 171, 2], "openai/gpt-oss-20b": [3727, 403, 1]}}
+{"kind": "gen", "run_id": "official_5__rep__T__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [8164, 329, 2]}}
+{"kind": "gen", "run_id": "official_5__rep__H__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [3986, 232, 1]}}
+{"kind": "gen", "run_id": "official_6__rep__C__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [2628, 142, 1]}}
+{"kind": "gen", "run_id": "official_4__rep__T__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [7650, 372, 3], "openai/gpt-oss-20b": [3727, 324, 1]}}
+{"kind": "gen", "run_id": "official_6__rep__C__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [2628, 200, 1]}}
+{"kind": "gen", "run_id": "official_4__rep__B2__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [4939, 347, 2], "openai/gpt-oss-20b": [3834, 476, 1]}}
+{"kind": "gen", "run_id": "official_2__rep__T__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [8524, 692, 2], "openai/gpt-oss-20b": [3983, 494, 1]}}
+{"kind": "gen", "run_id": "official_6__rep__C__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [2628, 235, 1]}}
+{"kind": "gen", "run_id": "official_7__rep__R__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [2365, 227, 1]}}
+{"kind": "gen", "run_id": "official_2__rep__B2__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [8544, 737, 2], "openai/gpt-oss-20b": [3900, 370, 1]}}
+{"kind": "gen", "run_id": "official_6__rep__H__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [2619, 246, 1]}}
+{"kind": "gen", "run_id": "official_1__rep__T__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [14338, 963, 5]}}
+{"kind": "gen", "run_id": "official_7__rep__C__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [2380, 166, 1]}}
+{"kind": "gen", "run_id": "official_7__rep__C__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [2380, 136, 1]}}
+{"kind": "gen", "run_id": "official_7__rep__H__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [2371, 157, 1]}}
+{"kind": "gen", "run_id": "official_0__rep__B2__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [12774, 403, 5], "openai/gpt-oss-20b": [15586, 2127, 4]}}
+{"kind": "gen", "run_id": "official_6__rep__T__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [5496, 502, 2], "openai/gpt-oss-20b": [3969, 465, 1]}}
+{"kind": "gen", "run_id": "official_7__rep__B2__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [2365, 160, 1]}}
+{"kind": "gen", "run_id": "official_7__rep__H__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [2371, 366, 1]}}
+{"kind": "gen", "run_id": "official_8__rep__R__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [5731, 277, 2]}}
+{"kind": "gen", "run_id": "official_8__rep__T__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [5774, 256, 2]}}
+{"kind": "gen", "run_id": "official_8__rep__C__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [2827, 176, 1]}}
+{"kind": "gen", "run_id": "official_4__rep__R__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [13681, 951, 5], "openai/gpt-oss-20b": [11832, 1217, 3]}}
+{"kind": "gen", "run_id": "official_8__rep__T__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [5776, 340, 2]}}
+{"kind": "gen", "run_id": "official_7__rep__T__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [7678, 338, 3], "openai/gpt-oss-20b": [7741, 993, 2]}}
+{"kind": "gen", "run_id": "official_7__rep__R__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [8006, 340, 3], "openai/gpt-oss-20b": [7857, 1111, 2]}}
+{"kind": "gen", "run_id": "official_8__rep__R__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [8955, 576, 3]}}
+{"kind": "gen", "run_id": "official_8__rep__C__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [2827, 268, 1]}}
+{"kind": "gen", "run_id": "official_8__rep__C__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [2827, 205, 1]}}
+{"kind": "gen", "run_id": "official_8__rep__H__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [2818, 164, 1]}}
+{"kind": "gen", "run_id": "official_8__rep__H__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [2818, 239, 1]}}
+{"kind": "gen", "run_id": "official_7__rep__C__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [7800, 342, 3], "openai/gpt-oss-20b": [7794, 968, 2]}}
+{"kind": "gen", "run_id": "official_6__rep__H__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [2619, 1181, 1]}}
+{"kind": "gen", "run_id": "official_5__rep__B2__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [17846, 597, 4], "openai/gpt-oss-20b": [12736, 1507, 3]}}
+{"kind": "gen", "run_id": "official_8__rep__T__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [12088, 445, 4], "openai/gpt-oss-20b": [3995, 484, 1]}}
+{"kind": "gen", "run_id": "official_8__rep__R__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [12370, 867, 4]}}
+{"kind": "gen", "run_id": "official_10__rep__C__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [4116, 187, 1]}}
+{"kind": "gen", "run_id": "official_10__rep__C__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [4116, 258, 1]}}
+{"kind": "gen", "run_id": "official_7__rep__R__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [10655, 553, 4], "openai/gpt-oss-20b": [11640, 1606, 3]}}
+{"kind": "gen", "run_id": "official_10__rep__C__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [4116, 326, 1]}}
+{"kind": "gen", "run_id": "official_10__rep__H__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [4107, 138, 1]}}
+{"kind": "gen", "run_id": "official_5__rep__T__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [22842, 1121, 5], "openai/gpt-oss-20b": [12610, 1494, 3]}}
+{"kind": "gen", "run_id": "official_10__rep__H__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [4107, 210, 1]}}
+{"kind": "gen", "run_id": "official_10__rep__T__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [8364, 358, 2]}}
+{"kind": "gen", "run_id": "official_10__rep__R__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [8423, 477, 2]}}
+{"kind": "gen", "run_id": "official_7__rep__T__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [10944, 544, 4], "openai/gpt-oss-20b": [11865, 1481, 3]}}
+{"kind": "gen", "run_id": "official_2__rep__T__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [23548, 1546, 5], "openai/gpt-oss-20b": [12310, 1302, 3]}}
+{"kind": "gen", "run_id": "official_6__rep__B2__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [6240, 1267, 2], "openai/gpt-oss-20b": [4113, 602, 1]}}
+{"kind": "gen", "run_id": "official_7__rep__T__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [10821, 1085, 4], "openai/gpt-oss-20b": [7610, 929, 2]}}
+{"kind": "gen", "run_id": "official_5__rep__C__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [19569, 1126, 4], "openai/gpt-oss-20b": [13258, 1748, 3]}}
+{"kind": "gen", "run_id": "official_10__rep__T__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [8439, 575, 2]}}
+{"kind": "gen", "run_id": "official_11__rep__H__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [6221, 149, 1]}}
+{"kind": "gen", "run_id": "official_11__rep__H__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [6221, 152, 1]}}
+{"kind": "gen", "run_id": "official_6__rep__R__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [9727, 1470, 3], "openai/gpt-oss-20b": [8366, 916, 2]}}
+{"kind": "gen", "run_id": "official_11__rep__C__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [6230, 318, 1]}}
+{"kind": "gen", "run_id": "official_5__rep__R__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [12490, 2251, 3], "openai/gpt-oss-20b": [3795, 365, 1]}}
+{"kind": "gen", "run_id": "official_11__rep__C__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [6230, 455, 1]}}
+{"kind": "gen", "run_id": "official_11__rep__R__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [6215, 657, 1]}}
+{"kind": "gen", "run_id": "official_13__rep__C__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [2802, 224, 1]}}
+{"kind": "gen", "run_id": "official_6__rep__R__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [11005, 1894, 3], "openai/gpt-oss-20b": [3940, 633, 1]}}
+{"kind": "gen", "run_id": "official_13__rep__H__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [2793, 160, 1]}}
+{"kind": "gen", "run_id": "official_11__rep__B2__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [12642, 404, 2], "openai/gpt-oss-20b": [5309, 382, 1]}}
+{"kind": "gen", "run_id": "official_6__rep__T__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [7132, 2459, 2]}}
+{"kind": "gen", "run_id": "official_6__rep__R__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [10456, 2303, 3], "openai/gpt-oss-20b": [3969, 406, 1]}}
+{"kind": "gen", "run_id": "official_10__rep__R__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [13160, 605, 3], "openai/gpt-oss-20b": [8241, 1098, 2]}}
+{"kind": "gen", "run_id": "official_13__rep__C__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [2802, 265, 1]}}
+{"kind": "gen", "run_id": "official_5__rep__R__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [38294, 1135, 8], "openai/gpt-oss-20b": [21965, 2976, 5]}}
+{"kind": "gen", "run_id": "official_13__rep__C__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [2802, 344, 1]}}
+{"kind": "gen", "run_id": "official_13__rep__H__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [2793, 212, 1]}}
+{"kind": "gen", "run_id": "official_11__rep__R__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [13112, 824, 2], "openai/gpt-oss-20b": [5684, 489, 1]}}
+{"kind": "gen", "run_id": "official_10__rep__T__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [9257, 1218, 2]}}
+{"kind": "gen", "run_id": "official_11__rep__C__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [12714, 1047, 2]}}
+{"kind": "gen", "run_id": "official_14__rep__R__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [3132, 238, 1]}}
+{"kind": "gen", "run_id": "official_13__rep__R__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [5754, 515, 2], "openai/gpt-oss-20b": [3790, 456, 1]}}
+{"kind": "gen", "run_id": "official_14__rep__R__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [3132, 176, 1]}}
+{"kind": "gen", "run_id": "official_14__rep__T__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [3132, 172, 1]}}
+{"kind": "gen", "run_id": "official_14__rep__C__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [3147, 145, 1]}}
+{"kind": "gen", "run_id": "official_14__rep__R__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [3132, 187, 1]}}
+{"kind": "gen", "run_id": "official_14__rep__T__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [3132, 193, 1]}}
+{"kind": "gen", "run_id": "official_14__rep__C__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [3147, 219, 1]}}
+{"kind": "gen", "run_id": "official_13__rep__R__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [9024, 544, 3], "openai/gpt-oss-20b": [3790, 495, 1]}}
+{"kind": "gen", "run_id": "official_14__rep__C__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [3147, 206, 1]}}
+{"kind": "gen", "run_id": "official_14__rep__H__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [3138, 181, 1]}}
+{"kind": "gen", "run_id": "official_14__rep__H__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [3138, 213, 1]}}
+{"kind": "gen", "run_id": "official_14__rep__T__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [6457, 254, 2]}}
+{"kind": "gen", "run_id": "official_15__rep__H__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [6559, 37, 1]}}
+{"kind": "gen", "run_id": "official_14__rep__B2__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [3132, 197, 1]}}
+{"kind": "gen", "run_id": "official_15__rep__C__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [6568, 191, 1]}}
+{"kind": "gen", "run_id": "official_13__rep__T__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [8944, 410, 3], "openai/gpt-oss-20b": [7911, 993, 2]}}
+{"kind": "gen", "run_id": "official_13__rep__T__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [9018, 561, 3], "openai/gpt-oss-20b": [3790, 528, 1]}}
+{"kind": "gen", "run_id": "official_15__rep__C__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [6568, 194, 1]}}
+{"kind": "gen", "run_id": "official_11__rep__R__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [20863, 1132, 3], "openai/gpt-oss-20b": [10899, 1286, 2]}}
+{"kind": "gen", "run_id": "official_15__rep__C__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [6568, 288, 1]}}
+{"kind": "gen", "run_id": "official_15__rep__H__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [6559, 250, 1]}}
+{"kind": "gen", "run_id": "official_13__rep__T__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [9315, 833, 3], "openai/gpt-oss-20b": [3790, 590, 1]}}
+{"kind": "gen", "run_id": "official_17__rep__H__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [2373, 64, 1]}}
+{"kind": "gen", "run_id": "official_17__rep__T__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [4809, 191, 2]}}
+{"kind": "gen", "run_id": "official_17__rep__C__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [2382, 150, 1]}}
+{"kind": "gen", "run_id": "official_17__rep__T__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [2367, 183, 1]}}
+{"kind": "gen", "run_id": "official_10__rep__R__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [23264, 847, 5], "openai/gpt-oss-20b": [17056, 2508, 4]}}
+{"kind": "gen", "run_id": "official_15__rep__T__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [13287, 401, 2]}}
+{"kind": "gen", "run_id": "official_13__rep__B2__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [9159, 448, 3], "openai/gpt-oss-20b": [7971, 1010, 2]}}
+{"kind": "gen", "run_id": "official_17__rep__C__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [2382, 173, 1]}}
+{"kind": "gen", "run_id": "official_17__rep__C__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [2382, 189, 1]}}
+{"kind": "gen", "run_id": "official_15__rep__R__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [13318, 440, 2], "openai/gpt-oss-20b": [6966, 316, 1]}}
+{"kind": "gen", "run_id": "official_17__rep__H__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [2373, 146, 1]}}
+{"kind": "gen", "run_id": "official_15__rep__R__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [13284, 384, 2], "openai/gpt-oss-20b": [6966, 407, 1]}}
+{"kind": "gen", "run_id": "official_20__rep__C__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [2702, 92, 1]}}
+{"kind": "gen", "run_id": "official_15__rep__T__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [13481, 678, 2]}}
+{"kind": "gen", "run_id": "official_15__rep__B2__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [13284, 389, 2], "openai/gpt-oss-20b": [6966, 276, 1]}}
+{"kind": "gen", "run_id": "official_13__rep__R__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [5816, 1182, 2], "openai/gpt-oss-20b": [3790, 648, 1]}}
+{"kind": "gen", "run_id": "official_20__rep__C__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [2702, 244, 1]}}
+{"kind": "gen", "run_id": "official_15__rep__T__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [13398, 651, 2]}}
+{"kind": "gen", "run_id": "official_15__rep__R__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [13409, 633, 2], "openai/gpt-oss-20b": [6966, 381, 1]}}
+{"kind": "gen", "run_id": "official_20__rep__C__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [2702, 154, 1]}}
+{"kind": "gen", "run_id": "official_17__rep__T__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [4933, 523, 2]}}
+{"kind": "gen", "run_id": "official_6__rep__T__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [19707, 3055, 5], "openai/gpt-oss-20b": [8034, 961, 2]}}
+{"kind": "gen", "run_id": "official_20__rep__H__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [2693, 238, 1]}}
+{"kind": "gen", "run_id": "official_11__rep__T__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [33269, 2001, 5], "openai/gpt-oss-20b": [9455, 740, 2]}}
+{"kind": "gen", "run_id": "official_20__rep__H__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [2693, 222, 1]}}
+{"kind": "gen", "run_id": "official_11__rep__T__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [27971, 2316, 4], "openai/gpt-oss-20b": [15290, 667, 3]}}
+{"kind": "gen", "run_id": "official_11__rep__T__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [36649, 2079, 5], "openai/gpt-oss-20b": [9845, 1235, 2]}}
+{"kind": "gen", "run_id": "official_10__rep__B2__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [23688, 931, 5], "openai/gpt-oss-20b": [16995, 2719, 4]}}
+{"kind": "gen", "run_id": "official_21__rep__C__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [3915, 251, 1]}}
+{"kind": "gen", "run_id": "official_21__rep__H__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [3906, 229, 1]}}
+{"kind": "gen", "run_id": "official_21__rep__H__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [3906, 259, 1]}}
+{"kind": "gen", "run_id": "official_22__rep__R__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [3233, 114, 1]}}
+{"kind": "gen", "run_id": "official_20__rep__T__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [8484, 494, 3], "openai/gpt-oss-20b": [4011, 294, 1]}}
+{"kind": "gen", "run_id": "official_20__rep__R__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [8505, 582, 3], "openai/gpt-oss-20b": [4011, 405, 1]}}
+{"kind": "gen", "run_id": "official_20__rep__T__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [8496, 605, 3], "openai/gpt-oss-20b": [4011, 306, 1]}}
+{"kind": "gen", "run_id": "official_20__rep__T__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [8512, 519, 3], "openai/gpt-oss-20b": [4011, 546, 1]}}
+{"kind": "gen", "run_id": "official_22__rep__C__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [3248, 175, 1]}}
+{"kind": "gen", "run_id": "official_22__rep__C__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [3248, 145, 1]}}
+{"kind": "gen", "run_id": "official_21__rep__R__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [8036, 456, 2], "openai/gpt-oss-20b": [4113, 423, 1]}}
+{"kind": "gen", "run_id": "official_21__rep__T__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [8096, 460, 2], "openai/gpt-oss-20b": [4122, 245, 1]}}
+{"kind": "gen", "run_id": "official_21__rep__C__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [8089, 338, 2], "openai/gpt-oss-20b": [4108, 352, 1]}}
+{"kind": "gen", "run_id": "official_21__rep__C__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [8096, 357, 2], "openai/gpt-oss-20b": [4121, 368, 1]}}
+{"kind": "gen", "run_id": "official_22__rep__C__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [3248, 196, 1]}}
+{"kind": "gen", "run_id": "official_22__rep__H__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [3239, 163, 1]}}
+{"kind": "gen", "run_id": "official_22__rep__H__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [3239, 192, 1]}}
+{"kind": "gen", "run_id": "official_21__rep__R__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [8093, 491, 2], "openai/gpt-oss-20b": [4118, 445, 1]}}
+{"kind": "gen", "run_id": "official_20__rep__B2__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [8511, 372, 3], "openai/gpt-oss-20b": [8107, 934, 2]}}
+{"kind": "gen", "run_id": "official_5__rep__R__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [56891, 3300, 10], "openai/gpt-oss-20b": [16972, 2477, 4]}}
+{"kind": "gen", "run_id": "official_22__rep__T__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [6665, 450, 2]}}
+{"kind": "gen", "run_id": "official_21__rep__B2__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [8059, 538, 2], "openai/gpt-oss-20b": [4116, 381, 1]}}
+{"kind": "gen", "run_id": "official_21__rep__T__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [8199, 641, 2], "openai/gpt-oss-20b": [4100, 492, 1]}}
+{"kind": "gen", "run_id": "official_23__rep__T__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [3765, 197, 1]}}
+{"kind": "gen", "run_id": "official_23__rep__C__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [3780, 190, 1]}}
+{"kind": "gen", "run_id": "official_23__rep__C__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [3780, 146, 1]}}
+{"kind": "gen", "run_id": "official_23__rep__H__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [3771, 115, 1]}}
+{"kind": "gen", "run_id": "official_22__rep__R__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [10204, 381, 3], "openai/gpt-oss-20b": [3912, 575, 1]}}
+{"kind": "gen", "run_id": "official_23__rep__C__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [3780, 215, 1]}}
+{"kind": "gen", "run_id": "official_21__rep__R__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [12472, 728, 3], "openai/gpt-oss-20b": [4088, 420, 1]}}
+{"kind": "gen", "run_id": "official_20__rep__R__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [12143, 670, 4], "openai/gpt-oss-20b": [8068, 1505, 2]}}
+{"kind": "gen", "run_id": "official_21__rep__T__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [12425, 536, 3], "openai/gpt-oss-20b": [7842, 820, 2]}}
+{"kind": "gen", "run_id": "official_25__rep__R__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [2980, 222, 1]}}
+{"kind": "gen", "run_id": "official_20__rep__R__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [12245, 940, 4], "openai/gpt-oss-20b": [8039, 1435, 2]}}
+{"kind": "gen", "run_id": "official_25__rep__R__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [2980, 341, 1]}}
+{"kind": "gen", "run_id": "official_25__rep__H__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [2986, 133, 1]}}
+{"kind": "gen", "run_id": "official_25__rep__C__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [2995, 205, 1]}}
+{"kind": "gen", "run_id": "official_23__rep__H__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [3771, 430, 1]}}
+{"kind": "gen", "run_id": "official_25__rep__H__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [2986, 231, 1]}}
+{"kind": "gen", "run_id": "official_25__rep__B2__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [2980, 177, 1]}}
+{"kind": "gen", "run_id": "official_25__rep__C__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [2995, 296, 1]}}
+{"kind": "gen", "run_id": "official_25__rep__C__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [6210, 415, 2]}}
+{"kind": "gen", "run_id": "official_25__rep__T__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [6179, 468, 2]}}
+{"kind": "gen", "run_id": "official_25__rep__R__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [6255, 555, 2]}}
+{"kind": "gen", "run_id": "official_26__rep__R__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [3873, 156, 1]}}
+{"kind": "gen", "run_id": "official_22__rep__R__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [11554, 621, 3], "openai/gpt-oss-20b": [8155, 1329, 2]}}
+{"kind": "gen", "run_id": "official_26__rep__R__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [3873, 168, 1]}}
+{"kind": "gen", "run_id": "official_26__rep__R__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [3873, 181, 1]}}
+{"kind": "gen", "run_id": "official_23__rep__T__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [8012, 455, 2], "openai/gpt-oss-20b": [3730, 789, 1]}}
+{"kind": "gen", "run_id": "official_23__rep__R__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [7975, 493, 2], "openai/gpt-oss-20b": [3730, 707, 1]}}
+{"kind": "gen", "run_id": "official_26__rep__T__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [3873, 186, 1]}}
+{"kind": "gen", "run_id": "official_26__rep__C__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [3888, 208, 1]}}
+{"kind": "gen", "run_id": "official_26__rep__C__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [3888, 189, 1]}}
+{"kind": "gen", "run_id": "official_26__rep__C__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [3888, 196, 1]}}
+{"kind": "gen", "run_id": "official_26__rep__H__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [3879, 142, 1]}}
+{"kind": "gen", "run_id": "official_26__rep__T__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [3873, 233, 1]}}
+{"kind": "gen", "run_id": "official_26__rep__B2__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [3873, 142, 1]}}
+{"kind": "gen", "run_id": "official_26__rep__H__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [3879, 192, 1]}}
+{"kind": "gen", "run_id": "official_22__rep__B2__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [10903, 437, 3], "openai/gpt-oss-20b": [7956, 1297, 2]}}
+{"kind": "gen", "run_id": "official_8__rep__B2__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [41639, 1372, 12], "openai/gpt-oss-20b": [48652, 5171, 11]}}
+{"kind": "gen", "run_id": "official_23__rep__R__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [11825, 876, 3], "openai/gpt-oss-20b": [3690, 388, 1]}}
+{"kind": "gen", "run_id": "official_27__rep__R__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [4396, 235, 1]}}
+{"kind": "gen", "run_id": "official_27__rep__R__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [4396, 343, 1]}}
+{"kind": "gen", "run_id": "official_22__rep__T__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [15022, 782, 4], "openai/gpt-oss-20b": [8054, 1371, 2]}}
+{"kind": "gen", "run_id": "official_27__rep__T__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [4396, 338, 1]}}
+{"kind": "gen", "run_id": "official_27__rep__H__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [4402, 223, 1]}}
+{"kind": "gen", "run_id": "official_27__rep__B2__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [4396, 309, 1]}}
+{"kind": "gen", "run_id": "official_27__rep__C__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [4411, 315, 1]}}
+{"kind": "gen", "run_id": "official_27__rep__T__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [4396, 436, 1]}}
+{"kind": "gen", "run_id": "official_27__rep__C__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [4411, 298, 1]}}
+{"kind": "gen", "run_id": "official_27__rep__C__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [4411, 325, 1]}}
+{"kind": "gen", "run_id": "official_26__rep__T__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [17045, 516, 4]}}
+{"kind": "gen", "run_id": "official_27__rep__H__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [4402, 361, 1]}}
+{"kind": "gen", "run_id": "official_27__rep__R__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [4396, 571, 1]}}
+{"kind": "gen", "run_id": "official_30__rep__C__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [4735, 152, 1]}}
+{"kind": "gen", "run_id": "official_30__rep__H__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [4726, 128, 1]}}
+{"kind": "gen", "run_id": "official_30__rep__T__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [9611, 408, 2]}}
+{"kind": "gen", "run_id": "official_30__rep__H__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [4726, 248, 1]}}
+{"kind": "gen", "run_id": "official_30__rep__T__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [9662, 404, 2]}}
+{"kind": "gen", "run_id": "official_23__rep__T__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [13032, 1072, 3], "openai/gpt-oss-20b": [7814, 1651, 2]}}
+{"kind": "gen", "run_id": "official_32__rep__R__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [6063, 330, 1]}}
+{"kind": "gen", "run_id": "official_22__rep__T__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [24113, 835, 6], "openai/gpt-oss-20b": [16590, 2334, 4]}}
+{"kind": "gen", "run_id": "official_32__rep__C__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [6078, 221, 1]}}
+{"kind": "gen", "run_id": "official_25__rep__T__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [12987, 717, 4], "openai/gpt-oss-20b": [12024, 1566, 3]}}
+{"kind": "gen", "run_id": "official_32__rep__B2__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [6063, 241, 1]}}
+{"kind": "gen", "run_id": "official_32__rep__C__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [6078, 500, 1]}}
+{"kind": "gen", "run_id": "official_32__rep__C__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [6078, 328, 1]}}
+{"kind": "gen", "run_id": "official_32__rep__T__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [12317, 502, 2]}}
+{"kind": "gen", "run_id": "official_32__rep__R__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [12443, 456, 2], "openai/gpt-oss-20b": [4872, 414, 1]}}
+{"kind": "gen", "run_id": "official_32__rep__H__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [6069, 289, 1]}}
+{"kind": "gen", "run_id": "official_32__rep__H__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [6069, 441, 1]}}
+{"kind": "gen", "run_id": "official_27__rep__T__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [14205, 1058, 3], "openai/gpt-oss-20b": [4475, 430, 1]}}
+{"kind": "gen", "run_id": "official_32__rep__T__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [12523, 738, 2]}}
+{"kind": "gen", "run_id": "official_25__rep__T__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [20931, 1071, 6], "openai/gpt-oss-20b": [12037, 1378, 3]}}
+{"kind": "gen", "run_id": "official_32__rep__T__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [6063, 826, 1]}}
+{"kind": "gen", "run_id": "official_33__rep__C__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [3693, 128, 1]}}
+{"kind": "gen", "run_id": "official_33__rep__R__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [3678, 249, 1]}}
+{"kind": "gen", "run_id": "official_23__rep__R__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [26536, 844, 6], "openai/gpt-oss-20b": [15893, 2629, 4]}}
+{"kind": "gen", "run_id": "official_33__rep__C__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [3693, 193, 1]}}
+{"kind": "gen", "run_id": "official_32__rep__R__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [12588, 621, 2], "openai/gpt-oss-20b": [4919, 453, 1]}}
+{"kind": "gen", "run_id": "official_33__rep__H__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [3684, 123, 1]}}
+{"kind": "gen", "run_id": "official_33__rep__C__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [3693, 193, 1]}}
+{"kind": "gen", "run_id": "official_33__rep__H__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [3684, 347, 1]}}
+{"kind": "gen", "run_id": "official_34__rep__C__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [4682, 165, 1]}}
+{"kind": "gen", "run_id": "official_34__rep__C__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [4682, 169, 1]}}
+{"kind": "gen", "run_id": "official_34__rep__T__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [4667, 235, 1]}}
+{"kind": "gen", "run_id": "official_34__rep__C__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [4682, 198, 1]}}
+{"kind": "gen", "run_id": "official_34__rep__T__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [4667, 234, 1]}}
+{"kind": "gen", "run_id": "official_34__rep__R__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [4667, 259, 1]}}
+{"kind": "gen", "run_id": "official_34__rep__R__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [4667, 293, 1]}}
+{"kind": "gen", "run_id": "official_34__rep__R__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [4667, 313, 1]}}
+{"kind": "gen", "run_id": "official_23__rep__B2__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [18713, 1964, 4], "openai/gpt-oss-20b": [12016, 1991, 3]}}
+{"kind": "gen", "run_id": "official_34__rep__H__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [4673, 167, 1]}}
+{"kind": "gen", "run_id": "official_34__rep__H__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [4673, 113, 1]}}
+{"kind": "gen", "run_id": "official_30__rep__R__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [15937, 902, 3], "openai/gpt-oss-20b": [8257, 1455, 2]}}
+{"kind": "gen", "run_id": "official_33__rep__T__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [7784, 436, 2], "openai/gpt-oss-20b": [4409, 559, 1]}}
+{"kind": "gen", "run_id": "official_30__rep__T__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [21123, 1128, 4], "openai/gpt-oss-20b": [3847, 671, 1]}}
+{"kind": "gen", "run_id": "official_17__rep__R__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [41531, 1567, 12], "openai/gpt-oss-20b": [43901, 4892, 10]}}
+{"kind": "gen", "run_id": "official_34__rep__B2__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [4667, 311, 1]}}
+{"kind": "gen", "run_id": "official_35__rep__H__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [3141, 102, 1]}}
+{"kind": "gen", "run_id": "official_35__rep__H__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [3141, 108, 1]}}
+{"kind": "gen", "run_id": "official_35__rep__C__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [3150, 208, 1]}}
+{"kind": "gen", "run_id": "official_33__rep__R__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [7838, 813, 2], "openai/gpt-oss-20b": [4406, 563, 1]}}
+{"kind": "gen", "run_id": "official_33__rep__B2__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [8176, 626, 2], "openai/gpt-oss-20b": [4458, 606, 1]}}
+{"kind": "gen", "run_id": "official_35__rep__C__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [3150, 269, 1]}}
+{"kind": "gen", "run_id": "official_30__rep__C__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [21555, 877, 4], "openai/gpt-oss-20b": [12715, 1728, 3]}}
+{"kind": "gen", "run_id": "official_33__rep__T__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [7820, 831, 2], "openai/gpt-oss-20b": [4407, 613, 1]}}
+{"kind": "gen", "run_id": "official_17__rep__B2__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [35951, 1662, 9], "openai/gpt-oss-20b": [43138, 5520, 9]}}
+{"kind": "gen", "run_id": "official_33__rep__T__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [7804, 1068, 2], "openai/gpt-oss-20b": [4395, 694, 1]}}
+{"kind": "gen", "run_id": "official_17__rep__R__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [56191, 1846, 11], "openai/gpt-oss-20b": [55779, 6567, 10]}}
+{"kind": "gen", "run_id": "official_36__rep__C__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [4558, 310, 1]}}
+{"kind": "gen", "run_id": "official_34__rep__T__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [15150, 504, 3], "openai/gpt-oss-20b": [3945, 774, 1]}}
+{"kind": "gen", "run_id": "official_36__rep__H__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [4549, 251, 1]}}
+{"kind": "gen", "run_id": "official_36__rep__C__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [4558, 359, 1]}}
+{"kind": "gen", "run_id": "official_36__rep__H__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [4549, 359, 1]}}
+{"kind": "gen", "run_id": "official_36__rep__C__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [14195, 449, 3]}}
+{"kind": "gen", "run_id": "official_35__rep__C__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [3150, 1030, 1]}}
+{"kind": "gen", "run_id": "official_33__rep__R__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [17346, 1536, 4], "openai/gpt-oss-20b": [4390, 470, 1]}}
+{"kind": "gen", "run_id": "official_36__rep__R__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [9484, 559, 2], "openai/gpt-oss-20b": [4877, 523, 1]}}
+{"kind": "gen", "run_id": "official_37__rep__C__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [3078, 205, 1]}}
+{"kind": "gen", "run_id": "official_36__rep__T__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [9718, 774, 2], "openai/gpt-oss-20b": [4896, 906, 1]}}
+{"kind": "gen", "run_id": "official_37__rep__R__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [6265, 336, 2], "openai/gpt-oss-20b": [4042, 315, 1]}}
+{"kind": "gen", "run_id": "official_35__rep__B2__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [10314, 547, 3], "openai/gpt-oss-20b": [8503, 1122, 2]}}
+{"kind": "gen", "run_id": "official_17__rep__R__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [67026, 1546, 15], "openai/gpt-oss-20b": [80059, 8237, 15]}}
+{"kind": "gen", "run_id": "official_36__rep__R__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [14879, 756, 3], "openai/gpt-oss-20b": [4963, 1093, 1]}}
+{"kind": "gen", "run_id": "official_35__rep__R__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [11437, 1042, 3], "openai/gpt-oss-20b": [8872, 1620, 2]}}
+{"kind": "gen", "run_id": "official_37__rep__T__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [6325, 379, 2], "openai/gpt-oss-20b": [4042, 266, 1]}}
+{"kind": "gen", "run_id": "official_37__rep__H__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [3069, 167, 1]}}
+{"kind": "gen", "run_id": "official_37__rep__T__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [9980, 717, 3], "openai/gpt-oss-20b": [4042, 342, 1]}}
+{"kind": "gen", "run_id": "official_36__rep__R__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [20314, 1118, 4], "openai/gpt-oss-20b": [9971, 993, 2]}}
+{"kind": "gen", "run_id": "official_37__rep__R__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [11985, 1126, 3], "openai/gpt-oss-20b": [8563, 1353, 2]}}
+{"kind": "gen", "run_id": "official_36__rep__T__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [14672, 756, 3], "openai/gpt-oss-20b": [4962, 1057, 1]}}
+{"kind": "gen", "run_id": "official_35__rep__R__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [12323, 2087, 3], "openai/gpt-oss-20b": [8584, 1181, 2]}}
+{"kind": "gen", "run_id": "official_38__rep__C__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [4135, 321, 1]}}
+{"kind": "gen", "run_id": "official_38__rep__C__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [4135, 262, 1]}}
+{"kind": "gen", "run_id": "official_37__rep__B2__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [6314, 311, 2], "openai/gpt-oss-20b": [4042, 316, 1]}}
+{"kind": "gen", "run_id": "official_38__rep__C__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [4135, 384, 1]}}
+{"kind": "gen", "run_id": "official_38__rep__H__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [4126, 234, 1]}}
+{"kind": "gen", "run_id": "official_37__rep__T__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [10253, 1250, 3], "openai/gpt-oss-20b": [4042, 330, 1]}}
+{"kind": "gen", "run_id": "official_37__rep__C__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [17400, 638, 5], "openai/gpt-oss-20b": [4249, 388, 1]}}
+{"kind": "gen", "run_id": "official_37__rep__H__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [3069, 801, 1]}}
+{"kind": "gen", "run_id": "official_35__rep__T__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [20238, 1312, 5], "openai/gpt-oss-20b": [13333, 2456, 3]}}
+{"kind": "gen", "run_id": "official_36__rep__T__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [26240, 1498, 5], "openai/gpt-oss-20b": [9799, 1384, 2]}}
+{"kind": "gen", "run_id": "official_38__rep__H__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [4126, 479, 1]}}
+{"kind": "gen", "run_id": "official_40__rep__C__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [4435, 223, 1]}}
+{"kind": "gen", "run_id": "official_40__rep__C__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [4435, 311, 1]}}
+{"kind": "gen", "run_id": "official_40__rep__H__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [4426, 175, 1]}}
+{"kind": "gen", "run_id": "official_40__rep__H__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [4426, 396, 1]}}
+{"kind": "gen", "run_id": "official_35__rep__T__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [17184, 2064, 4], "openai/gpt-oss-20b": [12980, 1895, 3]}}
+{"kind": "gen", "run_id": "official_38__rep__R__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [17766, 824, 4], "openai/gpt-oss-20b": [9568, 933, 2]}}
+{"kind": "gen", "run_id": "official_37__rep__C__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [23293, 746, 6], "openai/gpt-oss-20b": [17661, 2339, 4]}}
+{"kind": "gen", "run_id": "official_37__rep__R__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [11570, 2382, 3], "openai/gpt-oss-20b": [4042, 359, 1]}}
+{"kind": "gen", "run_id": "official_40__rep__T__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [13795, 604, 3], "openai/gpt-oss-20b": [5221, 536, 1]}}
+{"kind": "gen", "run_id": "official_30__rep__R__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [64384, 2394, 9], "openai/gpt-oss-20b": [43053, 6543, 8]}}
+{"kind": "gen", "run_id": "official_36__rep__B2__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [29060, 1978, 5], "openai/gpt-oss-20b": [20940, 2780, 4]}}
+{"kind": "gen", "run_id": "official_38__rep__R__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [23965, 1402, 5], "openai/gpt-oss-20b": [19478, 2141, 4]}}
+{"kind": "gen", "run_id": "official_43__rep__H__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [4741, 262, 1]}}
+{"kind": "gen", "run_id": "official_38__rep__T__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [23216, 1777, 5], "openai/gpt-oss-20b": [9645, 1649, 2]}}
+{"kind": "gen", "run_id": "official_40__rep__R__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [20177, 834, 4], "openai/gpt-oss-20b": [22748, 2346, 4]}}
+{"kind": "gen", "run_id": "official_43__rep__H__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [4741, 504, 1]}}
+{"kind": "gen", "run_id": "official_40__rep__T__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [36830, 1214, 7], "openai/gpt-oss-20b": [22073, 2117, 4]}}
+{"kind": "gen", "run_id": "official_38__rep__R__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [36455, 1856, 7], "openai/gpt-oss-20b": [25100, 2702, 5]}}
+{"kind": "gen", "run_id": "official_38__rep__T__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [34327, 1641, 7], "openai/gpt-oss-20b": [24964, 3270, 5]}}
+{"kind": "gen", "run_id": "official_47__rep__R__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [11147, 390, 2], "openai/gpt-oss-20b": [5673, 383, 1]}}
+{"kind": "gen", "run_id": "official_30__rep__B2__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [85816, 1777, 11], "openai/gpt-oss-20b": [60803, 9231, 10]}}
+{"kind": "gen", "run_id": "official_47__rep__R__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [11215, 598, 2], "openai/gpt-oss-20b": [5658, 466, 1]}}
+{"kind": "gen", "run_id": "official_40__rep__B2__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [21683, 1570, 4], "openai/gpt-oss-20b": [22188, 2360, 4]}}
+{"kind": "gen", "run_id": "official_47__rep__T__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [11027, 493, 2]}}
+{"kind": "gen", "run_id": "official_47__rep__C__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [5404, 313, 1]}}
+{"kind": "gen", "run_id": "official_47__rep__C__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [5404, 262, 1]}}
+{"kind": "gen", "run_id": "official_47__rep__T__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [16663, 438, 3]}}
+{"kind": "gen", "run_id": "official_47__rep__T__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [16824, 611, 3]}}
+{"kind": "gen", "run_id": "official_47__rep__H__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [5395, 157, 1]}}
+{"kind": "gen", "run_id": "official_35__rep__T__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [33082, 4067, 6], "openai/gpt-oss-20b": [18756, 3584, 4]}}
+{"kind": "gen", "run_id": "official_38__rep__B2__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [38119, 1254, 8], "openai/gpt-oss-20b": [34675, 4129, 7]}}
+{"kind": "gen", "run_id": "official_47__rep__R__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [17276, 1239, 3], "openai/gpt-oss-20b": [5658, 326, 1]}}
+{"kind": "gen", "run_id": "official_40__rep__C__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [39516, 2402, 6], "openai/gpt-oss-20b": [26193, 2351, 4]}}
+{"kind": "gen", "run_id": "official_47__rep__H__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [5395, 361, 1]}}
+{"kind": "gen", "run_id": "official_48__rep__C__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [3453, 153, 1]}}
+{"kind": "gen", "run_id": "official_30__rep__R__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [112856, 2075, 14], "openai/gpt-oss-20b": [80000, 10671, 13]}}
+{"kind": "gen", "run_id": "official_47__rep__C__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [11190, 524, 2], "openai/gpt-oss-20b": [5667, 304, 1]}}
+{"kind": "gen", "run_id": "official_43__rep__C__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [32538, 1379, 6], "openai/gpt-oss-20b": [27364, 2180, 5]}}
+{"kind": "gen", "run_id": "official_30__rep__C__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [122395, 1997, 14], "openai/gpt-oss-20b": [86286, 10981, 13]}}
+{"kind": "gen", "run_id": "official_48__rep__C__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [3453, 234, 1]}}
+{"kind": "gen", "run_id": "official_35__rep__R__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [27731, 4623, 5], "openai/gpt-oss-20b": [17861, 2591, 4]}}
+{"kind": "gen", "run_id": "official_47__rep__B2__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [10997, 307, 2], "openai/gpt-oss-20b": [5677, 537, 1]}}
+{"kind": "gen", "run_id": "official_48__rep__H__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [3444, 216, 1]}}
+{"kind": "gen", "run_id": "official_48__rep__H__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [3444, 243, 1]}}
+{"kind": "gen", "run_id": "official_48__rep__T__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [7190, 546, 2]}}
+{"kind": "gen", "run_id": "official_43__rep__R__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [39420, 1678, 6], "openai/gpt-oss-20b": [30391, 3974, 5]}}
+{"kind": "gen", "run_id": "official_50__rep__R__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [2468, 156, 1]}}
+{"kind": "gen", "run_id": "official_50__rep__T__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [2468, 118, 1]}}
+{"kind": "gen", "run_id": "official_48__rep__T__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [10792, 561, 3]}}
+{"kind": "gen", "run_id": "official_50__rep__T__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [2468, 192, 1]}}
+{"kind": "gen", "run_id": "official_50__rep__R__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [5101, 322, 2]}}
+{"kind": "gen", "run_id": "official_50__rep__H__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [2474, 94, 1]}}
+{"kind": "gen", "run_id": "official_48__rep__T__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [10842, 496, 3], "openai/gpt-oss-20b": [4558, 431, 1]}}
+{"kind": "gen", "run_id": "official_50__rep__C__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [2483, 168, 1]}}
+{"kind": "gen", "run_id": "official_48__rep__C__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [7504, 311, 2], "openai/gpt-oss-20b": [4594, 771, 1]}}
+{"kind": "gen", "run_id": "official_50__rep__C__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [2483, 201, 1]}}
+{"kind": "gen", "run_id": "official_50__rep__T__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [2468, 192, 1]}}
+{"kind": "gen", "run_id": "official_50__rep__R__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [5149, 285, 2], "openai/gpt-oss-20b": [3893, 347, 1]}}
+{"kind": "gen", "run_id": "official_50__rep__H__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [2474, 185, 1]}}
+{"kind": "gen", "run_id": "official_50__rep__B2__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [2468, 161, 1]}}
+{"kind": "gen", "run_id": "official_51__rep__R__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [2569, 234, 1]}}
+{"kind": "gen", "run_id": "official_51__rep__R__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [2569, 263, 1]}}
+{"kind": "gen", "run_id": "official_50__rep__C__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [5065, 310, 2]}}
+{"kind": "gen", "run_id": "official_51__rep__C__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [2584, 182, 1]}}
+{"kind": "gen", "run_id": "official_51__rep__H__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [2575, 153, 1]}}
+{"kind": "gen", "run_id": "official_51__rep__C__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [2584, 233, 1]}}
+{"kind": "gen", "run_id": "official_51__rep__C__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [2584, 249, 1]}}
+{"kind": "gen", "run_id": "official_51__rep__T__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [2569, 335, 1]}}
+{"kind": "gen", "run_id": "official_51__rep__H__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [2575, 261, 1]}}
+{"kind": "gen", "run_id": "official_43__rep__T__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [52121, 1714, 8], "openai/gpt-oss-20b": [37231, 4110, 6]}}
+{"kind": "gen", "run_id": "official_51__rep__R__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [5414, 337, 2]}}
+{"kind": "gen", "run_id": "official_51__rep__T__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [5343, 424, 2]}}
+{"kind": "gen", "run_id": "official_43__rep__C__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [38178, 1764, 6], "openai/gpt-oss-20b": [28945, 3674, 5]}}
+{"kind": "gen", "run_id": "official_51__rep__T__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [2569, 491, 1]}}
+{"kind": "gen", "run_id": "official_43__rep__R__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [52242, 1194, 9], "openai/gpt-oss-20b": [54468, 5334, 9]}}
+{"kind": "gen", "run_id": "official_40__rep__R__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [54209, 2111, 9], "openai/gpt-oss-20b": [42251, 5201, 7]}}
+{"kind": "gen", "run_id": "official_52__rep__T__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [3899, 240, 1]}}
+{"kind": "gen", "run_id": "official_43__rep__C__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [28363, 1961, 5], "openai/gpt-oss-20b": [28582, 2398, 5]}}
+{"kind": "gen", "run_id": "official_52__rep__C__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [3914, 245, 1]}}
+{"kind": "gen", "run_id": "official_52__rep__T__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [3899, 349, 1]}}
+{"kind": "gen", "run_id": "official_52__rep__R__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [3899, 483, 1]}}
+{"kind": "gen", "run_id": "official_51__rep__B2__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [2569, 498, 1]}}
+{"kind": "gen", "run_id": "official_52__rep__T__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [3899, 350, 1]}}
+{"kind": "gen", "run_id": "official_52__rep__C__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [3914, 310, 1]}}
+{"kind": "gen", "run_id": "official_52__rep__C__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [3914, 387, 1]}}
+{"kind": "gen", "run_id": "official_52__rep__H__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [3905, 180, 1]}}
+{"kind": "gen", "run_id": "official_48__rep__B2__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [11759, 380, 3], "openai/gpt-oss-20b": [9790, 1353, 2]}}
+{"kind": "gen", "run_id": "official_54__rep__C__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [3710, 221, 1]}}
+{"kind": "gen", "run_id": "official_54__rep__H__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [3701, 193, 1]}}
+{"kind": "gen", "run_id": "official_48__rep__R__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [17588, 634, 4], "openai/gpt-oss-20b": [15837, 2364, 3]}}
+{"kind": "gen", "run_id": "official_54__rep__C__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [3710, 272, 1]}}
+{"kind": "gen", "run_id": "official_54__rep__H__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [3701, 314, 1]}}
+{"kind": "gen", "run_id": "official_52__rep__H__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [3905, 450, 1]}}
+{"kind": "gen", "run_id": "official_54__rep__T__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [7576, 385, 2]}}
+{"kind": "gen", "run_id": "official_48__rep__R__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [15782, 1138, 4], "openai/gpt-oss-20b": [14064, 1820, 3]}}
+{"kind": "gen", "run_id": "official_43__rep__R__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [56659, 1441, 9], "openai/gpt-oss-20b": [63836, 6731, 10]}}
+{"kind": "gen", "run_id": "official_38__rep__T__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [80333, 2906, 13], "openai/gpt-oss-20b": [59892, 6314, 11]}}
+{"kind": "gen", "run_id": "official_54__rep__R__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [11657, 520, 3]}}
+{"kind": "gen", "run_id": "official_55__rep__C__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [4069, 210, 1]}}
+{"kind": "gen", "run_id": "official_52__rep__R__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [12343, 442, 3], "openai/gpt-oss-20b": [8863, 991, 2]}}
+{"kind": "gen", "run_id": "official_48__rep__R__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [16980, 862, 4], "openai/gpt-oss-20b": [14948, 2630, 3]}}
+{"kind": "gen", "run_id": "official_43__rep__T__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [57472, 3007, 9], "openai/gpt-oss-20b": [34894, 4154, 6]}}
+{"kind": "gen", "run_id": "official_55__rep__R__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [8324, 262, 2], "openai/gpt-oss-20b": [4018, 865, 1]}}
+{"kind": "gen", "run_id": "official_55__rep__C__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [4069, 255, 1]}}
+{"kind": "gen", "run_id": "official_55__rep__R__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [8305, 276, 2], "openai/gpt-oss-20b": [4019, 404, 1]}}
+{"kind": "gen", "run_id": "official_55__rep__H__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [4060, 229, 1]}}
+{"kind": "gen", "run_id": "official_43__rep__B2__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [46942, 1059, 8], "openai/gpt-oss-20b": [47660, 5191, 8]}}
+{"kind": "gen", "run_id": "official_52__rep__R__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [12528, 575, 3], "openai/gpt-oss-20b": [8886, 967, 2]}}
+{"kind": "gen", "run_id": "official_40__rep__T__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [74597, 2128, 12], "openai/gpt-oss-20b": [55216, 6199, 9]}}
+{"kind": "gen", "run_id": "official_55__rep__H__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [4060, 218, 1]}}
+{"kind": "gen", "run_id": "official_54__rep__T__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [7588, 441, 2], "openai/gpt-oss-20b": [4352, 486, 1]}}
+{"kind": "gen", "run_id": "official_58__rep__C__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [4670, 135, 1]}}
+{"kind": "gen", "run_id": "official_58__rep__T__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [4655, 144, 1]}}
+{"kind": "gen", "run_id": "official_58__rep__C__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [4670, 194, 1]}}
+{"kind": "gen", "run_id": "official_54__rep__C__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [7811, 348, 2], "openai/gpt-oss-20b": [4416, 845, 1]}}
+{"kind": "gen", "run_id": "official_58__rep__C__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [4670, 216, 1]}}
+{"kind": "gen", "run_id": "official_43__rep__T__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [62528, 3520, 9], "openai/gpt-oss-20b": [35770, 4154, 6]}}
+{"kind": "gen", "run_id": "official_54__rep__R__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [11810, 471, 3], "openai/gpt-oss-20b": [8901, 979, 2]}}
+{"kind": "gen", "run_id": "official_55__rep__T__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [8332, 541, 2]}}
+{"kind": "gen", "run_id": "official_54__rep__T__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [12828, 399, 3], "openai/gpt-oss-20b": [4413, 1143, 1]}}
+{"kind": "gen", "run_id": "official_58__rep__H__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [4661, 258, 1]}}
+{"kind": "gen", "run_id": "official_55__rep__C__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [8430, 385, 2], "openai/gpt-oss-20b": [4018, 381, 1]}}
+{"kind": "gen", "run_id": "official_59__rep__R__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [3174, 276, 1]}}
+{"kind": "gen", "run_id": "official_52__rep__B2__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [12373, 594, 3], "openai/gpt-oss-20b": [8854, 934, 2]}}
+{"kind": "gen", "run_id": "official_54__rep__R__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [15494, 400, 4], "openai/gpt-oss-20b": [13375, 1349, 3]}}
+{"kind": "gen", "run_id": "official_58__rep__H__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [4661, 249, 1]}}
+{"kind": "gen", "run_id": "official_59__rep__T__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [3174, 242, 1]}}
+{"kind": "gen", "run_id": "official_59__rep__C__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [3189, 278, 1]}}
+{"kind": "gen", "run_id": "official_59__rep__T__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [6500, 244, 2]}}
+{"kind": "gen", "run_id": "official_58__rep__R__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [4655, 407, 1]}}
+{"kind": "gen", "run_id": "official_58__rep__R__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [4655, 399, 1]}}
+{"kind": "gen", "run_id": "official_59__rep__H__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [3180, 135, 1]}}
+{"kind": "gen", "run_id": "official_58__rep__T__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [9507, 414, 2]}}
+{"kind": "gen", "run_id": "official_54__rep__B2__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [15807, 490, 4], "openai/gpt-oss-20b": [13383, 1155, 3]}}
+{"kind": "gen", "run_id": "official_59__rep__C__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [3189, 322, 1]}}
+{"kind": "gen", "run_id": "official_55__rep__B2__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [8336, 438, 2], "openai/gpt-oss-20b": [3986, 393, 1]}}
+{"kind": "gen", "run_id": "official_59__rep__H__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [3180, 265, 1]}}
+{"kind": "gen", "run_id": "official_59__rep__C__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [3189, 341, 1]}}
+{"kind": "gen", "run_id": "official_55__rep__R__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [12996, 714, 3], "openai/gpt-oss-20b": [3991, 729, 1]}}
+{"kind": "gen", "run_id": "official_59__rep__R__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [6576, 379, 2]}}
+{"kind": "gen", "run_id": "official_60__rep__C__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [4583, 214, 1]}}
+{"kind": "gen", "run_id": "official_60__rep__H__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [4574, 243, 1]}}
+{"kind": "gen", "run_id": "official_60__rep__H__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [4574, 251, 1]}}
+{"kind": "gen", "run_id": "official_55__rep__T__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [22309, 1003, 5]}}
+{"kind": "gen", "run_id": "official_61__rep__C__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [2914, 255, 1]}}
+{"kind": "gen", "run_id": "official_58__rep__R__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [9953, 601, 2], "openai/gpt-oss-20b": [5195, 983, 1]}}
+{"kind": "gen", "run_id": "official_61__rep__R__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [5956, 267, 2], "openai/gpt-oss-20b": [3895, 347, 1]}}
+{"kind": "gen", "run_id": "official_61__rep__T__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [5941, 312, 2]}}
+{"kind": "gen", "run_id": "official_61__rep__R__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [5945, 212, 2], "openai/gpt-oss-20b": [3893, 395, 1]}}
+{"kind": "gen", "run_id": "official_61__rep__H__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [2905, 189, 1]}}
+{"kind": "gen", "run_id": "official_61__rep__C__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [2914, 298, 1]}}
+{"kind": "gen", "run_id": "official_60__rep__T__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [9556, 610, 2], "openai/gpt-oss-20b": [4737, 616, 1]}}
+{"kind": "gen", "run_id": "official_60__rep__R__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [9475, 629, 2], "openai/gpt-oss-20b": [4741, 569, 1]}}
+{"kind": "gen", "run_id": "official_61__rep__H__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [2905, 232, 1]}}
+{"kind": "gen", "run_id": "official_55__rep__T__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [22261, 847, 5], "openai/gpt-oss-20b": [12440, 1493, 3]}}
+{"kind": "gen", "run_id": "official_61__rep__R__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [5957, 392, 2], "openai/gpt-oss-20b": [3893, 592, 1]}}
+{"kind": "gen", "run_id": "official_58__rep__B2__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [10222, 730, 2], "openai/gpt-oss-20b": [5195, 1041, 1]}}
+{"kind": "gen", "run_id": "official_59__rep__B2__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [10093, 573, 3], "openai/gpt-oss-20b": [8448, 734, 2]}}
+{"kind": "gen", "run_id": "official_61__rep__B2__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [5979, 256, 2], "openai/gpt-oss-20b": [3892, 397, 1]}}
+{"kind": "gen", "run_id": "official_64__rep__H__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [3495, 107, 1]}}
+{"kind": "gen", "run_id": "official_60__rep__C__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [9641, 681, 2], "openai/gpt-oss-20b": [4735, 831, 1]}}
+{"kind": "gen", "run_id": "official_60__rep__R__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [14544, 728, 3], "openai/gpt-oss-20b": [9287, 909, 2]}}
+{"kind": "gen", "run_id": "official_64__rep__C__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [3504, 285, 1]}}
+{"kind": "gen", "run_id": "official_59__rep__R__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [14698, 787, 4], "openai/gpt-oss-20b": [13421, 1992, 3]}}
+{"kind": "gen", "run_id": "official_64__rep__C__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [3504, 349, 1]}}
+{"kind": "gen", "run_id": "official_60__rep__B2__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [14615, 801, 3], "openai/gpt-oss-20b": [9495, 1030, 2]}}
+{"kind": "gen", "run_id": "official_64__rep__C__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [3504, 479, 1]}}
+{"kind": "gen", "run_id": "official_65__rep__R__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [3120, 345, 1]}}
+{"kind": "gen", "run_id": "official_60__rep__R__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [19757, 859, 4], "openai/gpt-oss-20b": [14074, 1230, 3]}}
+{"kind": "gen", "run_id": "official_65__rep__T__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [3120, 310, 1]}}
+{"kind": "gen", "run_id": "official_60__rep__T__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [19776, 1044, 4], "openai/gpt-oss-20b": [9431, 1022, 2]}}
+{"kind": "gen", "run_id": "official_58__rep__T__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [29536, 1331, 5], "openai/gpt-oss-20b": [12446, 1112, 2]}}
+{"kind": "gen", "run_id": "official_61__rep__T__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [13116, 1040, 4]}}
+{"kind": "gen", "run_id": "official_64__rep__H__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [3495, 476, 1]}}
+{"kind": "gen", "run_id": "official_65__rep__R__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [3120, 463, 1]}}
+{"kind": "gen", "run_id": "official_65__rep__T__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [3120, 392, 1]}}
+{"kind": "gen", "run_id": "official_65__rep__H__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [3126, 126, 1]}}
+{"kind": "gen", "run_id": "official_60__rep__T__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [20068, 1124, 4], "openai/gpt-oss-20b": [9429, 1085, 2]}}
+{"kind": "gen", "run_id": "official_60__rep__C__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [15184, 1083, 3], "openai/gpt-oss-20b": [4733, 777, 1]}}
+{"kind": "gen", "run_id": "official_65__rep__C__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [3135, 288, 1]}}
+{"kind": "gen", "run_id": "official_65__rep__C__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [3135, 320, 1]}}
+{"kind": "gen", "run_id": "official_59__rep__T__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [14373, 1100, 4], "openai/gpt-oss-20b": [13347, 1759, 3]}}
+{"kind": "gen", "run_id": "official_64__rep__T__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [11517, 937, 3]}}
+{"kind": "gen", "run_id": "official_61__rep__C__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [2914, 1308, 1]}}
+{"kind": "gen", "run_id": "official_65__rep__C__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [3135, 341, 1]}}
+{"kind": "gen", "run_id": "official_61__rep__T__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [16318, 1009, 5], "openai/gpt-oss-20b": [7805, 924, 2]}}
+{"kind": "gen", "run_id": "official_65__rep__H__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [3126, 376, 1]}}
+{"kind": "gen", "run_id": "official_66__rep__H__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [2833, 185, 1]}}
+{"kind": "gen", "run_id": "official_66__rep__C__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [2842, 240, 1]}}
+{"kind": "gen", "run_id": "official_66__rep__R__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [2827, 340, 1]}}
+{"kind": "gen", "run_id": "official_66__rep__C__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [2842, 225, 1]}}
+{"kind": "gen", "run_id": "official_40__rep__R__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [88036, 4702, 12], "openai/gpt-oss-20b": [65504, 7864, 10]}}
+{"kind": "gen", "run_id": "official_64__rep__R__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [11988, 861, 3], "openai/gpt-oss-20b": [8667, 1315, 2]}}
+{"kind": "gen", "run_id": "official_66__rep__C__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [2842, 291, 1]}}
+{"kind": "gen", "run_id": "official_65__rep__T__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [10058, 635, 3], "openai/gpt-oss-20b": [3903, 418, 1]}}
+{"kind": "gen", "run_id": "official_66__rep__T__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [5928, 455, 2]}}
+{"kind": "gen", "run_id": "official_67__rep__H__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [3155, 92, 1]}}
+{"kind": "gen", "run_id": "official_66__rep__H__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [2833, 408, 1]}}
+{"kind": "gen", "run_id": "official_67__rep__C__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [3164, 278, 1]}}
+{"kind": "gen", "run_id": "official_64__rep__T__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [8104, 1448, 2]}}
+{"kind": "gen", "run_id": "official_67__rep__H__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [3155, 330, 1]}}
+{"kind": "gen", "run_id": "official_64__rep__B2__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [11829, 847, 3], "openai/gpt-oss-20b": [8649, 1294, 2]}}
+{"kind": "gen", "run_id": "official_67__rep__C__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [3164, 494, 1]}}
+{"kind": "gen", "run_id": "official_68__rep__H__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [7243, 125, 1]}}
+{"kind": "gen", "run_id": "official_64__rep__R__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [17076, 1208, 4], "openai/gpt-oss-20b": [13182, 2147, 3]}}
+{"kind": "gen", "run_id": "official_68__rep__C__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [7252, 442, 1]}}
+{"kind": "gen", "run_id": "official_66__rep__T__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [15728, 963, 5]}}
+{"kind": "gen", "run_id": "official_68__rep__T__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [14614, 674, 2]}}
+{"kind": "gen", "run_id": "official_65__rep__R__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [8285, 2287, 2]}}
+{"kind": "gen", "run_id": "official_67__rep__T__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [10513, 1043, 3]}}
+{"kind": "gen", "run_id": "official_68__rep__T__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [14838, 862, 2]}}
+{"kind": "gen", "run_id": "official_69__rep__H__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [3582, 232, 1]}}
+{"kind": "gen", "run_id": "official_64__rep__T__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [8841, 2132, 2]}}
+{"kind": "gen", "run_id": "official_68__rep__T__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [14691, 767, 2]}}
+{"kind": "gen", "run_id": "official_66__rep__T__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [9875, 1256, 3]}}
+{"kind": "gen", "run_id": "official_68__rep__H__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [7243, 484, 1]}}
+{"kind": "gen", "run_id": "official_66__rep__R__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [13413, 925, 4], "openai/gpt-oss-20b": [12636, 1490, 3]}}
+{"kind": "gen", "run_id": "official_67__rep__R__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [10880, 821, 3], "openai/gpt-oss-20b": [8572, 1355, 2]}}
+{"kind": "gen", "run_id": "official_67__rep__B2__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [6889, 921, 2], "openai/gpt-oss-20b": [4243, 746, 1]}}
+{"kind": "gen", "run_id": "official_69__rep__H__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [3582, 340, 1]}}
+{"kind": "gen", "run_id": "official_70__rep__R__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [2725, 351, 1]}}
+{"kind": "gen", "run_id": "official_68__rep__R__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [15152, 608, 2], "openai/gpt-oss-20b": [17553, 1674, 2]}}
+{"kind": "gen", "run_id": "official_68__rep__C__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [14874, 753, 2], "openai/gpt-oss-20b": [8118, 654, 1]}}
+{"kind": "gen", "run_id": "official_70__rep__C__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [2740, 255, 1]}}
+{"kind": "gen", "run_id": "official_70__rep__T__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [2725, 284, 1]}}
+{"kind": "gen", "run_id": "official_67__rep__R__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [11143, 1095, 3], "openai/gpt-oss-20b": [8544, 1026, 2]}}
+{"kind": "gen", "run_id": "official_70__rep__C__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [2740, 373, 1]}}
+{"kind": "gen", "run_id": "official_64__rep__R__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [19057, 1770, 4], "openai/gpt-oss-20b": [13205, 2009, 3]}}
+{"kind": "gen", "run_id": "official_70__rep__H__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [2731, 229, 1]}}
+{"kind": "gen", "run_id": "official_68__rep__C__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [15695, 1026, 2], "openai/gpt-oss-20b": [8095, 1208, 1]}}
+{"kind": "gen", "run_id": "official_70__rep__R__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [8706, 599, 3]}}
+{"kind": "gen", "run_id": "official_70__rep__H__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [2731, 316, 1]}}
+{"kind": "gen", "run_id": "official_71__rep__R__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [3362, 327, 1]}}
+{"kind": "gen", "run_id": "official_70__rep__C__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [2740, 358, 1]}}
+{"kind": "gen", "run_id": "official_71__rep__C__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [3377, 154, 1]}}
+{"kind": "gen", "run_id": "official_70__rep__R__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [8799, 681, 3]}}
+{"kind": "gen", "run_id": "official_71__rep__C__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [3377, 229, 1]}}
+{"kind": "gen", "run_id": "official_71__rep__R__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [6930, 516, 2]}}
+{"kind": "gen", "run_id": "official_71__rep__C__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [3377, 297, 1]}}
+{"kind": "gen", "run_id": "official_71__rep__H__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [3368, 211, 1]}}
+{"kind": "gen", "run_id": "official_71__rep__H__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [3368, 318, 1]}}
+{"kind": "gen", "run_id": "official_66__rep__R__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [14973, 1615, 4], "openai/gpt-oss-20b": [12582, 1726, 3]}}
+{"kind": "gen", "run_id": "official_67__rep__T__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [20134, 2230, 5]}}
+{"kind": "gen", "run_id": "official_67__rep__C__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [11403, 1408, 3], "openai/gpt-oss-20b": [8550, 1447, 2]}}
+{"kind": "gen", "run_id": "official_70__rep__T__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [6033, 522, 2], "openai/gpt-oss-20b": [3821, 781, 1]}}
+{"kind": "gen", "run_id": "official_71__rep__R__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [7137, 348, 2], "openai/gpt-oss-20b": [4055, 662, 1]}}
+{"kind": "gen", "run_id": "official_70__rep__T__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [6337, 538, 2], "openai/gpt-oss-20b": [3815, 1094, 1]}}
+{"kind": "gen", "run_id": "official_72__rep__C__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [1895, 228, 1]}}
+{"kind": "gen", "run_id": "official_72__rep__C__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [1895, 292, 1]}}
+{"kind": "gen", "run_id": "official_70__rep__B2__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [5979, 560, 2], "openai/gpt-oss-20b": [3819, 653, 1]}}
+{"kind": "gen", "run_id": "official_72__rep__H__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [1886, 259, 1]}}
+{"kind": "gen", "run_id": "official_72__rep__H__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [1886, 315, 1]}}
+{"kind": "gen", "run_id": "official_72__rep__T__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [3944, 515, 2]}}
+{"kind": "gen", "run_id": "official_72__rep__C__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [3993, 365, 2]}}
+{"kind": "gen", "run_id": "official_73__rep__R__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [1552, 224, 1]}}
+{"kind": "gen", "run_id": "official_71__rep__T__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [7115, 392, 2], "openai/gpt-oss-20b": [4370, 785, 1]}}
+{"kind": "gen", "run_id": "official_72__rep__T__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [3959, 555, 2]}}
+{"kind": "gen", "run_id": "official_73__rep__R__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [1552, 229, 1]}}
+{"kind": "gen", "run_id": "official_67__rep__R__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [15847, 1746, 4], "openai/gpt-oss-20b": [8604, 1227, 2]}}
+{"kind": "gen", "run_id": "official_73__rep__T__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [1552, 276, 1]}}
+{"kind": "gen", "run_id": "official_73__rep__R__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [1552, 277, 1]}}
+{"kind": "gen", "run_id": "official_73__rep__C__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [1567, 221, 1]}}
+{"kind": "gen", "run_id": "official_68__rep__R__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [35003, 1536, 4], "openai/gpt-oss-20b": [27184, 3458, 3]}}
+{"kind": "gen", "run_id": "official_71__rep__T__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [7100, 686, 2], "openai/gpt-oss-20b": [4373, 701, 1]}}
+{"kind": "gen", "run_id": "official_73__rep__H__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [1558, 147, 1]}}
+{"kind": "gen", "run_id": "official_73__rep__C__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [1567, 268, 1]}}
+{"kind": "gen", "run_id": "official_73__rep__H__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [1558, 235, 1]}}
+{"kind": "gen", "run_id": "official_67__rep__T__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [11632, 3013, 3]}}
+{"kind": "gen", "run_id": "official_71__rep__T__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [11253, 667, 3], "openai/gpt-oss-20b": [9061, 1463, 2]}}
+{"kind": "gen", "run_id": "official_72__rep__R__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [6436, 504, 3], "openai/gpt-oss-20b": [7395, 763, 2]}}
+{"kind": "gen", "run_id": "official_68__rep__R__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [32129, 1499, 4], "openai/gpt-oss-20b": [53970, 3168, 6]}}
+{"kind": "gen", "run_id": "official_73__rep__T__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [3301, 342, 2]}}
+{"kind": "gen", "run_id": "official_66__rep__B2__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [15358, 2076, 4], "openai/gpt-oss-20b": [12777, 1760, 3]}}
+{"kind": "gen", "run_id": "official_73__rep__C__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [3316, 390, 2]}}
+{"kind": "gen", "run_id": "official_72__rep__T__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [6259, 778, 3]}}
+{"kind": "gen", "run_id": "official_73__rep__T__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [3254, 519, 2]}}
+{"kind": "gen", "run_id": "official_74__rep__T__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [2121, 345, 1]}}
+{"kind": "gen", "run_id": "official_74__rep__H__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [2127, 190, 1]}}
+{"kind": "gen", "run_id": "official_74__rep__C__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [2136, 292, 1]}}
+{"kind": "gen", "run_id": "official_74__rep__C__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [2136, 365, 1]}}
+{"kind": "gen", "run_id": "official_75__rep__T__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [1756, 148, 1]}}
+{"kind": "gen", "run_id": "official_75__rep__H__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [1762, 88, 1]}}
+{"kind": "gen", "run_id": "official_75__rep__C__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [1771, 206, 1]}}
+{"kind": "gen", "run_id": "official_75__rep__C__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [1771, 211, 1]}}
+{"kind": "gen", "run_id": "official_75__rep__H__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [1762, 211, 1]}}
+{"kind": "gen", "run_id": "official_74__rep__H__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [2127, 453, 1]}}
+{"kind": "gen", "run_id": "official_74__rep__T__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [4472, 637, 2]}}
+{"kind": "gen", "run_id": "official_74__rep__C__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [2136, 635, 1]}}
+{"kind": "gen", "run_id": "official_75__rep__T__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [3707, 345, 2]}}
+{"kind": "gen", "run_id": "official_75__rep__C__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [1771, 385, 1]}}
+{"kind": "gen", "run_id": "official_72__rep__B2__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [7240, 761, 3], "openai/gpt-oss-20b": [7647, 1056, 2]}}
+{"kind": "gen", "run_id": "official_75__rep__T__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [3643, 509, 2]}}
+{"kind": "gen", "run_id": "official_75__rep__B2__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [1756, 318, 1]}}
+{"kind": "gen", "run_id": "official_74__rep__B2__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [4543, 458, 2], "openai/gpt-oss-20b": [3795, 727, 1]}}
+{"kind": "gen", "run_id": "official_76__rep__C__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [3087, 181, 1]}}
+{"kind": "gen", "run_id": "official_76__rep__T__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [3072, 281, 1]}}
+{"kind": "gen", "run_id": "official_76__rep__C__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [3087, 190, 1]}}
+{"kind": "gen", "run_id": "official_74__rep__T__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [7134, 909, 3]}}
+{"kind": "gen", "run_id": "official_72__rep__R__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [12737, 888, 5], "openai/gpt-oss-20b": [11704, 2085, 3]}}
+{"kind": "gen", "run_id": "official_74__rep__R__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [5599, 585, 2], "openai/gpt-oss-20b": [3785, 1537, 1]}}
+{"kind": "gen", "run_id": "official_76__rep__C__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [3087, 335, 1]}}
+{"kind": "gen", "run_id": "official_76__rep__H__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [3078, 157, 1]}}
+{"kind": "gen", "run_id": "official_74__rep__R__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [9466, 680, 4], "openai/gpt-oss-20b": [11537, 1147, 3]}}
+{"kind": "gen", "run_id": "official_69__rep__B2__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [23875, 1613, 5], "openai/gpt-oss-20b": [21716, 3458, 4]}}
+{"kind": "gen", "run_id": "official_76__rep__R__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [13724, 646, 4]}}
+{"kind": "gen", "run_id": "official_72__rep__R__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [15576, 1176, 6], "openai/gpt-oss-20b": [15650, 2003, 4]}}
+{"kind": "gen", "run_id": "official_73__rep__B2__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [5433, 981, 3], "openai/gpt-oss-20b": [6972, 998, 2]}}
+{"kind": "gen", "run_id": "official_76__rep__T__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [6332, 623, 2]}}
+{"kind": "gen", "run_id": "official_76__rep__T__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [6318, 642, 2]}}
+{"kind": "gen", "run_id": "official_77__rep__H__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [3257, 99, 1]}}
+{"kind": "gen", "run_id": "official_77__rep__C__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [3266, 410, 1]}}
+{"kind": "gen", "run_id": "official_76__rep__H__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [6452, 570, 2]}}
+{"kind": "gen", "run_id": "official_75__rep__R__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [8338, 705, 4], "openai/gpt-oss-20b": [10922, 1327, 3]}}
+{"kind": "gen", "run_id": "official_75__rep__R__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [8234, 694, 4], "openai/gpt-oss-20b": [10943, 1303, 3]}}
+{"kind": "gen", "run_id": "official_75__rep__R__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [8151, 584, 4], "openai/gpt-oss-20b": [10812, 1268, 3]}}
+{"kind": "gen", "run_id": "official_76__rep__B2__r0", "attempt": 0, "error": true, "usage": {"Qwen/Qwen3.5-9B": [10204, 652, 3]}}
+{"kind": "gen", "run_id": "official_65__rep__B2__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [46429, 2459, 10], "openai/gpt-oss-20b": [42716, 5421, 9]}}
+{"kind": "gen", "run_id": "official_78__rep__C__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [2896, 153, 1]}}
+{"kind": "gen", "run_id": "official_74__rep__R__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [7951, 973, 3], "openai/gpt-oss-20b": [7861, 1537, 2]}}
+{"kind": "gen", "run_id": "official_71__rep__B2__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [25731, 1027, 6], "openai/gpt-oss-20b": [23349, 2688, 5]}}
+{"kind": "gen", "run_id": "official_78__rep__R__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [2881, 351, 1]}}
+{"kind": "gen", "run_id": "official_78__rep__H__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [2887, 185, 1]}}
+{"kind": "gen", "run_id": "official_78__rep__H__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [2887, 195, 1]}}
+{"kind": "gen", "run_id": "official_78__rep__C__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [2896, 234, 1]}}
+{"kind": "gen", "run_id": "official_68__rep__B2__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [75042, 1801, 8], "openai/gpt-oss-20b": [76066, 4685, 8]}}
+{"kind": "gen", "run_id": "official_78__rep__T__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [5943, 364, 2]}}
+{"kind": "gen", "run_id": "official_78__rep__C__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [5918, 359, 2]}}
+{"kind": "gen", "run_id": "official_78__rep__T__r0", "attempt": 0, "error": true, "usage": {"Qwen/Qwen3.5-9B": [9218, 425, 3]}}
+{"kind": "gen", "run_id": "official_77__rep__T__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [6661, 722, 2]}}
+{"kind": "gen", "run_id": "official_76__rep__R__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [13686, 602, 4], "openai/gpt-oss-20b": [12118, 1329, 3]}}
+{"kind": "gen", "run_id": "official_76__rep__R__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [13562, 584, 4], "openai/gpt-oss-20b": [11527, 1348, 3]}}
+{"kind": "gen", "run_id": "official_77__rep__H__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [3257, 740, 1]}}
+{"kind": "gen", "run_id": "official_77__rep__T__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [10204, 917, 3]}}
+{"kind": "gen", "run_id": "official_78__rep__T__r1", "attempt": 0, "error": true, "usage": {"Qwen/Qwen3.5-9B": [9347, 526, 3]}}
+{"kind": "gen", "run_id": "official_79__rep__H__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [3812, 150, 1]}}
+{"kind": "gen", "run_id": "official_79__rep__C__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [3821, 216, 1]}}
+{"kind": "gen", "run_id": "official_79__rep__C__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [3821, 249, 1]}}
+{"kind": "gen", "run_id": "official_77__rep__T__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [13910, 911, 4]}}
+{"kind": "gen", "run_id": "official_79__rep__H__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [3812, 201, 1]}}
+{"kind": "gen", "run_id": "official_79__rep__T__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [7905, 334, 2]}}
+{"kind": "gen", "run_id": "official_80__rep__H__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [3567, 230, 1]}}
+{"kind": "gen", "run_id": "official_79__rep__R__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [11855, 438, 3], "openai/gpt-oss-20b": [4093, 301, 1]}}
+{"kind": "gen", "run_id": "official_81__rep__C__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [4126, 90, 1]}}
+{"kind": "gen", "run_id": "official_78__rep__R__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [9549, 295, 3], "openai/gpt-oss-20b": [8451, 1247, 2]}}
+{"kind": "gen", "run_id": "official_81__rep__R__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [4111, 237, 1]}}
+{"kind": "gen", "run_id": "official_78__rep__R__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [9599, 421, 3], "openai/gpt-oss-20b": [8201, 1088, 2]}}
+{"kind": "gen", "run_id": "official_79__rep__T__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [12062, 481, 3]}}
+{"kind": "gen", "run_id": "official_81__rep__T__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [4111, 158, 1]}}
+{"kind": "gen", "run_id": "official_80__rep__H__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [3567, 348, 1]}}
+{"kind": "gen", "run_id": "official_81__rep__C__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [4126, 146, 1]}}
+{"kind": "gen", "run_id": "official_81__rep__T__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [4111, 229, 1]}}
+{"kind": "gen", "run_id": "official_80__rep__B2__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [3561, 362, 1]}}
+{"kind": "gen", "run_id": "official_82__rep__H__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [2206, 90, 1]}}
+{"kind": "gen", "run_id": "official_81__rep__C__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [4126, 255, 1]}}
+{"kind": "gen", "run_id": "official_81__rep__H__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [4117, 239, 1]}}
+{"kind": "gen", "run_id": "official_83__rep__R__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [2096, 229, 1]}}
+{"kind": "gen", "run_id": "official_81__rep__H__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [4117, 357, 1]}}
+{"kind": "gen", "run_id": "official_81__rep__T__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [8382, 528, 2]}}
+{"kind": "gen", "run_id": "official_83__rep__C__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [2111, 116, 1]}}
+{"kind": "gen", "run_id": "official_81__rep__B2__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [4111, 415, 1]}}
+{"kind": "gen", "run_id": "official_83__rep__C__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [2111, 196, 1]}}
+{"kind": "gen", "run_id": "official_82__rep__H__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [2206, 386, 1]}}
+{"kind": "gen", "run_id": "official_83__rep__T__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [2096, 235, 1]}}
+{"kind": "gen", "run_id": "official_83__rep__H__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [2102, 126, 1]}}
+{"kind": "gen", "run_id": "official_83__rep__H__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [2102, 195, 1]}}
+{"kind": "gen", "run_id": "official_83__rep__C__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [4424, 333, 2]}}
+{"kind": "gen", "run_id": "official_83__rep__B2__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [2096, 169, 1]}}
+{"kind": "gen", "run_id": "official_84__rep__C__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [3356, 198, 1]}}
+{"kind": "gen", "run_id": "official_84__rep__C__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [3356, 188, 1]}}
+{"kind": "gen", "run_id": "official_84__rep__T__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [3341, 397, 1]}}
+{"kind": "gen", "run_id": "official_84__rep__C__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [3356, 273, 1]}}
+{"kind": "gen", "run_id": "official_84__rep__T__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [3341, 420, 1]}}
+{"kind": "gen", "run_id": "official_84__rep__H__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [3347, 189, 1]}}
+{"kind": "gen", "run_id": "official_84__rep__H__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [3347, 187, 1]}}
+{"kind": "gen", "run_id": "official_84__rep__T__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [3341, 586, 1]}}
+{"kind": "gen", "run_id": "official_81__rep__R__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [12994, 636, 3], "openai/gpt-oss-20b": [4161, 320, 1]}}
+{"kind": "gen", "run_id": "official_84__rep__B2__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [3341, 282, 1]}}
+{"kind": "gen", "run_id": "official_85__rep__T__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [3529, 198, 1]}}
+{"kind": "gen", "run_id": "official_85__rep__T__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [3529, 205, 1]}}
+{"kind": "gen", "run_id": "official_85__rep__C__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [3544, 198, 1]}}
+{"kind": "gen", "run_id": "official_79__rep__R__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [22629, 763, 5], "openai/gpt-oss-20b": [27880, 3402, 6]}}
+{"kind": "gen", "run_id": "official_85__rep__C__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [3544, 117, 1]}}
+{"kind": "gen", "run_id": "official_85__rep__C__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [3544, 158, 1]}}
+{"kind": "gen", "run_id": "official_79__rep__T__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [16283, 644, 4], "openai/gpt-oss-20b": [3933, 558, 1]}}
+{"kind": "gen", "run_id": "official_77__rep__R__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [26864, 1332, 7], "openai/gpt-oss-20b": [30050, 2889, 6]}}
+{"kind": "gen", "run_id": "official_79__rep__C__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [26713, 1588, 6], "openai/gpt-oss-20b": [8444, 978, 2]}}
+{"kind": "gen", "run_id": "official_85__rep__R__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [3529, 159, 1]}}
+{"kind": "gen", "run_id": "official_85__rep__B2__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [3529, 112, 1]}}
+{"kind": "gen", "run_id": "official_81__rep__R__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [13078, 502, 3]}}
+{"kind": "gen", "run_id": "official_85__rep__H__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [3535, 146, 1]}}
+{"kind": "gen", "run_id": "official_85__rep__H__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [3535, 107, 1]}}
+{"kind": "gen", "run_id": "official_83__rep__R__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [2096, 207, 1]}}
+{"kind": "gen", "run_id": "official_85__rep__R__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [7348, 241, 2]}}
+{"kind": "gen", "run_id": "official_85__rep__T__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [3529, 205, 1]}}
+{"kind": "gen", "run_id": "official_79__rep__B2__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [27066, 877, 6], "openai/gpt-oss-20b": [21633, 2943, 5]}}
+{"kind": "gen", "run_id": "official_85__rep__R__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [7368, 262, 2]}}
+{"kind": "gen", "run_id": "official_84__rep__R__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [3341, 214, 1]}}
+{"kind": "gen", "run_id": "official_83__rep__T__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [2096, 317, 1]}}
+{"kind": "gen", "run_id": "official_83__rep__T__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [2096, 286, 1]}}
+{"kind": "gen", "run_id": "official_83__rep__R__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [2096, 376, 1]}}
+{"kind": "gen", "run_id": "official_84__rep__R__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [3341, 243, 1]}}
+{"kind": "gen", "run_id": "official_84__rep__R__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [3341, 275, 1]}}
+{"kind": "gen", "run_id": "official_87__rep__R__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [3280, 156, 1]}}
+{"kind": "gen", "run_id": "official_87__rep__T__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [3280, 179, 1]}}
+{"kind": "gen", "run_id": "official_87__rep__R__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [3280, 256, 1]}}
+{"kind": "gen", "run_id": "official_86__rep__R__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [4679, 332, 2], "openai/gpt-oss-20b": [3757, 462, 1]}}
+{"kind": "gen", "run_id": "official_87__rep__T__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [3280, 221, 1]}}
+{"kind": "gen", "run_id": "official_86__rep__H__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [2250, 329, 1]}}
+{"kind": "gen", "run_id": "official_87__rep__R__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [3280, 275, 1]}}
+{"kind": "gen", "run_id": "official_82__rep__B2__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [13631, 1032, 5], "openai/gpt-oss-20b": [15941, 2164, 4]}}
+{"kind": "gen", "run_id": "official_87__rep__C__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [3295, 214, 1]}}
+{"kind": "gen", "run_id": "official_86__rep__H__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [2250, 405, 1]}}
+{"kind": "gen", "run_id": "official_86__rep__T__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [4670, 308, 2], "openai/gpt-oss-20b": [3757, 435, 1]}}
+{"kind": "gen", "run_id": "official_86__rep__T__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [2244, 384, 1]}}
+{"kind": "gen", "run_id": "official_87__rep__T__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [6851, 203, 2]}}
+{"kind": "gen", "run_id": "official_86__rep__R__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [4724, 407, 2], "openai/gpt-oss-20b": [3757, 557, 1]}}
+{"kind": "gen", "run_id": "official_87__rep__C__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [6827, 231, 2]}}
+{"kind": "gen", "run_id": "official_87__rep__H__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [3286, 92, 1]}}
+{"kind": "gen", "run_id": "official_86__rep__R__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [4727, 406, 2], "openai/gpt-oss-20b": [3757, 505, 1]}}
+{"kind": "gen", "run_id": "official_86__rep__C__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [4693, 355, 2], "openai/gpt-oss-20b": [3757, 406, 1]}}
+{"kind": "gen", "run_id": "official_88__rep__C__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [3987, 83, 1]}}
+{"kind": "gen", "run_id": "official_88__rep__H__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [3978, 52, 1]}}
+{"kind": "gen", "run_id": "official_88__rep__H__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [3978, 64, 1]}}
+{"kind": "gen", "run_id": "official_86__rep__T__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [4747, 445, 2], "openai/gpt-oss-20b": [3757, 380, 1]}}
+{"kind": "gen", "run_id": "official_88__rep__C__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [3987, 156, 1]}}
+{"kind": "gen", "run_id": "official_87__rep__C__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [3295, 382, 1]}}
+{"kind": "gen", "run_id": "official_88__rep__C__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [3987, 180, 1]}}
+{"kind": "gen", "run_id": "official_87__rep__H__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [3286, 270, 1]}}
+{"kind": "gen", "run_id": "official_86__rep__B2__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [4642, 401, 2], "openai/gpt-oss-20b": [3757, 455, 1]}}
+{"kind": "gen", "run_id": "official_89__rep__C__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [3934, 54, 1]}}
+{"kind": "gen", "run_id": "official_89__rep__H__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [3925, 37, 1]}}
+{"kind": "gen", "run_id": "official_89__rep__C__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [3934, 135, 1]}}
+{"kind": "gen", "run_id": "official_89__rep__C__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [3934, 123, 1]}}
+{"kind": "gen", "run_id": "official_77__rep__R__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [43553, 1575, 10], "openai/gpt-oss-20b": [54473, 5373, 10]}}
+{"kind": "gen", "run_id": "official_89__rep__H__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [3925, 112, 1]}}
+{"kind": "gen", "run_id": "official_77__rep__R__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [49205, 1369, 10], "openai/gpt-oss-20b": [73840, 6878, 12]}}
+{"kind": "gen", "run_id": "official_86__rep__C__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [4737, 720, 2], "openai/gpt-oss-20b": [3757, 469, 1]}}
+{"kind": "gen", "run_id": "official_88__rep__R__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [8191, 367, 2], "openai/gpt-oss-20b": [4252, 484, 1]}}
+{"kind": "gen", "run_id": "official_87__rep__B2__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [6751, 395, 2], "openai/gpt-oss-20b": [3890, 386, 1]}}
+{"kind": "gen", "run_id": "official_78__rep__B2__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [21677, 1607, 5], "openai/gpt-oss-20b": [18568, 3194, 4]}}
+{"kind": "gen", "run_id": "official_88__rep__R__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [8314, 488, 2], "openai/gpt-oss-20b": [4252, 408, 1]}}
+{"kind": "gen", "run_id": "official_89__rep__T__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [8157, 232, 2], "openai/gpt-oss-20b": [4220, 609, 1]}}
+{"kind": "gen", "run_id": "official_90__rep__C__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [4022, 193, 1]}}
+{"kind": "gen", "run_id": "official_90__rep__H__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [4013, 115, 1]}}
+{"kind": "gen", "run_id": "official_89__rep__T__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [8152, 264, 2], "openai/gpt-oss-20b": [4220, 627, 1]}}
+{"kind": "gen", "run_id": "official_89__rep__R__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [8173, 266, 2], "openai/gpt-oss-20b": [4220, 828, 1]}}
+{"kind": "gen", "run_id": "official_89__rep__R__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [8265, 401, 2], "openai/gpt-oss-20b": [4220, 599, 1]}}
+{"kind": "gen", "run_id": "official_90__rep__C__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [4022, 213, 1]}}
+{"kind": "gen", "run_id": "official_86__rep__C__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [7616, 640, 3], "openai/gpt-oss-20b": [7637, 1350, 2]}}
+{"kind": "gen", "run_id": "official_90__rep__H__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [4013, 103, 1]}}
+{"kind": "gen", "run_id": "official_77__rep__C__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [43907, 1727, 10], "openai/gpt-oss-20b": [52872, 5333, 10]}}
+{"kind": "gen", "run_id": "official_79__rep__R__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [31980, 1978, 7], "openai/gpt-oss-20b": [44378, 4405, 9]}}
+{"kind": "gen", "run_id": "official_90__rep__C__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [8262, 293, 2]}}
+{"kind": "gen", "run_id": "official_88__rep__T__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [12900, 603, 3], "openai/gpt-oss-20b": [4154, 677, 1]}}
+{"kind": "gen", "run_id": "official_91__rep__C__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [4773, 284, 1]}}
+{"kind": "gen", "run_id": "official_88__rep__B2__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [12945, 466, 3], "openai/gpt-oss-20b": [8710, 1240, 2]}}
+{"kind": "gen", "run_id": "official_88__rep__T__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [13226, 818, 3], "openai/gpt-oss-20b": [4154, 718, 1]}}
+{"kind": "gen", "run_id": "official_90__rep__R__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [12930, 540, 3], "openai/gpt-oss-20b": [4223, 572, 1]}}
+{"kind": "gen", "run_id": "official_91__rep__C__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [4773, 408, 1]}}
+{"kind": "gen", "run_id": "official_91__rep__H__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [4764, 277, 1]}}
+{"kind": "gen", "run_id": "official_89__rep__R__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [13010, 970, 3], "openai/gpt-oss-20b": [4220, 610, 1]}}
+{"kind": "gen", "run_id": "official_91__rep__C__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [4773, 327, 1]}}
+{"kind": "gen", "run_id": "official_90__rep__T__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [13189, 602, 3], "openai/gpt-oss-20b": [4324, 754, 1]}}
+{"kind": "gen", "run_id": "official_77__rep__B2__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [44729, 1572, 10], "openai/gpt-oss-20b": [55960, 6103, 10]}}
+{"kind": "gen", "run_id": "official_77__rep__C__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [39131, 1507, 9], "openai/gpt-oss-20b": [37427, 4376, 7]}}
+{"kind": "gen", "run_id": "official_94__rep__R__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [4586, 305, 1]}}
+{"kind": "gen", "run_id": "official_94__rep__C__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [4601, 267, 1]}}
+{"kind": "gen", "run_id": "official_94__rep__R__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [4586, 494, 1]}}
+{"kind": "gen", "run_id": "official_94__rep__T__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [4586, 348, 1]}}
+{"kind": "gen", "run_id": "official_94__rep__H__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [4592, 188, 1]}}
+{"kind": "gen", "run_id": "official_88__rep__T__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [17783, 1117, 4], "openai/gpt-oss-20b": [8570, 1168, 2]}}
+{"kind": "gen", "run_id": "official_94__rep__C__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [4601, 511, 1]}}
+{"kind": "gen", "run_id": "official_90__rep__B2__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [12980, 442, 3], "openai/gpt-oss-20b": [8772, 1405, 2]}}
+{"kind": "gen", "run_id": "official_94__rep__C__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [4601, 399, 1]}}
+{"kind": "gen", "run_id": "official_94__rep__T__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [4586, 716, 1]}}
+{"kind": "gen", "run_id": "official_94__rep__H__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [4592, 611, 1]}}
+{"kind": "gen", "run_id": "official_91__rep__R__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [15327, 771, 3], "openai/gpt-oss-20b": [9400, 1353, 2]}}
+{"kind": "gen", "run_id": "official_91__rep__R__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [15598, 627, 3], "openai/gpt-oss-20b": [9705, 1498, 2]}}
+{"kind": "gen", "run_id": "official_94__rep__R__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [9537, 736, 2], "openai/gpt-oss-20b": [4145, 505, 1]}}
+{"kind": "gen", "run_id": "official_94__rep__T__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [9462, 799, 2], "openai/gpt-oss-20b": [4375, 411, 1]}}
+{"kind": "gen", "run_id": "official_95__rep__C__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [4366, 281, 1]}}
+{"kind": "gen", "run_id": "official_95__rep__C__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [4366, 300, 1]}}
+{"kind": "gen", "run_id": "official_91__rep__H__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [4764, 1180, 1]}}
+{"kind": "gen", "run_id": "official_95__rep__C__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [4366, 256, 1]}}
+{"kind": "gen", "run_id": "official_95__rep__H__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [4357, 223, 1]}}
+{"kind": "gen", "run_id": "official_96__rep__R__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [2657, 241, 1]}}
+{"kind": "gen", "run_id": "official_95__rep__R__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [8946, 308, 2], "openai/gpt-oss-20b": [4080, 678, 1]}}
+{"kind": "gen", "run_id": "official_89__rep__T__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [19756, 1702, 4], "openai/gpt-oss-20b": [4321, 771, 1]}}
+{"kind": "gen", "run_id": "official_90__rep__T__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [22968, 1054, 5], "openai/gpt-oss-20b": [8824, 1511, 2]}}
+{"kind": "gen", "run_id": "official_94__rep__B2__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [9578, 720, 2], "openai/gpt-oss-20b": [4441, 491, 1]}}
+{"kind": "gen", "run_id": "official_95__rep__H__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [4357, 296, 1]}}
+{"kind": "gen", "run_id": "official_90__rep__R__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [22970, 954, 5], "openai/gpt-oss-20b": [18033, 2210, 4]}}
+{"kind": "gen", "run_id": "official_96__rep__C__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [2672, 202, 1]}}
+{"kind": "gen", "run_id": "official_96__rep__C__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [2672, 187, 1]}}
+{"kind": "gen", "run_id": "official_96__rep__H__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [2663, 169, 1]}}
+{"kind": "gen", "run_id": "official_96__rep__H__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [2663, 253, 1]}}
+{"kind": "gen", "run_id": "official_90__rep__R__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [24347, 1255, 5], "openai/gpt-oss-20b": [13818, 2043, 3]}}
+{"kind": "gen", "run_id": "official_96__rep__C__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [2672, 308, 1]}}
+{"kind": "gen", "run_id": "official_95__rep__T__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [8955, 676, 2], "openai/gpt-oss-20b": [4080, 588, 1]}}
+{"kind": "gen", "run_id": "official_96__rep__R__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [5505, 400, 2], "openai/gpt-oss-20b": [3969, 426, 1]}}
+{"kind": "gen", "run_id": "official_99__rep__T__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [3139, 175, 1]}}
+{"kind": "gen", "run_id": "official_90__rep__T__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [23934, 1386, 5], "openai/gpt-oss-20b": [8786, 1789, 2]}}
+{"kind": "gen", "run_id": "official_88__rep__R__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [24384, 1405, 5], "openai/gpt-oss-20b": [18572, 2706, 4]}}
+{"kind": "gen", "run_id": "official_99__rep__T__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [3139, 149, 1]}}
+{"kind": "gen", "run_id": "official_95__rep__T__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [13775, 691, 3], "openai/gpt-oss-20b": [4080, 602, 1]}}
+{"kind": "gen", "run_id": "official_95__rep__B2__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [8922, 421, 2], "openai/gpt-oss-20b": [4080, 678, 1]}}
+{"kind": "gen", "run_id": "official_95__rep__R__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [14018, 865, 3], "openai/gpt-oss-20b": [4080, 620, 1]}}
+{"kind": "gen", "run_id": "official_99__rep__C__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [3154, 206, 1]}}
+{"kind": "gen", "run_id": "official_99__rep__C__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [3154, 252, 1]}}
+{"kind": "gen", "run_id": "official_96__rep__T__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [5533, 322, 2], "openai/gpt-oss-20b": [3969, 705, 1]}}
+{"kind": "gen", "run_id": "official_96__rep__T__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [5531, 517, 2], "openai/gpt-oss-20b": [3969, 414, 1]}}
+{"kind": "gen", "run_id": "official_99__rep__C__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [3154, 282, 1]}}
+{"kind": "gen", "run_id": "official_96__rep__B2__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [5513, 354, 2], "openai/gpt-oss-20b": [3969, 438, 1]}}
+{"kind": "gen", "run_id": "official_99__rep__H__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [3145, 224, 1]}}
+{"kind": "gen", "run_id": "official_99__rep__H__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [3145, 232, 1]}}
+{"kind": "gen", "run_id": "official_99__rep__B2__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [3139, 245, 1]}}
+{"kind": "gen", "run_id": "official_100__rep__R__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [3281, 253, 1]}}
+{"kind": "gen", "run_id": "official_100__rep__H__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [3287, 157, 1]}}
+{"kind": "gen", "run_id": "official_100__rep__C__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [3296, 223, 1]}}
+{"kind": "gen", "run_id": "official_96__rep__R__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [5667, 573, 2], "openai/gpt-oss-20b": [3969, 824, 1]}}
+{"kind": "gen", "run_id": "official_99__rep__T__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [6734, 655, 2]}}
+{"kind": "gen", "run_id": "official_100__rep__C__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [3296, 325, 1]}}
+{"kind": "gen", "run_id": "official_89__rep__B2__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [33626, 1305, 7], "openai/gpt-oss-20b": [28596, 3045, 6]}}
+{"kind": "gen", "run_id": "official_101__rep__R__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [4218, 157, 1]}}
+{"kind": "gen", "run_id": "official_100__rep__C__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [3296, 412, 1]}}
+{"kind": "gen", "run_id": "official_101__rep__R__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [4218, 85, 1]}}
+{"kind": "gen", "run_id": "official_101__rep__R__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [4218, 170, 1]}}
+{"kind": "gen", "run_id": "official_100__rep__H__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [3287, 364, 1]}}
+{"kind": "gen", "run_id": "official_91__rep__R__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [33128, 1324, 6], "openai/gpt-oss-20b": [25497, 2710, 5]}}
+{"kind": "gen", "run_id": "official_101__rep__T__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [4218, 191, 1]}}
+{"kind": "gen", "run_id": "official_91__rep__B2__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [27498, 1156, 5], "openai/gpt-oss-20b": [19902, 2371, 4]}}
+{"kind": "gen", "run_id": "official_99__rep__R__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [10133, 705, 3], "openai/gpt-oss-20b": [4090, 460, 1]}}
+{"kind": "gen", "run_id": "official_101__rep__B2__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [4218, 141, 1]}}
+{"kind": "gen", "run_id": "official_101__rep__H__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [4224, 206, 1]}}
+{"kind": "gen", "run_id": "official_101__rep__T__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [4218, 235, 1]}}
+{"kind": "gen", "run_id": "official_101__rep__H__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [4224, 152, 1]}}
+{"kind": "gen", "run_id": "official_101__rep__C__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [4233, 232, 1]}}
+{"kind": "gen", "run_id": "official_101__rep__T__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [4218, 289, 1]}}
+{"kind": "gen", "run_id": "official_101__rep__C__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [4233, 288, 1]}}
+{"kind": "gen", "run_id": "official_95__rep__T__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [19038, 1197, 4], "openai/gpt-oss-20b": [8234, 1007, 2]}}
+{"kind": "gen", "run_id": "official_101__rep__C__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [4233, 334, 1]}}
+{"kind": "gen", "run_id": "official_102__rep__T__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [4203, 180, 1]}}
+{"kind": "gen", "run_id": "official_100__rep__T__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [6881, 751, 2]}}
+{"kind": "gen", "run_id": "official_99__rep__R__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [13995, 686, 4], "openai/gpt-oss-20b": [4203, 588, 1]}}
+{"kind": "gen", "run_id": "official_100__rep__R__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [6875, 483, 2], "openai/gpt-oss-20b": [4200, 511, 1]}}
+{"kind": "gen", "run_id": "official_102__rep__C__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [4218, 129, 1]}}
+{"kind": "gen", "run_id": "official_102__rep__H__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [4209, 139, 1]}}
+{"kind": "gen", "run_id": "official_100__rep__T__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [3281, 830, 1]}}
+{"kind": "gen", "run_id": "official_102__rep__C__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [4218, 172, 1]}}
+{"kind": "gen", "run_id": "official_102__rep__R__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [4203, 296, 1]}}
+{"kind": "gen", "run_id": "official_91__rep__T__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [34704, 1282, 6], "openai/gpt-oss-20b": [32360, 3298, 6]}}
+{"kind": "gen", "run_id": "official_102__rep__B2__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [4203, 163, 1]}}
+{"kind": "gen", "run_id": "official_102__rep__T__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [4203, 252, 1]}}
+{"kind": "gen", "run_id": "official_102__rep__H__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [4209, 267, 1]}}
+{"kind": "gen", "run_id": "official_102__rep__C__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [4218, 274, 1]}}
+{"kind": "gen", "run_id": "official_99__rep__R__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [7367, 1340, 2], "openai/gpt-oss-20b": [4103, 478, 1]}}
+{"kind": "gen", "run_id": "official_100__rep__R__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [10421, 836, 3], "openai/gpt-oss-20b": [4273, 376, 1]}}
+{"kind": "gen", "run_id": "official_102__rep__T__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [8615, 378, 2]}}
+{"kind": "gen", "run_id": "official_104__rep__C__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [3769, 183, 1]}}
+{"kind": "gen", "run_id": "official_104__rep__C__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [3769, 229, 1]}}
+{"kind": "gen", "run_id": "official_91__rep__T__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [41857, 2131, 7], "openai/gpt-oss-20b": [20000, 2214, 4]}}
+{"kind": "gen", "run_id": "official_104__rep__H__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [3760, 219, 1]}}
+{"kind": "gen", "run_id": "official_102__rep__R__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [13603, 468, 3]}}
+{"kind": "gen", "run_id": "official_104__rep__C__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [3769, 275, 1]}}
+{"kind": "gen", "run_id": "official_104__rep__H__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [3760, 318, 1]}}
+{"kind": "gen", "run_id": "official_105__rep__R__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [2959, 202, 1]}}
+{"kind": "gen", "run_id": "official_105__rep__T__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [2959, 206, 1]}}
+{"kind": "gen", "run_id": "official_105__rep__R__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [2959, 268, 1]}}
+{"kind": "gen", "run_id": "official_105__rep__C__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [2974, 141, 1]}}
+{"kind": "gen", "run_id": "official_105__rep__T__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [6148, 165, 2]}}
+{"kind": "gen", "run_id": "official_105__rep__T__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [2959, 297, 1]}}
+{"kind": "gen", "run_id": "official_105__rep__C__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [2974, 265, 1]}}
+{"kind": "gen", "run_id": "official_91__rep__T__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [46753, 1856, 8], "openai/gpt-oss-20b": [31167, 3029, 6]}}
+{"kind": "gen", "run_id": "official_105__rep__H__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [2965, 240, 1]}}
+{"kind": "gen", "run_id": "official_105__rep__C__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [2974, 257, 1]}}
+{"kind": "gen", "run_id": "official_105__rep__H__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [2965, 221, 1]}}
+{"kind": "gen", "run_id": "official_108__rep__T__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [3890, 165, 1]}}
+{"kind": "gen", "run_id": "official_108__rep__T__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [3890, 181, 1]}}
+{"kind": "gen", "run_id": "official_105__rep__R__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [2959, 468, 1]}}
+{"kind": "gen", "run_id": "official_105__rep__B2__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [2959, 255, 1]}}
+{"kind": "gen", "run_id": "official_108__rep__C__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [3905, 203, 1]}}
+{"kind": "gen", "run_id": "official_108__rep__C__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [3905, 195, 1]}}
+{"kind": "gen", "run_id": "official_108__rep__R__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [3890, 359, 1]}}
+{"kind": "gen", "run_id": "official_108__rep__H__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [3896, 148, 1]}}
+{"kind": "gen", "run_id": "official_108__rep__C__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [3905, 234, 1]}}
+{"kind": "gen", "run_id": "official_104__rep__T__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [7779, 439, 2], "openai/gpt-oss-20b": [4793, 552, 1]}}
+{"kind": "gen", "run_id": "official_104__rep__R__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [7786, 481, 2], "openai/gpt-oss-20b": [4798, 495, 1]}}
+{"kind": "gen", "run_id": "official_108__rep__B2__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [3890, 187, 1]}}
+{"kind": "gen", "run_id": "official_104__rep__R__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [7809, 421, 2], "openai/gpt-oss-20b": [4797, 577, 1]}}
+{"kind": "gen", "run_id": "official_108__rep__H__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [3896, 284, 1]}}
+{"kind": "gen", "run_id": "official_104__rep__T__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [7787, 454, 2], "openai/gpt-oss-20b": [4795, 590, 1]}}
+{"kind": "gen", "run_id": "official_109__rep__C__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [2832, 156, 1]}}
+{"kind": "gen", "run_id": "official_109__rep__C__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [2832, 157, 1]}}
+{"kind": "gen", "run_id": "official_104__rep__B2__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [7805, 421, 2], "openai/gpt-oss-20b": [4797, 479, 1]}}
+{"kind": "gen", "run_id": "official_108__rep__T__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [3890, 503, 1]}}
+{"kind": "gen", "run_id": "official_109__rep__C__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [2832, 225, 1]}}
+{"kind": "gen", "run_id": "official_104__rep__T__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [7817, 554, 2], "openai/gpt-oss-20b": [4793, 628, 1]}}
+{"kind": "gen", "run_id": "official_109__rep__R__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [5818, 316, 2]}}
+{"kind": "gen", "run_id": "official_109__rep__H__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [2823, 144, 1]}}
+{"kind": "gen", "run_id": "official_109__rep__H__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [2823, 238, 1]}}
+{"kind": "gen", "run_id": "official_109__rep__T__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [2817, 382, 1]}}
+{"kind": "gen", "run_id": "official_110__rep__R__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [4240, 257, 1]}}
+{"kind": "gen", "run_id": "official_110__rep__R__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [4240, 236, 1]}}
+{"kind": "gen", "run_id": "official_110__rep__T__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [4240, 166, 1]}}
+{"kind": "gen", "run_id": "official_108__rep__R__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [8131, 480, 2], "openai/gpt-oss-20b": [3834, 353, 1]}}
+{"kind": "gen", "run_id": "official_110__rep__H__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [4246, 194, 1]}}
+{"kind": "gen", "run_id": "official_110__rep__C__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [4255, 347, 1]}}
+{"kind": "gen", "run_id": "official_110__rep__H__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [4246, 274, 1]}}
+{"kind": "gen", "run_id": "official_110__rep__C__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [4255, 366, 1]}}
+{"kind": "gen", "run_id": "official_111__rep__C__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [3133, 161, 1]}}
+{"kind": "gen", "run_id": "official_109__rep__T__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [6009, 559, 2]}}
+{"kind": "gen", "run_id": "official_111__rep__C__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [3133, 158, 1]}}
+{"kind": "gen", "run_id": "official_100__rep__T__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [18667, 958, 5], "openai/gpt-oss-20b": [17690, 1514, 4]}}
+{"kind": "gen", "run_id": "official_104__rep__R__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [16723, 948, 4], "openai/gpt-oss-20b": [9602, 1042, 2]}}
+{"kind": "gen", "run_id": "official_110__rep__R__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [8723, 296, 2], "openai/gpt-oss-20b": [4659, 477, 1]}}
+{"kind": "gen", "run_id": "official_110__rep__T__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [8759, 607, 2]}}
+{"kind": "gen", "run_id": "official_102__rep__R__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [19325, 1029, 4], "openai/gpt-oss-20b": [8044, 1494, 2]}}
+{"kind": "gen", "run_id": "official_111__rep__H__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [3124, 153, 1]}}
+{"kind": "gen", "run_id": "official_100__rep__B2__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [18909, 1062, 5], "openai/gpt-oss-20b": [17355, 1641, 4]}}
+{"kind": "gen", "run_id": "official_110__rep__T__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [8863, 627, 2]}}
+{"kind": "gen", "run_id": "official_109__rep__B2__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [5874, 483, 2], "openai/gpt-oss-20b": [4061, 450, 1]}}
+{"kind": "gen", "run_id": "official_111__rep__T__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [13384, 530, 4]}}
+{"kind": "gen", "run_id": "official_112__rep__C__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [3063, 125, 1]}}
+{"kind": "gen", "run_id": "official_111__rep__H__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [3124, 362, 1]}}
+{"kind": "gen", "run_id": "official_112__rep__C__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [3063, 142, 1]}}
+{"kind": "gen", "run_id": "official_112__rep__H__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [3054, 144, 1]}}
+{"kind": "gen", "run_id": "official_112__rep__H__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [3054, 97, 1]}}
+{"kind": "gen", "run_id": "official_112__rep__R__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [6222, 199, 2], "openai/gpt-oss-20b": [3891, 389, 1]}}
+{"kind": "gen", "run_id": "official_110__rep__C__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [8750, 488, 2], "openai/gpt-oss-20b": [4659, 336, 1]}}
+{"kind": "gen", "run_id": "official_110__rep__B2__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [8706, 332, 2], "openai/gpt-oss-20b": [4659, 472, 1]}}
+{"kind": "gen", "run_id": "official_109__rep__R__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [9792, 1119, 3], "openai/gpt-oss-20b": [4061, 321, 1]}}
+{"kind": "gen", "run_id": "official_96__rep__T__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [28328, 1694, 8], "openai/gpt-oss-20b": [20768, 2476, 5]}}
+{"kind": "gen", "run_id": "official_95__rep__R__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [28248, 3495, 5], "openai/gpt-oss-20b": [8279, 1176, 2]}}
+{"kind": "gen", "run_id": "official_112__rep__R__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [6216, 243, 2], "openai/gpt-oss-20b": [3891, 387, 1]}}
+{"kind": "gen", "run_id": "official_113__rep__R__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [2416, 269, 1]}}
+{"kind": "gen", "run_id": "official_112__rep__T__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [6200, 230, 2], "openai/gpt-oss-20b": [3891, 452, 1]}}
+{"kind": "gen", "run_id": "official_113__rep__T__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [2416, 289, 1]}}
+{"kind": "gen", "run_id": "official_113__rep__H__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [2422, 132, 1]}}
+{"kind": "gen", "run_id": "official_113__rep__T__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [2416, 325, 1]}}
+{"kind": "gen", "run_id": "official_112__rep__C__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [6263, 290, 2], "openai/gpt-oss-20b": [3891, 361, 1]}}
+{"kind": "gen", "run_id": "official_112__rep__B2__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [6186, 189, 2], "openai/gpt-oss-20b": [3891, 371, 1]}}
+{"kind": "gen", "run_id": "official_111__rep__C__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [9960, 465, 3], "openai/gpt-oss-20b": [8211, 844, 2]}}
+{"kind": "gen", "run_id": "official_109__rep__R__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [15932, 829, 5], "openai/gpt-oss-20b": [12679, 1250, 3]}}
+{"kind": "gen", "run_id": "official_113__rep__C__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [2431, 294, 1]}}
+{"kind": "gen", "run_id": "official_113__rep__C__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [2431, 287, 1]}}
+{"kind": "gen", "run_id": "official_113__rep__C__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [2431, 264, 1]}}
+{"kind": "gen", "run_id": "official_112__rep__T__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [6204, 218, 2], "openai/gpt-oss-20b": [3891, 454, 1]}}
+{"kind": "gen", "run_id": "official_108__rep__R__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [9825, 2226, 2]}}
+{"kind": "gen", "run_id": "official_112__rep__R__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [12935, 561, 4], "openai/gpt-oss-20b": [3891, 374, 1]}}
+{"kind": "gen", "run_id": "official_111__rep__R__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [9803, 716, 3], "openai/gpt-oss-20b": [3904, 369, 1]}}
+{"kind": "gen", "run_id": "official_118__rep__R__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [2234, 252, 1]}}
+{"kind": "gen", "run_id": "official_111__rep__B2__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [9808, 403, 3], "openai/gpt-oss-20b": [8020, 1038, 2]}}
+{"kind": "gen", "run_id": "official_112__rep__T__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [9449, 345, 3], "openai/gpt-oss-20b": [3891, 331, 1]}}
+{"kind": "gen", "run_id": "official_113__rep__H__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [2422, 539, 1]}}
+{"kind": "gen", "run_id": "official_118__rep__C__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [2249, 275, 1]}}
+{"kind": "gen", "run_id": "official_113__rep__R__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [5134, 498, 2], "openai/gpt-oss-20b": [3799, 503, 1]}}
+{"kind": "gen", "run_id": "official_118__rep__H__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [2240, 225, 1]}}
+{"kind": "gen", "run_id": "official_118__rep__C__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [2249, 312, 1]}}
+{"kind": "gen", "run_id": "official_113__rep__R__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [5070, 497, 2], "openai/gpt-oss-20b": [3799, 488, 1]}}
+{"kind": "gen", "run_id": "official_113__rep__B2__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [5108, 483, 2]}}
+{"kind": "gen", "run_id": "official_118__rep__H__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [2240, 265, 1]}}
+{"kind": "gen", "run_id": "official_118__rep__T__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [4612, 523, 2]}}
+{"kind": "gen", "run_id": "official_118__rep__T__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [4755, 590, 2]}}
+{"kind": "gen", "run_id": "official_119__rep__C__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [3893, 282, 1]}}
+{"kind": "gen", "run_id": "official_118__rep__T__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [4715, 492, 2]}}
+{"kind": "gen", "run_id": "official_119__rep__H__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [3884, 363, 1]}}
+{"kind": "gen", "run_id": "official_113__rep__T__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [5498, 936, 2]}}
+{"kind": "gen", "run_id": "official_111__rep__R__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [20921, 1012, 6], "openai/gpt-oss-20b": [11960, 1450, 3]}}
+{"kind": "gen", "run_id": "official_111__rep__T__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [19745, 1168, 5], "openai/gpt-oss-20b": [8433, 1281, 2]}}
+{"kind": "gen", "run_id": "official_118__rep__C__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [4854, 503, 2], "openai/gpt-oss-20b": [3611, 568, 1]}}
+{"kind": "gen", "run_id": "official_120__rep__T__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [4610, 454, 2]}}
+{"kind": "gen", "run_id": "official_119__rep__R__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [8078, 423, 2], "openai/gpt-oss-20b": [4541, 546, 1]}}
+{"kind": "gen", "run_id": "official_120__rep__C__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [2200, 290, 1]}}
+{"kind": "gen", "run_id": "official_119__rep__C__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [3893, 519, 1]}}
+{"kind": "gen", "run_id": "official_119__rep__B2__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [7970, 402, 2], "openai/gpt-oss-20b": [4541, 339, 1]}}
+{"kind": "gen", "run_id": "official_119__rep__C__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [3893, 533, 1]}}
+{"kind": "gen", "run_id": "official_120__rep__H__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [2191, 340, 1]}}
+{"kind": "gen", "run_id": "official_119__rep__T__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [8021, 417, 2], "openai/gpt-oss-20b": [4541, 613, 1]}}
+{"kind": "gen", "run_id": "official_120__rep__T__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [4616, 537, 2]}}
+{"kind": "gen", "run_id": "official_119__rep__H__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [3884, 671, 1]}}
+{"kind": "gen", "run_id": "official_120__rep__C__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [2200, 428, 1]}}
+{"kind": "gen", "run_id": "official_120__rep__R__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [4693, 561, 2], "openai/gpt-oss-20b": [3687, 462, 1]}}
+{"kind": "gen", "run_id": "official_119__rep__T__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [7882, 732, 2], "openai/gpt-oss-20b": [4541, 422, 1]}}
+{"kind": "gen", "run_id": "official_118__rep__R__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [8901, 564, 3], "openai/gpt-oss-20b": [7534, 2142, 2]}}
+{"kind": "gen", "run_id": "official_120__rep__H__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [2191, 289, 1]}}
+{"kind": "gen", "run_id": "official_122__rep__H__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [4706, 136, 1]}}
+{"kind": "gen", "run_id": "official_118__rep__B2__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [8533, 598, 3], "openai/gpt-oss-20b": [7899, 1332, 2]}}
+{"kind": "gen", "run_id": "official_122__rep__C__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [4715, 251, 1]}}
+{"kind": "gen", "run_id": "official_109__rep__T__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [28154, 1457, 8], "openai/gpt-oss-20b": [26555, 2472, 6]}}
+{"kind": "gen", "run_id": "official_122__rep__C__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [4715, 263, 1]}}
+{"kind": "gen", "run_id": "official_120__rep__T__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [7316, 640, 3], "openai/gpt-oss-20b": [3687, 509, 1]}}
+{"kind": "gen", "run_id": "official_111__rep__R__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [14516, 1637, 4], "openai/gpt-oss-20b": [8017, 953, 2]}}
+{"kind": "gen", "run_id": "official_122__rep__C__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [4715, 376, 1]}}
+{"kind": "gen", "run_id": "official_122__rep__T__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [9597, 391, 2]}}
+{"kind": "gen", "run_id": "official_122__rep__T__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [9550, 370, 2]}}
+{"kind": "gen", "run_id": "official_119__rep__T__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [12429, 884, 3], "openai/gpt-oss-20b": [4541, 603, 1]}}
+{"kind": "gen", "run_id": "official_122__rep__H__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [4706, 390, 1]}}
+{"kind": "gen", "run_id": "official_119__rep__R__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [16403, 972, 4], "openai/gpt-oss-20b": [9148, 930, 2]}}
+{"kind": "gen", "run_id": "official_123__rep__R__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [3469, 547, 1]}}
+{"kind": "gen", "run_id": "official_120__rep__R__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [10069, 701, 4], "openai/gpt-oss-20b": [11419, 1289, 3]}}
+{"kind": "gen", "run_id": "official_119__rep__R__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [12820, 727, 3], "openai/gpt-oss-20b": [9387, 1091, 2]}}
+{"kind": "gen", "run_id": "official_123__rep__H__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [3475, 81, 1]}}
+{"kind": "gen", "run_id": "official_123__rep__C__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [3484, 165, 1]}}
+{"kind": "gen", "run_id": "official_123__rep__H__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [3475, 151, 1]}}
+{"kind": "gen", "run_id": "official_123__rep__C__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [3484, 196, 1]}}
+{"kind": "gen", "run_id": "official_120__rep__R__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [9879, 647, 4], "openai/gpt-oss-20b": [15432, 1724, 4]}}
+{"kind": "gen", "run_id": "official_123__rep__R__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [7117, 237, 2], "openai/gpt-oss-20b": [4213, 308, 1]}}
+{"kind": "gen", "run_id": "official_123__rep__C__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [3484, 241, 1]}}
+{"kind": "gen", "run_id": "official_124__rep__H__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [2830, 128, 1]}}
+{"kind": "gen", "run_id": "official_124__rep__H__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [2830, 155, 1]}}
+{"kind": "gen", "run_id": "official_123__rep__T__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [7115, 371, 2]}}
+{"kind": "gen", "run_id": "official_124__rep__C__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [2839, 277, 1]}}
+{"kind": "gen", "run_id": "official_118__rep__R__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [11916, 762, 4], "openai/gpt-oss-20b": [12193, 1954, 3]}}
+{"kind": "gen", "run_id": "official_123__rep__B2__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [7097, 201, 2], "openai/gpt-oss-20b": [4219, 447, 1]}}
+{"kind": "gen", "run_id": "official_124__rep__C__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [2839, 332, 1]}}
+{"kind": "gen", "run_id": "official_123__rep__R__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [11230, 509, 3], "openai/gpt-oss-20b": [4341, 721, 1]}}
+{"kind": "gen", "run_id": "official_122__rep__T__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [9713, 503, 2], "openai/gpt-oss-20b": [4929, 451, 1]}}
+{"kind": "gen", "run_id": "official_123__rep__T__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [7222, 433, 2]}}
+{"kind": "gen", "run_id": "official_123__rep__T__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [11015, 547, 3]}}
+{"kind": "gen", "run_id": "official_125__rep__R__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [3172, 184, 1]}}
+{"kind": "gen", "run_id": "official_124__rep__R__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [5896, 325, 2], "openai/gpt-oss-20b": [3867, 399, 1]}}
+{"kind": "gen", "run_id": "official_124__rep__T__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [9053, 385, 3], "openai/gpt-oss-20b": [7787, 928, 2]}}
+{"kind": "gen", "run_id": "official_125__rep__C__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [3187, 190, 1]}}
+{"kind": "gen", "run_id": "official_125__rep__R__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [3172, 321, 1]}}
+{"kind": "gen", "run_id": "official_125__rep__C__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [3187, 231, 1]}}
+{"kind": "gen", "run_id": "official_125__rep__H__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [3178, 215, 1]}}
+{"kind": "gen", "run_id": "official_125__rep__R__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [3172, 378, 1]}}
+{"kind": "gen", "run_id": "official_124__rep__T__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [5860, 248, 2], "openai/gpt-oss-20b": [3875, 487, 1]}}
+{"kind": "gen", "run_id": "official_125__rep__T__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [3172, 344, 1]}}
+{"kind": "gen", "run_id": "official_125__rep__B2__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [3172, 222, 1]}}
+{"kind": "gen", "run_id": "official_125__rep__H__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [3178, 253, 1]}}
+{"kind": "gen", "run_id": "official_120__rep__B2__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [12808, 879, 5], "openai/gpt-oss-20b": [15235, 2105, 4]}}
+{"kind": "gen", "run_id": "official_126__rep__H__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [4061, 81, 1]}}
+{"kind": "gen", "run_id": "official_111__rep__T__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [29571, 1648, 7], "openai/gpt-oss-20b": [17579, 3269, 4]}}
+{"kind": "gen", "run_id": "official_125__rep__C__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [10158, 426, 3]}}
+{"kind": "gen", "run_id": "official_126__rep__H__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [4061, 152, 1]}}
+{"kind": "gen", "run_id": "official_124__rep__B2__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [9011, 284, 3], "openai/gpt-oss-20b": [7784, 931, 2]}}
+{"kind": "gen", "run_id": "official_126__rep__T__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [4055, 291, 1]}}
+{"kind": "gen", "run_id": "official_125__rep__T__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [6701, 386, 2], "openai/gpt-oss-20b": [4028, 654, 1]}}
+{"kind": "gen", "run_id": "official_126__rep__C__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [4070, 497, 1]}}
+{"kind": "gen", "run_id": "official_125__rep__T__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [6588, 492, 2], "openai/gpt-oss-20b": [3974, 353, 1]}}
+{"kind": "gen", "run_id": "official_122__rep__B2__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [30449, 635, 6], "openai/gpt-oss-20b": [36527, 2976, 7]}}
+{"kind": "gen", "run_id": "official_126__rep__T__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [8259, 455, 2]}}
+{"kind": "gen", "run_id": "official_120__rep__C__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [10067, 814, 4], "openai/gpt-oss-20b": [11369, 1525, 3]}}
+{"kind": "gen", "run_id": "official_127__rep__C__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [3874, 232, 1]}}
+{"kind": "gen", "run_id": "official_127__rep__H__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [3865, 115, 1]}}
+{"kind": "gen", "run_id": "official_127__rep__C__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [3874, 400, 1]}}
+{"kind": "gen", "run_id": "official_124__rep__R__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [9381, 526, 3], "openai/gpt-oss-20b": [7808, 1018, 2]}}
+{"kind": "gen", "run_id": "official_124__rep__T__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [16260, 664, 5], "openai/gpt-oss-20b": [16269, 2101, 4]}}
+{"kind": "gen", "run_id": "official_127__rep__C__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [3874, 415, 1]}}
+{"kind": "gen", "run_id": "official_128__rep__R__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [3711, 282, 1]}}
+{"kind": "gen", "run_id": "official_124__rep__C__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [12378, 527, 4], "openai/gpt-oss-20b": [11846, 1518, 3]}}
+{"kind": "gen", "run_id": "official_127__rep__H__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [3865, 397, 1]}}
+{"kind": "gen", "run_id": "official_128__rep__R__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [3711, 242, 1]}}
+{"kind": "gen", "run_id": "official_128__rep__T__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [3711, 235, 1]}}
+{"kind": "gen", "run_id": "official_128__rep__T__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [3711, 417, 1]}}
+{"kind": "gen", "run_id": "official_127__rep__T__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [11995, 628, 3], "openai/gpt-oss-20b": [4666, 380, 1]}}
+{"kind": "gen", "run_id": "official_128__rep__T__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [3711, 404, 1]}}
+{"kind": "gen", "run_id": "official_128__rep__C__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [3726, 498, 1]}}
+{"kind": "gen", "run_id": "official_122__rep__R__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [38736, 1100, 7], "openai/gpt-oss-20b": [31434, 3722, 6]}}
+{"kind": "gen", "run_id": "official_128__rep__H__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [3717, 356, 1]}}
+{"kind": "gen", "run_id": "official_128__rep__H__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [3717, 367, 1]}}
+{"kind": "gen", "run_id": "official_128__rep__R__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [3711, 786, 1]}}
+{"kind": "gen", "run_id": "official_128__rep__B2__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [3711, 303, 1]}}
+{"kind": "gen", "run_id": "official_128__rep__C__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [3726, 528, 1]}}
+{"kind": "gen", "run_id": "official_122__rep__R__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [20241, 1770, 4], "openai/gpt-oss-20b": [14960, 1445, 3]}}
+{"kind": "gen", "run_id": "official_127__rep__R__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [16687, 580, 4], "openai/gpt-oss-20b": [9379, 908, 2]}}
+{"kind": "gen", "run_id": "official_129__rep__H__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [3055, 105, 1]}}
+{"kind": "gen", "run_id": "official_129__rep__H__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [3055, 83, 1]}}
+{"kind": "gen", "run_id": "official_127__rep__R__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [16781, 661, 4], "openai/gpt-oss-20b": [9416, 1146, 2]}}
+{"kind": "gen", "run_id": "official_129__rep__C__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [3064, 274, 1]}}
+{"kind": "gen", "run_id": "official_129__rep__R__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [6308, 397, 2]}}
+{"kind": "gen", "run_id": "official_127__rep__T__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [16732, 654, 4], "openai/gpt-oss-20b": [9394, 1321, 2]}}
+{"kind": "gen", "run_id": "official_127__rep__R__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [21509, 758, 5], "openai/gpt-oss-20b": [9373, 1053, 2]}}
+{"kind": "gen", "run_id": "official_124__rep__R__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [23594, 852, 7], "openai/gpt-oss-20b": [24861, 2625, 6]}}
+{"kind": "gen", "run_id": "official_129__rep__T__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [3049, 368, 1]}}
+{"kind": "gen", "run_id": "official_129__rep__C__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [3064, 350, 1]}}
+{"kind": "gen", "run_id": "official_130__rep__T__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [3148, 195, 1]}}
+{"kind": "gen", "run_id": "official_130__rep__R__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [3148, 215, 1]}}
+{"kind": "gen", "run_id": "official_130__rep__R__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [3148, 244, 1]}}
+{"kind": "gen", "run_id": "official_127__rep__T__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [21252, 866, 5], "openai/gpt-oss-20b": [9395, 1207, 2]}}
+{"kind": "gen", "run_id": "official_130__rep__C__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [3163, 196, 1]}}
+{"kind": "gen", "run_id": "official_130__rep__R__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [3148, 359, 1]}}
+{"kind": "gen", "run_id": "official_129__rep__R__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [10371, 402, 3], "openai/gpt-oss-20b": [8447, 1079, 2]}}
+{"kind": "gen", "run_id": "official_130__rep__C__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [3163, 185, 1]}}
+{"kind": "gen", "run_id": "official_130__rep__C__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [3163, 243, 1]}}
+{"kind": "gen", "run_id": "official_130__rep__H__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [3154, 234, 1]}}
+{"kind": "gen", "run_id": "official_130__rep__H__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [3154, 221, 1]}}
+{"kind": "gen", "run_id": "official_126__rep__T__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [22947, 1140, 5], "openai/gpt-oss-20b": [14801, 1603, 3]}}
+{"kind": "gen", "run_id": "official_130__rep__B2__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [3148, 230, 1]}}
+{"kind": "gen", "run_id": "official_129__rep__T__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [6263, 874, 2]}}
+{"kind": "gen", "run_id": "official_122__rep__R__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [45300, 1915, 8], "openai/gpt-oss-20b": [55140, 3876, 10]}}
+{"kind": "gen", "run_id": "official_131__rep__H__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [4273, 134, 1]}}
+{"kind": "gen", "run_id": "official_130__rep__T__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [3148, 566, 1]}}
+{"kind": "gen", "run_id": "official_131__rep__H__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [4273, 255, 1]}}
+{"kind": "gen", "run_id": "official_129__rep__R__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [10226, 709, 3], "openai/gpt-oss-20b": [4015, 802, 1]}}
+{"kind": "gen", "run_id": "official_130__rep__T__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [6603, 417, 2], "openai/gpt-oss-20b": [4547, 813, 1]}}
+{"kind": "gen", "run_id": "official_131__rep__C__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [4282, 316, 1]}}
+{"kind": "gen", "run_id": "official_131__rep__T__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [8770, 570, 2]}}
+{"kind": "gen", "run_id": "official_129__rep__B2__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [10253, 530, 3], "openai/gpt-oss-20b": [8409, 1165, 2]}}
+{"kind": "gen", "run_id": "official_126__rep__R__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [32984, 1169, 7], "openai/gpt-oss-20b": [30766, 2925, 6]}}
+{"kind": "gen", "run_id": "official_131__rep__C__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [4282, 639, 1]}}
+{"kind": "gen", "run_id": "official_132__rep__C__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [3963, 147, 1]}}
+{"kind": "gen", "run_id": "official_132__rep__H__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [3954, 70, 1]}}
+{"kind": "gen", "run_id": "official_127__rep__B2__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [26568, 898, 6], "openai/gpt-oss-20b": [24785, 2522, 5]}}
+{"kind": "gen", "run_id": "official_132__rep__C__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [3963, 187, 1]}}
+{"kind": "gen", "run_id": "official_129__rep__C__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [3064, 1372, 1]}}
+{"kind": "gen", "run_id": "official_132__rep__H__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [3954, 295, 1]}}
+{"kind": "gen", "run_id": "official_132__rep__R__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [8199, 431, 2], "openai/gpt-oss-20b": [4006, 614, 1]}}
+{"kind": "gen", "run_id": "official_128__rep__C__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [25652, 861, 6], "openai/gpt-oss-20b": [23978, 2731, 5]}}
+{"kind": "gen", "run_id": "official_132__rep__C__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [8162, 315, 2], "openai/gpt-oss-20b": [4001, 508, 1]}}
+{"kind": "gen", "run_id": "official_132__rep__T__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [12479, 569, 3]}}
+{"kind": "gen", "run_id": "official_133__rep__C__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [4199, 158, 1]}}
+{"kind": "gen", "run_id": "official_126__rep__C__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [34259, 1598, 7], "openai/gpt-oss-20b": [30741, 3423, 6]}}
+{"kind": "gen", "run_id": "official_133__rep__H__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [4190, 137, 1]}}
+{"kind": "gen", "run_id": "official_133__rep__H__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [4190, 129, 1]}}
+{"kind": "gen", "run_id": "official_132__rep__R__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [12483, 552, 3], "openai/gpt-oss-20b": [7848, 898, 2]}}
+{"kind": "gen", "run_id": "official_131__rep__T__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [14462, 1602, 3]}}
+{"kind": "gen", "run_id": "official_132__rep__B2__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [8258, 526, 2], "openai/gpt-oss-20b": [4014, 403, 1]}}
+{"kind": "gen", "run_id": "official_133__rep__R__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [13185, 567, 3], "openai/gpt-oss-20b": [4195, 413, 1]}}
+{"kind": "gen", "run_id": "official_133__rep__T__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [13099, 513, 3], "openai/gpt-oss-20b": [4210, 436, 1]}}
+{"kind": "gen", "run_id": "official_133__rep__C__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [8624, 353, 2], "openai/gpt-oss-20b": [4214, 432, 1]}}
+{"kind": "gen", "run_id": "official_133__rep__T__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [13168, 566, 3], "openai/gpt-oss-20b": [4230, 442, 1]}}
+{"kind": "gen", "run_id": "official_133__rep__R__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [13296, 705, 3], "openai/gpt-oss-20b": [4237, 368, 1]}}
+{"kind": "gen", "run_id": "official_133__rep__T__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [13223, 642, 3], "openai/gpt-oss-20b": [4217, 388, 1]}}
+{"kind": "gen", "run_id": "official_126__rep__B2__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [50625, 2020, 10], "openai/gpt-oss-20b": [36301, 3237, 7]}}
+{"kind": "gen", "run_id": "official_129__rep__T__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [12452, 1492, 3], "openai/gpt-oss-20b": [8561, 1551, 2]}}
+{"kind": "gen", "run_id": "official_133__rep__C__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [8680, 425, 2], "openai/gpt-oss-20b": [4236, 442, 1]}}
+{"kind": "gen", "run_id": "official_126__rep__C__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [40282, 1651, 8], "openai/gpt-oss-20b": [42281, 4435, 8]}}
+{"kind": "gen", "run_id": "official_133__rep__R__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [13287, 575, 3], "openai/gpt-oss-20b": [8514, 1042, 2]}}
+{"kind": "gen", "run_id": "official_134__rep__H__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [3460, 154, 1]}}
+{"kind": "gen", "run_id": "official_131__rep__T__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [20286, 2018, 4]}}
+{"kind": "gen", "run_id": "official_132__rep__T__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [22080, 1085, 5], "openai/gpt-oss-20b": [8151, 824, 2]}}
+{"kind": "gen", "run_id": "official_126__rep__R__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [56674, 1666, 11], "openai/gpt-oss-20b": [47808, 4668, 9]}}
+{"kind": "gen", "run_id": "official_132__rep__T__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [17814, 1418, 4], "openai/gpt-oss-20b": [3778, 472, 1]}}
+{"kind": "gen", "run_id": "official_135__rep__R__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [6136, 293, 1]}}
+{"kind": "gen", "run_id": "official_134__rep__H__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [3460, 599, 1]}}
+{"kind": "gen", "run_id": "official_132__rep__R__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [18851, 1274, 4], "openai/gpt-oss-20b": [8387, 1457, 2]}}
+{"kind": "gen", "run_id": "official_135__rep__C__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [6151, 422, 1]}}
+{"kind": "gen", "run_id": "official_135__rep__T__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [6136, 535, 1]}}
+{"kind": "gen", "run_id": "official_135__rep__H__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [6142, 200, 1]}}
+{"kind": "gen", "run_id": "official_135__rep__H__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [6142, 389, 1]}}
+{"kind": "gen", "run_id": "official_134__rep__T__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [19992, 987, 5], "openai/gpt-oss-20b": [3875, 596, 1]}}
+{"kind": "gen", "run_id": "official_135__rep__T__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [12628, 695, 2], "openai/gpt-oss-20b": [5653, 452, 1]}}
+{"kind": "gen", "run_id": "official_135__rep__R__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [12648, 778, 2], "openai/gpt-oss-20b": [5690, 620, 1]}}
+{"kind": "gen", "run_id": "official_135__rep__C__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [6151, 1089, 1]}}
+{"kind": "gen", "run_id": "official_135__rep__C__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [12689, 682, 2], "openai/gpt-oss-20b": [5695, 535, 1]}}
+{"kind": "gen", "run_id": "official_135__rep__T__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [12680, 830, 2], "openai/gpt-oss-20b": [5697, 612, 1]}}
+{"kind": "gen", "run_id": "official_135__rep__R__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [18932, 921, 3], "openai/gpt-oss-20b": [5653, 691, 1]}}
+{"kind": "gen", "run_id": "official_136__rep__T__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [6710, 623, 1]}}
+{"kind": "gen", "run_id": "official_133__rep__B2__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [22996, 827, 5], "openai/gpt-oss-20b": [17014, 1978, 4]}}
+{"kind": "gen", "run_id": "official_136__rep__C__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [6725, 529, 1]}}
+{"kind": "gen", "run_id": "official_131__rep__B2__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [35004, 1715, 7], "openai/gpt-oss-20b": [25949, 2939, 6]}}
+{"kind": "gen", "run_id": "official_136__rep__C__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [6725, 540, 1]}}
+{"kind": "gen", "run_id": "official_136__rep__H__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [6716, 425, 1]}}
+{"kind": "gen", "run_id": "official_131__rep__R__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [40322, 1477, 8], "openai/gpt-oss-20b": [31073, 4067, 7]}}
+{"kind": "gen", "run_id": "official_136__rep__C__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [6725, 655, 1]}}
+{"kind": "gen", "run_id": "official_131__rep__R__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [34928, 1674, 7], "openai/gpt-oss-20b": [26256, 4049, 6]}}
+{"kind": "gen", "run_id": "official_134__rep__T__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [12031, 1602, 3], "openai/gpt-oss-20b": [4193, 1180, 1]}}
+{"kind": "gen", "run_id": "official_136__rep__H__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [6716, 526, 1]}}
+{"kind": "gen", "run_id": "official_137__rep__H__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [3703, 82, 1]}}
+{"kind": "gen", "run_id": "official_131__rep__R__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [41927, 1998, 8], "openai/gpt-oss-20b": [26491, 3525, 6]}}
+{"kind": "gen", "run_id": "official_136__rep__T__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [20969, 975, 3], "openai/gpt-oss-20b": [5459, 545, 1]}}
+{"kind": "gen", "run_id": "official_137__rep__T__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [7616, 378, 2]}}
+{"kind": "gen", "run_id": "official_135__rep__B2__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [13251, 1232, 2], "openai/gpt-oss-20b": [5604, 441, 1]}}
+{"kind": "gen", "run_id": "official_137__rep__T__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [7722, 503, 2]}}
+{"kind": "gen", "run_id": "official_136__rep__T__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [20961, 817, 3], "openai/gpt-oss-20b": [5404, 393, 1]}}
+{"kind": "gen", "run_id": "official_131__rep__C__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [35460, 1673, 7], "openai/gpt-oss-20b": [26135, 3721, 6]}}
+{"kind": "gen", "run_id": "official_137__rep__T__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [11784, 381, 3], "openai/gpt-oss-20b": [4105, 491, 1]}}
+{"kind": "gen", "run_id": "official_138__rep__R__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [6056, 469, 1]}}
+{"kind": "gen", "run_id": "official_138__rep__T__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [6056, 230, 1]}}
+{"kind": "gen", "run_id": "official_136__rep__R__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [28552, 1303, 4], "openai/gpt-oss-20b": [11202, 1180, 2]}}
+{"kind": "gen", "run_id": "official_138__rep__C__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [6071, 209, 1]}}
+{"kind": "gen", "run_id": "official_138__rep__R__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [12423, 459, 2], "openai/gpt-oss-20b": [5024, 484, 1]}}
+{"kind": "gen", "run_id": "official_138__rep__R__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [12408, 422, 2], "openai/gpt-oss-20b": [5034, 307, 1]}}
+{"kind": "gen", "run_id": "official_138__rep__C__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [6071, 357, 1]}}
+{"kind": "gen", "run_id": "official_137__rep__H__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [3703, 831, 1]}}
+{"kind": "gen", "run_id": "official_138__rep__H__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [6062, 209, 1]}}
+{"kind": "gen", "run_id": "official_138__rep__C__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [6071, 295, 1]}}
+{"kind": "gen", "run_id": "official_136__rep__R__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [27952, 1394, 4], "openai/gpt-oss-20b": [16568, 1258, 3]}}
+{"kind": "gen", "run_id": "official_138__rep__T__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [12444, 707, 2]}}
+{"kind": "gen", "run_id": "official_136__rep__B2__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [28260, 918, 4], "openai/gpt-oss-20b": [16751, 961, 3]}}
+{"kind": "gen", "run_id": "official_138__rep__H__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [6062, 395, 1]}}
+{"kind": "gen", "run_id": "official_139__rep__C__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [5640, 324, 1]}}
+{"kind": "gen", "run_id": "official_134__rep__T__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [43931, 1946, 8], "openai/gpt-oss-20b": [19618, 3377, 4]}}
+{"kind": "gen", "run_id": "official_137__rep__C__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [3712, 2048, 1]}}
+{"kind": "gen", "run_id": "official_138__rep__T__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [19444, 893, 3], "openai/gpt-oss-20b": [4932, 540, 1]}}
+{"kind": "gen", "run_id": "official_139__rep__C__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [5640, 241, 1]}}
+{"kind": "gen", "run_id": "official_139__rep__C__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [5640, 203, 1]}}
+{"kind": "gen", "run_id": "official_138__rep__B2__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [12408, 474, 2], "openai/gpt-oss-20b": [5079, 482, 1]}}
+{"kind": "gen", "run_id": "official_139__rep__H__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [5631, 167, 1]}}
+{"kind": "gen", "run_id": "official_139__rep__H__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [5631, 108, 1]}}
+{"kind": "gen", "run_id": "official_140__rep__R__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [2694, 232, 1]}}
+{"kind": "gen", "run_id": "official_140__rep__R__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [2694, 238, 1]}}
+{"kind": "gen", "run_id": "official_140__rep__R__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [2694, 248, 1]}}
+{"kind": "gen", "run_id": "official_140__rep__T__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [2694, 211, 1]}}
+{"kind": "gen", "run_id": "official_126__rep__R__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [80112, 4967, 14], "openai/gpt-oss-20b": [58002, 4367, 11]}}
+{"kind": "gen", "run_id": "official_140__rep__T__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [5653, 235, 2]}}
+{"kind": "gen", "run_id": "official_137__rep__C__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [20756, 889, 4], "openai/gpt-oss-20b": [15592, 2713, 3]}}
+{"kind": "gen", "run_id": "official_140__rep__T__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [2694, 205, 1]}}
+{"kind": "gen", "run_id": "official_140__rep__C__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [2709, 162, 1]}}
+{"kind": "gen", "run_id": "official_137__rep__R__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [25343, 1184, 5], "openai/gpt-oss-20b": [15541, 2791, 3]}}
+{"kind": "gen", "run_id": "official_141__rep__H__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [2712, 56, 1]}}
+{"kind": "gen", "run_id": "official_137__rep__R__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [14021, 1699, 3], "openai/gpt-oss-20b": [9287, 1713, 2]}}
+{"kind": "gen", "run_id": "official_140__rep__C__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [2709, 203, 1]}}
+{"kind": "gen", "run_id": "official_141__rep__H__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [2712, 142, 1]}}
+{"kind": "gen", "run_id": "official_140__rep__C__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [2709, 188, 1]}}
+{"kind": "gen", "run_id": "official_140__rep__H__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [2700, 207, 1]}}
+{"kind": "gen", "run_id": "official_140__rep__H__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [2700, 206, 1]}}
+{"kind": "gen", "run_id": "official_137__rep__C__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [21667, 1670, 4], "openai/gpt-oss-20b": [14859, 2165, 3]}}
+{"kind": "gen", "run_id": "official_139__rep__R__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [25480, 649, 4], "openai/gpt-oss-20b": [9874, 1770, 2]}}
+{"kind": "gen", "run_id": "official_134__rep__C__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [44023, 2275, 7], "openai/gpt-oss-20b": [34676, 4698, 6]}}
+{"kind": "gen", "run_id": "official_139__rep__T__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [24303, 775, 4], "openai/gpt-oss-20b": [9519, 1301, 2]}}
+{"kind": "gen", "run_id": "official_139__rep__T__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [24586, 650, 4], "openai/gpt-oss-20b": [9696, 1610, 2]}}
+{"kind": "gen", "run_id": "official_141__rep__B2__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [5591, 266, 2], "openai/gpt-oss-20b": [3892, 253, 1]}}
+{"kind": "gen", "run_id": "official_139__rep__R__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [25201, 702, 4], "openai/gpt-oss-20b": [14954, 2138, 3]}}
+{"kind": "gen", "run_id": "official_134__rep__R__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [49417, 3026, 8], "openai/gpt-oss-20b": [38964, 4769, 7]}}
+{"kind": "gen", "run_id": "official_137__rep__B2__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [26086, 1764, 6], "openai/gpt-oss-20b": [13742, 1228, 3]}}
+{"kind": "gen", "run_id": "official_143__rep__C__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [3962, 368, 1]}}
+{"kind": "gen", "run_id": "official_143__rep__C__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [3962, 339, 1]}}
+{"kind": "gen", "run_id": "official_137__rep__R__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [31995, 2152, 6], "openai/gpt-oss-20b": [15849, 2562, 3]}}
+{"kind": "gen", "run_id": "official_136__rep__R__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [53002, 1482, 6], "openai/gpt-oss-20b": [41349, 4794, 6]}}
+{"kind": "gen", "run_id": "official_143__rep__H__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [3953, 350, 1]}}
+{"kind": "gen", "run_id": "official_143__rep__T__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [8166, 664, 2]}}
+{"kind": "gen", "run_id": "official_143__rep__H__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [3953, 383, 1]}}
+{"kind": "gen", "run_id": "official_143__rep__C__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [8136, 420, 2], "openai/gpt-oss-20b": [5413, 450, 1]}}
+{"kind": "gen", "run_id": "official_143__rep__T__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [12328, 726, 3]}}
+{"kind": "gen", "run_id": "official_143__rep__T__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [8191, 876, 2]}}
+{"kind": "gen", "run_id": "official_134__rep__C__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [52451, 2385, 7], "openai/gpt-oss-20b": [40765, 5976, 6]}}
+{"kind": "gen", "run_id": "official_139__rep__T__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [31869, 1045, 5], "openai/gpt-oss-20b": [14752, 1986, 3]}}
+{"kind": "gen", "run_id": "official_143__rep__R__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [16842, 717, 4], "openai/gpt-oss-20b": [10985, 921, 2]}}
+{"kind": "gen", "run_id": "official_139__rep__R__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [32548, 1609, 5], "openai/gpt-oss-20b": [14987, 1907, 3]}}
+{"kind": "gen", "run_id": "official_140__rep__B2__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [12444, 810, 4], "openai/gpt-oss-20b": [11959, 1345, 3]}}
+{"kind": "gen", "run_id": "official_134__rep__B2__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [49135, 3788, 7], "openai/gpt-oss-20b": [34426, 5184, 6]}}
+{"kind": "gen", "run_id": "official_134__rep__R__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [57931, 3898, 8], "openai/gpt-oss-20b": [43393, 6332, 7]}}
+{"kind": "gen", "run_id": "official_134__rep__C__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [52825, 4211, 8], "openai/gpt-oss-20b": [38513, 6049, 7]}}
+{"kind": "gen", "run_id": "official_134__rep__R__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [88334, 5366, 13], "openai/gpt-oss-20b": [45435, 5664, 8]}}
+{"kind": "gen", "run_id": "official_143__rep__R__r2", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [36043, 1176, 8], "openai/gpt-oss-20b": [39830, 3006, 7]}}
+{"kind": "gen", "run_id": "official_139__rep__B2__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [35929, 2821, 5], "openai/gpt-oss-20b": [15472, 2341, 3]}}
+{"kind": "gen", "run_id": "official_143__rep__R__r1", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [64779, 2496, 12], "openai/gpt-oss-20b": [73456, 5563, 12]}}
+{"kind": "gen", "run_id": "official_143__rep__B2__r0", "attempt": 0, "error": false, "usage": {"Qwen/Qwen3.5-9B": [64989, 1822, 12], "openai/gpt-oss-20b": [78306, 6543, 12]}}
+{"kind": "gen", "run_id": "official_78__rep__T__r1", "attempt": 1, "error": false, "usage": {"Qwen/Qwen3.5-9B": [2881, 197, 1]}}
+{"kind": "gen", "run_id": "official_78__rep__T__r0", "attempt": 1, "error": false, "usage": {"Qwen/Qwen3.5-9B": [5946, 267, 2]}}
+{"kind": "gen", "run_id": "official_76__rep__B2__r0", "attempt": 1, "error": false, "usage": {"Qwen/Qwen3.5-9B": [9870, 498, 3], "openai/gpt-oss-20b": [8472, 1018, 2]}}
