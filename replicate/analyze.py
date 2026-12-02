@@ -560,7 +560,9 @@ def fci(ci, nd=2):
 def fp(p, n_boot):
     if p is None or np.isnan(p):
         return "n/a"
-    return f"< {1 / n_boot:.4f}" if p == 0 else f"{p:.3f}"
+    if p == 0 and n_boot < 1e6:
+        return f"< {1 / n_boot:.4f}"
+    return "< 0.001" if p < 0.001 else f"{p:.3f}"
 
 
 def excl(s):
