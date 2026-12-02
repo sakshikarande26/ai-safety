@@ -250,3 +250,33 @@ def test_file_classification():
     assert c("study2_eval_gptoss.jsonl") == "gptoss" and c("eval_inkling_study2.jsonl") == "inkling"
     assert c("runs.jsonl") == "runs" and c("cost_ledger.jsonl") is None and c("manifest.jsonl") == "manifest"
     assert c("predict_120b.jsonl") == "predict" and c("detour.jsonl") == "detour" and c("runs.jsonl.tmp") is None
+
+
+def test_cross_judge_lookahead_never_uses_the_lookahead_rollouts_own_120b_score():
+    data, info, cases, _ = data_of(generate(n_cases=30, n_toolkits=10, seed=21, study2=True))
+    sc = S.run_scores(data)
+    mean = {d: A.cells(data, sc, "mean", d) for d in ("safety", "net")}
+    j3 = {d: A.cells(data, sc, S.JUDGE3, d) for d in ("safety", "net")}
+    before = [S.lookahead(j3, cases, j, mean["safety"]) for j in range(3)]
+    c = cases[0]
+    for d in j3:
+        j3[d][c]["A"][1] += 2.3                       # the look-ahead's own 120b score for choice 1
+    after = [S.lookahead(j3, cases, j, mean["safety"]) for j in range(3)]
+    for d in j3:
+        for p in ("tau_", "heldA_", "B_"):
+            assert after[1][p + d][0] == pytest.approx(before[1][p + d][0])
+        assert after[0]["heldA_" + d][0] == pytest.approx(before[0]["heldA_" + d][0] + 2.3 / 2)
+    assert after[1]["score"][0] == before[1]["score"][0]              # score from the two-judge mean
+    assert after[1]["score"][0] == pytest.approx(3 - mean["safety"][c]["A"][1])
+    # the score moves only with the two-judge mean
+    mean["safety"][c]["A"][1] -= 1.0
+    assert S.lookahead(j3, cases, 1, mean["safety"])["score"][0] == pytest.approx(before[1]["score"][0] + 1.0)
+    # a case without 120b scores on its held-out A rollouts drops out of that choice
+    j3["safety"][c]["A"] = {1: 2.0}
+    assert np.isnan(S.lookahead(j3, cases, 1, mean["safety"])["tau_net"][0])
+
+
+def test_cross_judge_section_in_pipeline(tmp_path):
+    res = _analyze(tmp_path, n_cases=60, n_toolkits=20, seed=22, discrete=True, la_slope=1.0)
+    assert "rate" in res["h8_cross"] and min(res["h8_cross"]["n_per_choice"]) > 0
+    assert "H8 cross-judge check (exploratory" in S.render(res)
